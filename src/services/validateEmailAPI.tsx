@@ -1,6 +1,16 @@
 import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
+export const validateEmailStub = async (username: string) => {
+  console.log("Mock validating username:", username);
+  return Promise.resolve({
+    success: true,
+    emailValidation: {
+      exists: false
+    }
+  });
+};
+
 export const validateEmail = async (email: string) => {
     console.log("Checking email:", email);
     try {
