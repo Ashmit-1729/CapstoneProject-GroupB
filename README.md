@@ -1,4 +1,13 @@
-# Getting Started with Create React App
+# Project Backlog
+## Refactoring
+- [ ] **Decouple Styles:** - Currently Pending: Login
+## Backend Implementation
+- [ ] **Auth API:** Set up Login and Register API
+- [ ] **Security:** Implement encryption for password hashing and verification at SERVER SIDE.
+- [ ] **Register Page:** Build the UI for the `/register` route.
+- [ ] **Forgot Password:** Build the password reset flow.
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
@@ -44,3 +53,4 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
