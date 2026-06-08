@@ -1,4 +1,4 @@
-import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, Checkbox, AutoComplete } from "antd";
+import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space } from "antd";
 import { useState } from 'react';
 import { useFormik } from "formik";
 import { StyledRegisterPage } from "./register.styled";
@@ -337,21 +337,22 @@ export default function RegisterPage() {
                       (formik.touched.prefix && formik.errors.prefix) || phoneError
                     }
                   >
-                    <Input
-                      {...formik.getFieldProps("user_phone")}
-                      onBlur={(e) => { formik.handleBlur(e); handlePhoneBlur(e.target.value); }}
-                      size="large" style={{ height: "50px" }} prefix={<PhoneOutlined style={iconStyle} />}
-                      addonBefore={
-                        <AutoComplete
-                          style={{ width: "60px" }}
-                          backfill={true}
-                          value={formik.values.prefix}
-                          onChange={(val) => formik.setFieldValue("prefix", val)}
-                          onBlur={() => formik.setFieldTouched("prefix", true)}
-                          options={[{ value: '+91' }]}
-                        />
-                      }
-                    />
+                    <Space.Compact style={{ width: "100%" }}>
+                      <AutoComplete
+                        style={{ width: "60px" }}
+                        backfill={true}
+                        value={formik.values.prefix}
+                        onChange={(val) => formik.setFieldValue("prefix", val)}
+                        onBlur={() => formik.setFieldTouched("prefix", true)}
+                        options={[{ value: '+91' }]}
+                      />
+                      <Input
+                        {...formik.getFieldProps("user_phone")}
+                        onBlur={(e) => { formik.handleBlur(e); handlePhoneBlur(e.target.value); }}
+                        size="large" style={{ height: "50px" }} prefix={<PhoneOutlined style={iconStyle} />}
+                      />
+                    </Space.Compact>
+
                   </Form.Item>
 
                   <Form.Item
@@ -402,8 +403,12 @@ export default function RegisterPage() {
                         value={formik.values.user_country || undefined}
                         onChange={(val) => formik.setFieldValue("user_country", val)}
                         onBlur={() => formik.setFieldTouched("user_country", true)}
+                        options={[
+                          { value: 'male', label: 'Male' },
+                          { value: 'female', label: 'Female' },
+                          { value: 'others', label: 'Others' }
+                        ]}
                       >
-                        <Select.Option value="india">India</Select.Option>
                       </Select>
                     </Form.Item>
 
