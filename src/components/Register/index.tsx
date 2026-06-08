@@ -83,7 +83,9 @@ export default function RegisterPage() {
                     <DatePicker size="large" style={{ width: '100%', height: "50px" }} placeholder="Date of Birth" />
                   </Form.Item>
                 </Flex>
-                <Button type="primary" onClick={handleNext} size="large" block style={{ height: "50px" }}>Next Step</Button>
+                <Flex justify="center">
+                <Button type="primary" onClick={handleNext} size="large" block style={{ height: "50px", width: "50%"}}>Next Step</Button>
+                </Flex>
               </>
             )}
 
@@ -94,11 +96,11 @@ export default function RegisterPage() {
                 </Form.Item>
                 <Form.Item name="phone number" rules={[{ required: true }]}>
                   <Input size="large" style={{ height: "50px" }} prefix={<PhoneOutlined style={iconStyle} />} addonBefore={
-                    <Form.Item name="prefix" noStyle rules={[{required: true}]}>
+                    <Form.Item name="prefix" noStyle rules={[{ required: true }]}>
                       <AutoComplete
-                      style={{width:"60px"}}
-                      backfill={true}
-                        options={[{value: '+91'}]}/>
+                        style={{ width: "60px" }}
+                        backfill={true}
+                        options={[{ value: '+91' }]} />
                     </Form.Item>
                   } />
                 </Form.Item>
