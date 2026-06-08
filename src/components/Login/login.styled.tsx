@@ -9,6 +9,10 @@ export const StyledLoginPage = styled.div`
   width: 100%; /* Full width */
   background-color: #f0f2f5; /* Optional background color */
 
+  .ant-flex {
+    
+  }
+
   .ant-card-head {
     border-bottom: 1.8px solid #f0f0f0;
   }
