@@ -1,4 +1,4 @@
-import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space } from "antd";
+import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space, Divider } from "antd";
 import { useState } from 'react';
 import { useFormik } from "formik";
 import { StyledRegisterPage } from "./register.styled";
@@ -492,6 +492,26 @@ export default function RegisterPage() {
             </Flex>
           </Form>
         </form>
+        <Divider
+          plain
+          style={{
+            color: "grey",
+            borderColor: "black",
+          }}
+        >
+          or
+        </Divider>
+        <Flex justify="center">
+        <Button
+          type="default"
+          block
+          size="large"
+          style={{width:'50%', height:'50px'}}
+          onClick={() => navigate("/")}
+        >
+          Already a user? Sign in
+        </Button>
+        </Flex>
       </Card>
     </StyledRegisterPage>
   );
