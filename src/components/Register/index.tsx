@@ -12,7 +12,7 @@ import {
   ProfileOutlined, PictureOutlined,
 } from "@ant-design/icons";
 
-import { validateUsername} from "src/services/validateUsernameAPI";
+import { validateUsername } from "src/services/validateUsernameAPI";
 import { validateEmail } from "src/services/validateEmailAPI";
 import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
@@ -117,6 +117,7 @@ export default function RegisterPage() {
     try {
       const response = await validateEmail(email);
       if (response.success && response.emailValidation?.exists) {
+        console.log("here")
         setEmailError("Email already exists");
       } else setEmailError(null);
     } catch (error) { console.error(error); }
@@ -187,6 +188,13 @@ export default function RegisterPage() {
     },
   })
 
+  const handleFieldChange = (fieldName: keyof FieldType, value: string): void => {
+    formik.setFieldValue(fieldName, value);
+    if (fieldName === 'user_unique_id' && usernameError) handleUsernameBlur(value);
+    if (fieldName === 'user_email' && emailError) handleEmailBlur(value);
+    if (fieldName === 'user_phone' && phoneError) handlePhoneBlur(value);
+  };
+
   return (
     <StyledRegisterPage>
       <Card style={{ width: 700, boxShadow: '0 4px 12px rgba(0,0,0,0.05)', borderRadius: 8 }}>
@@ -254,6 +262,7 @@ export default function RegisterPage() {
                           formik.handleBlur(e);
                           handleUsernameBlur(e.target.value);
                         }}
+                        onChange={(e) => handleFieldChange("user_unique_id", e.target.value)}
                         size="large" style={{ height: "50px" }} prefix={<UserOutlined style={iconStyle} />} placeholder="Username"
                       />
                     </Form.Item>
@@ -317,11 +326,12 @@ export default function RegisterPage() {
               {currentStep === 1 && (
                 <>
                   <Form.Item
-                    validateStatus={(formik.touched.user_email && formik.errors.user_email) ? "error" : ""}
-                    help={(formik.touched.user_email && formik.errors.user_email)}
+                    validateStatus={(formik.touched.user_email && formik.errors.user_email) || emailError ? "error" : ""}
+                    help={(formik.touched.user_email && formik.errors.user_email) || emailError}
                   >
                     <Input
                       {...formik.getFieldProps("user_email")}
+                      onChange={(e) => handleFieldChange("user_email", e.target.value)}
                       onBlur={(e) => { formik.handleBlur(e); handleEmailBlur(e.target.value); }}
                       size="large" style={{ height: "50px" }} prefix={<MailOutlined style={iconStyle} />} placeholder="Email"
                     />
@@ -330,7 +340,7 @@ export default function RegisterPage() {
                   <Form.Item
                     validateStatus={
                       (formik.touched.user_phone && formik.errors.user_phone) ||
-                        (formik.touched.prefix && formik.errors.prefix) ? "error" : ""
+                        (formik.touched.prefix && formik.errors.prefix) || phoneError ? "error" : ""
                     }
                     help={
                       (formik.touched.user_phone && formik.errors.user_phone) ||
@@ -348,6 +358,7 @@ export default function RegisterPage() {
                       />
                       <Input
                         {...formik.getFieldProps("user_phone")}
+                        onChange={(e) => handleFieldChange("user_phone", e.target.value)}
                         onBlur={(e) => { formik.handleBlur(e); handlePhoneBlur(e.target.value); }}
                         size="large" style={{ height: "50px" }} prefix={<PhoneOutlined style={iconStyle} />}
                       />
