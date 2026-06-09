@@ -1,5 +1,5 @@
 import { StyledLoginPage } from "./login.styled";
-import type { FormProps } from "antd";
+import  { Spin } from "antd";
 import {
   Form,
   Input,
@@ -16,9 +16,11 @@ import { useFormik } from "formik";
 import CryptoJS from "crypto-js";
 
 import { useAppContext } from "src/context/appContext";
-import { loginAPI } from "src/services/loginApi";
+import { loginAPI } from "src/services/loginAPI";
 import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { authService } from "src/services/authService";
+import { useEffect, useState } from "react";
 
 const { Title, Text } = Typography;
 
@@ -50,8 +52,18 @@ const validate = (values: FieldType) => {
 };
 
 export default function LoginPage() {
+  const [isChecking, setChecking] = useState<boolean>(true);
   const navigate = useNavigate();
   const { setUserDetails } = useAppContext();
+
+
+  useEffect(() => {
+    const sessionId = authService.getSessionToken();
+    if (sessionId) {
+      navigate('/assets');
+    }
+    setChecking(false);
+  }, [navigate]);
 
   const getSummary = async (sessionId: SessionId) => {
     try {
@@ -112,6 +124,7 @@ export default function LoginPage() {
           response &&
           (response.status === 200 || response.status === 201)
         ) {
+          authService.setSession(response.data.sessionId);
           getSummary(sessionId);
         } else {
           ToastMessage.error(
@@ -128,9 +141,11 @@ export default function LoginPage() {
     }
   })
 
+  
+
   return (
     <StyledLoginPage>
-      <Card
+      {isChecking ? <Flex><Spin size="large"/></Flex> :(<Card
         style={{
           width: 400,
           boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
@@ -262,7 +277,7 @@ export default function LoginPage() {
         >
           Not a user? Sign up
         </Button>
-      </Card>
+      </Card>)}
     </StyledLoginPage>
   );
 }
