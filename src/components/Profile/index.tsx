@@ -30,7 +30,7 @@ import { updateProfileAPI } from "src/services/updateProfileAPI";
 const { Text } = Typography;
 
 export const Profile = () => {
-  const { userDetails } = useAppContext(); // Replace with your global state management
+  const { userDetails,setUserDetails } = useAppContext(); // Replace with your global state management
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [form] = Form.useForm();
   const [isEditable, setIsEditable] = useState(false);
@@ -42,10 +42,12 @@ export const Profile = () => {
     if (!values.user_first_name) {
       errors.user_first_name = "First name is required";
     }
+    else if (!/^[a-zA-Z]+$/.test(values.user_first_name)) errors.user_first_name = "First name must contain only letters";
 
     if (!values.user_last_name?.trim()) {
       errors.user_last_name = "Last name is required";
     }
+    else if (!/^[a-zA-Z]+$/.test(values.user_last_name)) errors.user_last_name = "Last name must contain only letters";
 
     if (!values.user_email?.trim()) {
       errors.user_email = "Email is required";
@@ -77,6 +79,7 @@ export const Profile = () => {
     if (!values.user_city?.trim()) {
       errors.user_city = "City is required";
     }
+     else if (!/^[a-zA-Z]+$/.test(values.user_city)) errors.user_city = "City must contain only letters";
 
     // State
     if (!values.user_state?.trim()) {
@@ -139,16 +142,34 @@ export const Profile = () => {
     setIsEditable(!isEditable);
   };
 
-  const handleFormSubmit = async (values: any) => {
-    // Simulate API call to update user profile
-    console.log("====================", values);
-    updateProfileAPI(values);
-    formik.resetForm({
-      values,
-    });
-    message.success("Profile updated successfully!");
-    setIsEditable(false);
-  };
+const handleFormSubmit = async (values: any) => {
+  try {
+    const response = await updateProfileAPI(values);
+
+    if (response.success) {
+      const updatedUser = {
+        ...userDetails,
+        ...values,
+      };
+
+      setUserDetails(updatedUser);
+
+      sessionStorage.setItem(
+        "userDetails",
+        JSON.stringify(updatedUser)
+      );
+
+      formik.resetForm({
+        values: updatedUser,
+      });
+
+      message.success("Profile updated successfully!");
+      setIsEditable(false);
+    }
+  } catch (error) {
+    message.error("Failed to update profile");
+  }
+};
 
   const handleCancel = () => {
     setIsEditable(false);
@@ -693,16 +714,68 @@ export const Profile = () => {
       <Tabs defaultActiveKey="profile" items={tabItems} />
 
       <Modal
-        title="Change Password"
-        open={isPasswordModalOpen}
-        onCancel={() => setIsPasswordModalOpen(false)}
-        footer={null}
-        destroyOnClose
+  title="Change Password"
+  open={isPasswordModalOpen}
+  onCancel={() => setIsPasswordModalOpen(false)}
+  footer={null}
+  destroyOnClose
+>
+  <Form layout="vertical">
+    <Form.Item
+      label="Current Password"
+      required
+    >
+      <Input.Password
+        placeholder="Enter current password"
+      />
+    </Form.Item>
+
+    <Form.Item
+      label="New Password"
+      required
+    >
+      <Input.Password
+        placeholder="Enter new password"
+      />
+    </Form.Item>
+
+    <Form.Item
+      label="Confirm New Password"
+      required
+    >
+      <Input.Password
+        placeholder="Confirm new password"
+      />
+    </Form.Item>
+
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "flex-end",
+        gap: "12px",
+        marginTop: "24px",
+      }}
+    >
+      <Button
+        onClick={() =>
+          setIsPasswordModalOpen(false)
+        }
       >
-        <Typography.Paragraph>
-          Password update functionality will be implemented here.
-        </Typography.Paragraph>
-      </Modal>
+        Cancel
+      </Button>
+
+      <Button
+        type="primary"
+        onClick={() => {
+          // TODO: Call change password API
+          setIsPasswordModalOpen(false);
+        }}
+      >
+        Update Password
+      </Button>
+    </div>
+  </Form>
+</Modal>
     </StyledProfilePage>
   );
 };
