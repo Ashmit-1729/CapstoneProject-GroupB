@@ -1,18 +1,15 @@
 import { useEffect } from "react";
-import { Outlet, Navigate } from "react-router-dom";
+import { Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAppContext } from "src/context/appContext";
 import AppLayout from "src/layout";
+import { authService } from "src/services/authService";
+import NotAccessPage from "src/utils/403";
 
 const PrivateRoutes = () => {
-  const { setUserDetails } = useAppContext();
-  // 1.After login, user details   // TODO
-  // 2.User entiteled routes from summary
+  const { userDetails, setUserDetails } = useAppContext();
+  const location = useLocation();
+  const sessionId = authService.getSessionToken();
 
-  // {
-  //     userRoutes:["dashboard", "storage"]
-  // }
-
-  // 1.Valid token: if not logout
   // 2. Valid Entitelment: notification of not having permission.
 
   useEffect(() => {
@@ -20,13 +17,32 @@ const PrivateRoutes = () => {
     setUserDetails(JSON.parse(details ?? ""));
   }, []);
 
-  return true ? (
+  if (!sessionId) {
+    return <Navigate to="/" replace />;
+  }
+
+  const serviceRouteMap: Record<string, string> = {
+    "/maintenance-orders": "Maintenance Orders",
+    "/work-instructions": "Work Instructions",
+    "/requests": "My Requests",
+    "/profile": "Profile"
+  };
+
+  const requiredService = serviceRouteMap[location.pathname];
+
+  if (requiredService) {
+    const hasAccess = userDetails?.services?.includes(requiredService);
+
+    if (!hasAccess) {
+      return <NotAccessPage />;
+    }
+  }
+
+  return (
     <AppLayout>
       <Outlet />
     </AppLayout>
-  ) : (
-    <Navigate to="/" />
-  );
+  )
 };
 
 export default PrivateRoutes;
