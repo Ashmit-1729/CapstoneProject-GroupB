@@ -17,7 +17,7 @@ import CryptoJS from "crypto-js";
 
 import { useAppContext } from "src/context/appContext";
 import { loginAPI } from "src/services/loginApi";
-import { getSummaryAPI } from "src/services/summaryAPi";
+import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 
 const { Title, Text } = Typography;
