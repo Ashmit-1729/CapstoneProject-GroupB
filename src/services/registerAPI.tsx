@@ -34,18 +34,8 @@ export const registerAPI= async (formData: FormFields) => {
 
       return response.data;
     } catch (error) {
-    //   throw new Error('Error fetching summary:', error);
+      console.error(error);
+      throw new Error('Error fetching summary');
     }
   }
-
-  // export const validateUsername= async (formData: Username) => {
-  //   console.log("reg", formData);
-  //   try {
-  //     const response = await apiClient("get", Endpoints.VALIDATE_USERNAME, formData);
-  //     return response.data;
-  //   } catch (error) {
-  //   //   throw new Error('Error validating username details:', error);
-  //   }
-  // }
-
   

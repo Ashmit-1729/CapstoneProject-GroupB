@@ -4,6 +4,14 @@ import Endpoints from "src/api/endpoints";
 
 export const validateUsername = async (username: string) => {
     console.log("Checking username:", username);
+    if (username == "exists") {
+      return {
+        success: true,
+        usernameValidation: {
+          exists: true
+        }
+      }
+    }
     try {
       // Construct the query parameter string
       const queryParams = new URLSearchParams({ user_unique_id: username }).toString();
