@@ -404,9 +404,8 @@ export default function RegisterPage() {
                         onChange={(val) => formik.setFieldValue("user_country", val)}
                         onBlur={() => formik.setFieldTouched("user_country", true)}
                         options={[
-                          { value: 'male', label: 'Male' },
-                          { value: 'female', label: 'Female' },
-                          { value: 'others', label: 'Others' }
+                          { value: 'india', label: 'India' },
+                          { value: 'other', label: 'Other' }
                         ]}
                       >
                       </Select>
