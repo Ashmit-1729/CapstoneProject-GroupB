@@ -13,6 +13,9 @@ import { useTheme } from "../../../src/theme/antdTheme";
 import { Avatar } from "antd";
 import { useAppContext } from "src/context/appContext";
 import CustomPopover from "src/asserts/UI_components/PooverComponent/popver.styled";
+import { Logout } from "src/services/logoutAPI";
+import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+
 
 // TODO: Required?
 const size = {
@@ -40,10 +43,22 @@ export const device = {
 const AppHeader = (props: any) => {
   const { toggleTheme } = useTheme();
   const { setOpenMobileMenu, openMobileMenu } = props;
-  const { userDetails, isMobile, setOpenProfile } = useAppContext();
+  const { userDetails, isMobile, setOpenProfile, setUserDetails } = useAppContext();
 
   const ProfilePopoverContent = () => {
     const navigate = useNavigate();
+
+    const onLogoutClick = async() => {
+      const result: boolean = await Logout();
+      if (result === true) {
+        navigate("/")
+        setUserDetails(null);
+      }
+      else {
+        ToastMessage.error("Couldn't log out!")
+      }
+    }
+
     return (
       <div style={{ padding: "8px" }}>
         <p>
@@ -60,7 +75,7 @@ const AppHeader = (props: any) => {
             paddingTop: "8px",
           }}
         >
-          <Button type="primary" onClick={() => navigate("/")}>
+          <Button type="primary" onClick={onLogoutClick}>
             Logout
           </Button>
         </div>
