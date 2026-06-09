@@ -1,6 +1,6 @@
 // import  { getSummaryAPI } from "src/services/summaryAPI";
 
-import { getSummaryAPI } from "src/services/summaryAPi";
+import { getSummaryAPI } from "src/services/summaryAPI";
 
 
 export { getSummaryAPI };

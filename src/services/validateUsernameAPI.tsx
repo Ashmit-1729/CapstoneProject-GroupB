@@ -1,18 +1,17 @@
 import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
-export const validateUsernameStub = async (username: string) => {
-  console.log("Mock validating username:", username);
-  return Promise.resolve({
-    success: true,
-    usernameValidation: {
-      exists: false
-    }
-  });
-};
 
 export const validateUsername = async (username: string) => {
     console.log("Checking username:", username);
+    if (username == "exists") {
+      return {
+        success: true,
+        usernameValidation: {
+          exists: true
+        }
+      }
+    }
     try {
       // Construct the query parameter string
       const queryParams = new URLSearchParams({ user_unique_id: username }).toString();

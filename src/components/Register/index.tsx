@@ -5,16 +5,16 @@ import { StyledRegisterPage } from "./register.styled";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import CryptoJS from "crypto-js";
 
-import { registerAPI, registerAPIStub } from "src/services/registerAPI";
+import { registerAPI } from "src/services/registerAPI";
 import {
   UserOutlined, IdcardOutlined, MailOutlined, PhoneOutlined, KeyOutlined,
   EnvironmentOutlined, PushpinOutlined, HomeOutlined,
   ProfileOutlined, PictureOutlined,
 } from "@ant-design/icons";
 
-import { validateUsername, validateUsernameStub } from "src/services/validateUsernameAPI";
-import { validateEmail, validateEmailStub } from "src/services/validateEmailAPI";
-import { validatePhone, validatePhoneStub } from "src/services/validatePhoneAPI";
+import { validateUsername } from "src/services/validateUsernameAPI";
+import { validateEmail } from "src/services/validateEmailAPI";
+import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
@@ -105,7 +105,7 @@ export default function RegisterPage() {
   const handleUsernameBlur = async (username: string) => {
     if (!username) return;
     try {
-      const response = await validateUsernameStub(username);
+      const response = await validateUsername(username);
       if (response.success && response.usernameValidation?.exists) {
         setUsernameError("Username already exists");
       } else setUsernameError(null);
@@ -115,8 +115,9 @@ export default function RegisterPage() {
   const handleEmailBlur = async (email: string) => {
     if (!email) return;
     try {
-      const response = await validateEmailStub(email);
+      const response = await validateEmail(email);
       if (response.success && response.emailValidation?.exists) {
+        console.log("here")
         setEmailError("Email already exists");
       } else setEmailError(null);
     } catch (error) { console.error(error); }
@@ -125,7 +126,7 @@ export default function RegisterPage() {
   const handlePhoneBlur = async (phone: string) => {
     if (!phone) return;
     try {
-      const response = await validatePhoneStub(phone);
+      const response = await validatePhone(phone);
       if (response.success && response.phoneValidation?.exists) {
         setPhoneError("Phone already exists");
       } else setPhoneError(null);
@@ -166,7 +167,7 @@ export default function RegisterPage() {
           user_org_limit: 1,
         };
 
-        const response = await registerAPIStub(formData);
+        const response = await registerAPI(formData);
         if (
           response?.status === 200 ||
           response?.status === 201 ||
@@ -186,6 +187,13 @@ export default function RegisterPage() {
       }
     },
   })
+
+  const handleFieldChange = (fieldName: keyof FieldType, value: string): void => {
+    formik.setFieldValue(fieldName, value);
+    if (fieldName === 'user_unique_id' && usernameError) handleUsernameBlur(value);
+    if (fieldName === 'user_email' && emailError) handleEmailBlur(value);
+    if (fieldName === 'user_phone' && phoneError) handlePhoneBlur(value);
+  };
 
   return (
     <StyledRegisterPage>
@@ -254,6 +262,7 @@ export default function RegisterPage() {
                           formik.handleBlur(e);
                           handleUsernameBlur(e.target.value);
                         }}
+                        onChange={(e) => handleFieldChange("user_unique_id", e.target.value)}
                         size="large" style={{ height: "50px" }} prefix={<UserOutlined style={iconStyle} />} placeholder="Username"
                       />
                     </Form.Item>
@@ -317,11 +326,12 @@ export default function RegisterPage() {
               {currentStep === 1 && (
                 <>
                   <Form.Item
-                    validateStatus={(formik.touched.user_email && formik.errors.user_email) ? "error" : ""}
-                    help={(formik.touched.user_email && formik.errors.user_email)}
+                    validateStatus={(formik.touched.user_email && formik.errors.user_email) || emailError ? "error" : ""}
+                    help={(formik.touched.user_email && formik.errors.user_email) || emailError}
                   >
                     <Input
                       {...formik.getFieldProps("user_email")}
+                      onChange={(e) => handleFieldChange("user_email", e.target.value)}
                       onBlur={(e) => { formik.handleBlur(e); handleEmailBlur(e.target.value); }}
                       size="large" style={{ height: "50px" }} prefix={<MailOutlined style={iconStyle} />} placeholder="Email"
                     />
@@ -330,7 +340,7 @@ export default function RegisterPage() {
                   <Form.Item
                     validateStatus={
                       (formik.touched.user_phone && formik.errors.user_phone) ||
-                        (formik.touched.prefix && formik.errors.prefix) ? "error" : ""
+                        (formik.touched.prefix && formik.errors.prefix) || phoneError ? "error" : ""
                     }
                     help={
                       (formik.touched.user_phone && formik.errors.user_phone) ||
@@ -348,6 +358,7 @@ export default function RegisterPage() {
                       />
                       <Input
                         {...formik.getFieldProps("user_phone")}
+                        onChange={(e) => handleFieldChange("user_phone", e.target.value)}
                         onBlur={(e) => { formik.handleBlur(e); handlePhoneBlur(e.target.value); }}
                         size="large" style={{ height: "50px" }} prefix={<PhoneOutlined style={iconStyle} />}
                       />
@@ -404,9 +415,8 @@ export default function RegisterPage() {
                         onChange={(val) => formik.setFieldValue("user_country", val)}
                         onBlur={() => formik.setFieldTouched("user_country", true)}
                         options={[
-                          { value: 'male', label: 'Male' },
-                          { value: 'female', label: 'Female' },
-                          { value: 'others', label: 'Others' }
+                          { value: 'india', label: 'India' },
+                          { value: 'other', label: 'Other' }
                         ]}
                       >
                       </Select>

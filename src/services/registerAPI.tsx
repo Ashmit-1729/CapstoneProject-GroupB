@@ -28,35 +28,14 @@ type FormFields = {
 //   user_unique_id: string;
 // }
 
-export const registerAPIStub = async (formData: FormFields) => {
-  try {
-    const response = await apiClient("post", Endpoints.SIGN_UP, formData);
-    return {
-      ...response.data,
-      success: true,
-    };
-  } catch (error) {
-  }
-};
-
 export const registerAPI= async (formData: FormFields) => {
     try {
       const response = await apiClient("post", Endpoints.SIGN_UP, formData);
 
       return response.data;
     } catch (error) {
-    //   throw new Error('Error fetching summary:', error);
+      console.error(error);
+      throw new Error('Error fetching summary');
     }
   }
-
-  // export const validateUsername= async (formData: Username) => {
-  //   console.log("reg", formData);
-  //   try {
-  //     const response = await apiClient("get", Endpoints.VALIDATE_USERNAME, formData);
-  //     return response.data;
-  //   } catch (error) {
-  //   //   throw new Error('Error validating username details:', error);
-  //   }
-  // }
-
   
