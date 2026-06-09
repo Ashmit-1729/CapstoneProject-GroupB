@@ -12,6 +12,7 @@ import {
 } from "antd";
 import { UserOutlined, KeyOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
+import { useFormik } from "formik";
 import CryptoJS from "crypto-js";
 
 import { useAppContext } from "src/context/appContext";
@@ -30,6 +31,23 @@ type FieldType = {
 };
 
 type SessionId = string;
+
+const validate = (values: FieldType) => {
+  const errors: { [K in keyof FieldType]: string } = {};
+
+  if (!values.user_unique_id) {
+    errors.user_unique_id = "Please input your username!";
+  }
+
+  if (!values.user_password) {
+    errors.user_password = "Please input your password!";
+  } else if (!/^(?=.*[A-Z])(?=.*[!@#$%^&*])/.test(values.user_password)) {
+    errors.user_password =
+      "Password must contain at least one uppercase letter and one special character!";
+  }
+
+  return errors;
+};
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -64,49 +82,51 @@ export default function LoginPage() {
     }
   };
 
-  const onFinish: FormProps<FieldType>["onFinish"] = async (values) => {
-    const user_unique_id = values?.user_unique_id || "";
-    const user_password = values?.user_password || "";
+  const formik = useFormik({
+    initialValues: {
+      user_unique_id: "",
+      user_password: "",
+      remember: false
+    },
+    validate,
+    onSubmit: async (values) => {
+      const user_unique_id = values?.user_unique_id || "";
+      const user_password = values?.user_password || "";
 
-    const encryptedPassword = CryptoJS.AES.encrypt(
-      user_password,
-      SECRET_KEY
-    ).toString();
+      const encryptedPassword = CryptoJS.AES.encrypt(
+        user_password,
+        SECRET_KEY
+      ).toString();
 
-    const formData = {
-      user_unique_id,
-      user_password: encryptedPassword,
-    };
+      const formData = {
+        user_unique_id,
+        user_password: encryptedPassword,
+      };
 
-    try {
-      const response = await loginAPI(formData);
+      try {
+        const response = await loginAPI(formData);
 
-      const sessionId = response?.data?.sessionId;
+        const sessionId = response?.data?.sessionId;
 
-      if (
-        response &&
-        (response.status === 200 || response.status === 201)
-      ) {
-        getSummary(sessionId);
-      } else {
+        if (
+          response &&
+          (response.status === 200 || response.status === 201)
+        ) {
+          getSummary(sessionId);
+        } else {
+          ToastMessage.error(
+            "Please add valid credentials",
+            3
+          );
+        }
+      } catch (err) {
         ToastMessage.error(
-          "Please add valid credentials",
+          "Something went wrong please try again",
           3
         );
       }
-    } catch (err) {
-      ToastMessage.error(
-        "Something went wrong please try again",
-        3
-      );
     }
-  };
-
-  const onFinishFailed: FormProps<FieldType>["onFinishFailed"] = (
-    errorInfo
-  ) => {
-    console.log("Failed:", errorInfo);
-  };
+  })
 
   return (
     <StyledLoginPage>
@@ -131,100 +151,98 @@ export default function LoginPage() {
           </Text>
         </Flex>
 
-        <Form
-          name="login"
-          layout="vertical"
-          initialValues={{ remember: true }}
-          onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
-          autoComplete="off"
-        >
-          <Form.Item<FieldType>
-            name="user_unique_id"
-            rules={[
-              {
-                required: true,
-                message: "Please input your username!",
-              },
-            ]}
-          >
-            <Input
-              style={{ height: "50px" }}
-              prefix={
-                <UserOutlined
-                  style={{
-                    color: "grey",
-                    marginRight: 8,
-                  }}
-                />
-              }
-              placeholder="Username"
-            />
-          </Form.Item>
-
-          <Form.Item<FieldType>
-            name="user_password"
-            rules={[
-              {
-                required: true,
-                message: "Please input your password!",
-              },
-              {
-                pattern: /^(?=.*[A-Z])(?=.*[!@#$%^&*])/,
-                message:
-                  "Password must contain at least one uppercase letter and one special character!",
-              },
-            ]}
-          >
-            <Input.Password
-              style={{ height: "50px" }}
-              prefix={
-                <KeyOutlined
-                  style={{
-                    color: "grey",
-                    marginRight: 8,
-                  }}
-                />
-              }
-              placeholder="Password"
-            />
-          </Form.Item>
-
-          <Flex
-            justify="space-between"
-            align="center"
-            style={{ marginBottom: 24 }}
+        <form onSubmit={formik.handleSubmit}>
+          <Form
+          component={false}
+            layout="vertical"
+            autoComplete="off"
           >
             <Form.Item
-              name="remember"
-              valuePropName="checked"
-              noStyle
+              validateStatus={
+                formik.touched.user_unique_id && formik.errors.user_unique_id
+                  ? "error"
+                  : ""
+              }
+              help={
+                formik.touched.user_unique_id && formik.errors.user_unique_id
+              }
             >
-              <Checkbox>Remember me</Checkbox>
+              <Input
+                {...formik.getFieldProps("user_unique_id")}
+                style={{ height: "50px" }}
+                prefix={
+                  <UserOutlined
+                    style={{
+                      color: "grey",
+                      marginRight: 8,
+                    }}
+                  />
+                }
+                placeholder="Username"
+              />
             </Form.Item>
 
-            <Button
-              type="link"
-              onClick={() =>
-                alert("Forgot Password functionality pending")
+            <Form.Item
+              validateStatus={
+                formik.touched.user_password && formik.errors.user_password
+                  ? "error"
+                  : ""
               }
-              style={{ padding: 0 }}
+              help={
+                formik.touched.user_password && formik.errors.user_password
+              }
             >
-              Forgot password?
-            </Button>
-          </Flex>
+              <Input.Password
+                {...formik.getFieldProps("user_password")}
+                style={{ height: "50px" }}
+                prefix={
+                  <KeyOutlined
+                    style={{
+                      color: "grey",
+                      marginRight: 8,
+                    }}
+                  />
+                }
+                placeholder="Password"
+              />
+            </Form.Item>
 
-          <Form.Item style={{ marginBottom: 0 }}>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              size="large"
+            <Flex
+              justify="space-between"
+              align="center"
+              style={{ marginBottom: 24 }}
             >
-              Sign In
-            </Button>
-          </Form.Item>
-        </Form>
+              <Form.Item
+                name="remember"
+                valuePropName="checked"
+                noStyle
+              >
+                <Checkbox>Remember me</Checkbox>
+              </Form.Item>
+
+              <Button
+                type="link"
+                onClick={() =>
+                  alert("Forgot Password functionality pending")
+                }
+                style={{ padding: 0 }}
+              >
+                Forgot password?
+              </Button>
+            </Flex>
+
+            <Form.Item style={{ marginBottom: 0 }}>
+              <Button
+                type="primary"
+                htmlType="submit"
+                block
+                size="large"
+              >
+                Sign In
+              </Button>
+            </Form.Item>
+          </Form>
+        </form>
 
         <Divider
           plain

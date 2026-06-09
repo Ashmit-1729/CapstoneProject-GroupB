@@ -7,7 +7,7 @@
 - [x] **Register Page:** Build the UI for the `/register` route.
 - [ ] **Forgot Password:** Build the password reset flow.
 ## Form Validation
-- [ ] **Add Form Validation:** For Login and Register Page
+- [x] **Add Form Validation:** For Login and Register Page
 ## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
