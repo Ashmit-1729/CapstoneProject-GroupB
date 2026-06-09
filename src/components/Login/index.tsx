@@ -61,8 +61,9 @@ export default function LoginPage() {
     const sessionId = authService.getSessionToken();
     if (sessionId) {
       navigate('/assets');
+    } else {
+      setChecking(false);
     }
-    setChecking(false);
   }, [navigate]);
 
   const getSummary = async (sessionId: SessionId) => {

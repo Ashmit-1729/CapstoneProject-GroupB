@@ -14,7 +14,9 @@ const PrivateRoutes = () => {
 
   useEffect(() => {
     let details = sessionStorage.getItem("userDetails");
-    setUserDetails(JSON.parse(details ?? ""));
+    if (details) {
+      setUserDetails(JSON.parse(details ?? ""));
+    }
   }, []);
 
   if (!sessionId) {

@@ -1,8 +1,8 @@
-import React from "react";
-import { Card, Steps, Typography, Image, Button } from "antd";
+import React, { useState } from "react";
+import { Card, Steps, Typography, Image, Button, Flex, Modal } from "antd";
+import { CheckCircleOutlined } from "@ant-design/icons";
 
-const { Title, Paragraph } = Typography;
-
+const { Title, Paragraph, Text } = Typography;
 
 type InstructionStep = {
   step: number;
@@ -48,6 +48,23 @@ const demoInstructions: InstructionStep[] = [
 ];
 
 const WorkInstructionsDemo: React.FC = () => {
+  const [currentStep, setCurrentStep] = useState<number>(0);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const numSteps = demoInstructions.length;
+  const clickHandlerIncrease = () => {
+    if (currentStep === numSteps) {
+      setModalOpen(true)
+      return;
+    }
+    else {
+      setCurrentStep(val => val + 1)
+      if (currentStep === numSteps - 1) setModalOpen(true)
+    };
+  }
+  const clickHandlerDecrease = () => {
+    if (currentStep === 0) return;
+    setCurrentStep(val => val - 1);
+  }
   return (
     <div style={{ padding: "24px", maxWidth: 800, margin: "0 auto" }}>
       <Card
@@ -62,16 +79,16 @@ const WorkInstructionsDemo: React.FC = () => {
         </Paragraph>
 
         <Steps
-  direction="vertical"
-  current={0}
-  items={demoInstructions.map((step, index) => ({
-    title: `Step ${step.step}: ${step.title}`,
-    status: index === 0 ? "process" : "wait",
-    description: (
-      <div style={{ fontWeight: index === 0 ? 500 : 400 }}>
-        <p>{step.instruction}</p>
+          orientation="vertical"
+          current={currentStep}
+          items={demoInstructions.map((step, index) => ({
+            title: `Step ${step.step}: ${step.title}`,
+            status: index === currentStep ? "process" : index < currentStep ? "finish" : "wait",
+            description: (
+              <div style={{ fontWeight: index === currentStep ? 500 : 400 }}>
+                <p>{step.instruction}</p>
 
-        {/* {step.image && (
+                {/* {step.image && (
           <Image
             src={step.image}
             alt={step.title}
@@ -86,16 +103,52 @@ const WorkInstructionsDemo: React.FC = () => {
             }}
           />
         )} */}
-      </div>
-    ),
-  }))}
-/>
-
+              </div>
+            ),
+          }))}
+        />
 
         <div style={{ textAlign: "right", marginTop: 24 }}>
-          <Button type="primary">Mark as Completed</Button>
+          <Flex gap="small" justify="flex-end" wrap="wrap">
+            <Button danger onClick={clickHandlerDecrease} type="primary">Go Back to Previous Step</Button>
+            <Button onClick={clickHandlerIncrease} type="primary">Mark as Completed</Button>
+          </Flex>
         </div>
       </Card>
+      <Modal
+        centered
+        closable={false}
+        footer={null}
+        open={modalOpen}
+        onOk={() => setModalOpen(false)}
+        onCancel={() => setModalOpen(false)}
+        width={{
+          xs: '90%',
+          sm: '80%',
+          md: '70%',
+          lg: '60%',
+          xl: '50%',
+          xxl: '40%',
+        }}
+      >
+        <div style={{ textAlign: "center", padding: "24px" }}>
+          <CheckCircleOutlined
+            style={{
+              fontSize: "56px",
+              color: "#52c41a",
+              marginBottom: "16px"
+            }}
+          />
+
+          <Title level={3}>
+            Congratulations!
+          </Title>
+
+          <Text type="secondary">
+            You have successfully completed the task.
+          </Text>
+        </div>
+      </Modal>
     </div>
   );
 };
