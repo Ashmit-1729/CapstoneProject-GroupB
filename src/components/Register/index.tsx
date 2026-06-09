@@ -5,16 +5,16 @@ import { StyledRegisterPage } from "./register.styled";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import CryptoJS from "crypto-js";
 
-import { registerAPI, registerAPIStub } from "src/services/registerAPI";
+import { registerAPI } from "src/services/registerAPI";
 import {
   UserOutlined, IdcardOutlined, MailOutlined, PhoneOutlined, KeyOutlined,
   EnvironmentOutlined, PushpinOutlined, HomeOutlined,
   ProfileOutlined, PictureOutlined,
 } from "@ant-design/icons";
 
-import { validateUsername, validateUsernameStub } from "src/services/validateUsernameAPI";
-import { validateEmail, validateEmailStub } from "src/services/validateEmailAPI";
-import { validatePhone, validatePhoneStub } from "src/services/validatePhoneAPI";
+import { validateUsername} from "src/services/validateUsernameAPI";
+import { validateEmail } from "src/services/validateEmailAPI";
+import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
@@ -105,7 +105,7 @@ export default function RegisterPage() {
   const handleUsernameBlur = async (username: string) => {
     if (!username) return;
     try {
-      const response = await validateUsernameStub(username);
+      const response = await validateUsername(username);
       if (response.success && response.usernameValidation?.exists) {
         setUsernameError("Username already exists");
       } else setUsernameError(null);
@@ -115,7 +115,7 @@ export default function RegisterPage() {
   const handleEmailBlur = async (email: string) => {
     if (!email) return;
     try {
-      const response = await validateEmailStub(email);
+      const response = await validateEmail(email);
       if (response.success && response.emailValidation?.exists) {
         setEmailError("Email already exists");
       } else setEmailError(null);
@@ -125,7 +125,7 @@ export default function RegisterPage() {
   const handlePhoneBlur = async (phone: string) => {
     if (!phone) return;
     try {
-      const response = await validatePhoneStub(phone);
+      const response = await validatePhone(phone);
       if (response.success && response.phoneValidation?.exists) {
         setPhoneError("Phone already exists");
       } else setPhoneError(null);
@@ -166,7 +166,7 @@ export default function RegisterPage() {
           user_org_limit: 1,
         };
 
-        const response = await registerAPIStub(formData);
+        const response = await registerAPI(formData);
         if (
           response?.status === 200 ||
           response?.status === 201 ||

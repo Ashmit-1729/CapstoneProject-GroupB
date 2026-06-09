@@ -2,9 +2,9 @@ import { devEnv } from "src/utils/constants";
 
 // We define the Endpoints interface
 export interface Endpoints {
-    VALIDATE_USERNAME: "/validate-username" | "/validate-username.json";
-    VALIDATE_EMAIL: "/validate-email" | "/validate-email.json";
-    VALIDATE_PHONE: "/validate-phone" | "/validate-phone.json";
+    VALIDATE_USERNAME: "/validate-username" | "/validateUsername.json";
+    VALIDATE_EMAIL: "/validate-email" | "/validateEmail.json";
+    VALIDATE_PHONE: "/validate-phone" | "/validatePhoneNumber.json";
     LOGIN:"/login" | "/login.json";
     SIGN_UP:"/register" | '/register.json';
     GET_SUMMARY: "/summary" | "/summary.json";
@@ -18,9 +18,9 @@ const isDevEnv: boolean = process.env.REACT_APP_ENVIRONMENT === devEnv.DEV;
 if (isDevEnv) {
     // If in development environment, use BE endpoint
     Endpoints = {
-        VALIDATE_USERNAME: "/validate-username.json",
-        VALIDATE_EMAIL: "/validate-email.json",
-        VALIDATE_PHONE: "/validate-phone.json",
+        VALIDATE_USERNAME: "/validateUsername.json",
+        VALIDATE_EMAIL: "/validateEmail.json",
+        VALIDATE_PHONE: "/validatePhoneNumber.json",
         GET_SUMMARY: "/summary.json",
         LOGIN: "/login.json",
         SIGN_UP:'/register.json',
