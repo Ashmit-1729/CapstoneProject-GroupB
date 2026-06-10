@@ -21,16 +21,20 @@ import {
   Modal,
   DatePicker,
   Popconfirm,
+  Badge,
 } from "antd";
 import {
   EditOutlined,
   SaveOutlined,
   CloseOutlined,
   UserOutlined,
+  CameraOutlined,
 } from "@ant-design/icons";
 import { updateProfileAPI } from "src/services/updateProfileAPI";
 import { Logout } from "src/services/logoutAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
+import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -38,6 +42,7 @@ const { Text } = Typography;
 export const Profile = () => {
   const { userDetails, setUserDetails } = useAppContext(); // Replace with your global state management
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [isUploadPictureModalOpen, setIsUploadPictureModalOpen] = useState<boolean>(false);
   const [form] = Form.useForm();
   const [isEditable, setIsEditable] = useState(false);
   const { Option } = Select;
@@ -51,6 +56,26 @@ export const Profile = () => {
       navigate("/");
     } else {
       ToastMessage.error("Couldn't log out!");
+    }
+  };
+
+  const handleAvatarSave = async (image_link: string | undefined | null) => {
+    try {
+      const response = await uploadPictureAPI(image_link);
+      if (response.success) {
+        const updatedUser = {
+          ...userDetails,
+          user_img: response.image_link,
+        };
+
+        setUserDetails(updatedUser);
+        sessionStorage.setItem("userDetails", JSON.stringify(updatedUser));
+
+        ToastMessage.success("Profile picture saved!");
+        setIsUploadPictureModalOpen(false);
+      }
+    } catch (error) {
+      ToastMessage.error("There was an error saving the profile picture!");
     }
   };
 
@@ -271,14 +296,27 @@ export const Profile = () => {
         <Card className="profile-sidebar">
           <div className="profile-sidebar-content">
             <div className="profile-user-section">
-              <Avatar
-                size={64}
-                icon={<UserOutlined />}
-                className="profile-avatar"
+              <Badge
+                count={
+                  <Button
+                    type="primary"
+                    shape="circle"
+                    icon={<CameraOutlined />}
+                    size="small"
+                    onClick={() => setIsUploadPictureModalOpen(true)}
+                  />
+                }
+                offset={[-4, 56]}
               >
-                {userDetails?.user_first_name?.[0]}
-              </Avatar>
-
+                <Avatar
+                  size={64}
+                  icon={<UserOutlined />}
+                  src={userDetails?.user_img ?? null}
+                  className="profile-avatar"
+                >
+                  {!userDetails?.user_img && userDetails?.user_first_name?.[0]}
+                </Avatar>
+              </Badge>
               <div className="profile-user-info">
                 <Typography.Title level={4} className="profile-name">
                   {userDetails?.user_first_name} {userDetails?.user_last_name}
@@ -354,7 +392,7 @@ export const Profile = () => {
                   name="user_first_name"
                   validateStatus={
                     formik.touched.user_first_name &&
-                    formik.errors.user_first_name
+                      formik.errors.user_first_name
                       ? "error"
                       : ""
                   }
@@ -389,7 +427,7 @@ export const Profile = () => {
                   name="user_middle_name"
                   validateStatus={
                     formik.touched.user_middle_name &&
-                    formik.errors.user_middle_name
+                      formik.errors.user_middle_name
                       ? "error"
                       : ""
                   }
@@ -424,7 +462,7 @@ export const Profile = () => {
                   name="user_last_name"
                   validateStatus={
                     formik.touched.user_last_name &&
-                    formik.errors.user_last_name
+                      formik.errors.user_last_name
                       ? "error"
                       : ""
                   }
@@ -517,9 +555,8 @@ export const Profile = () => {
                       addonBefore={userDetails?.prefix}
                     />
                   ) : (
-                    <Text>{`${userDetails?.prefix || ""}${
-                      userDetails?.user_phone
-                    }`}</Text>
+                    <Text>{`${userDetails?.prefix || ""}${userDetails?.user_phone
+                      }`}</Text>
                   )}
                 </Form.Item>
               </Col>
@@ -910,6 +947,12 @@ export const Profile = () => {
           </div>
         </Form>
       </Modal>
+      <ProfilePicUploadModal
+        isOpen={isUploadPictureModalOpen}
+        currentImage={userDetails?.user_img}
+        onCancel={() => setIsUploadPictureModalOpen(false)}
+        onSave={handleAvatarSave}
+      />
     </StyledProfilePage>
   );
 };
