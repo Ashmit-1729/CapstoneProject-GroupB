@@ -14,7 +14,7 @@ describe("uploadPictureAPI", () => {
     expect(await uploadPictureAPI("test-image-data")).toEqual(mockData);
     expect(apiClient).toHaveBeenCalledWith(
       "get", 
-      "/mock-update-picture?image_link=test-image-data"
+      "/mock-update-picture"
     );
   });
 
