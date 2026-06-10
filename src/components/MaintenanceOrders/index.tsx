@@ -34,9 +34,7 @@ const getStatusTag = (
 };
 
 const MaintenanceOrders: React.FC = () => {
-  const [statusFilter, setStatusFilter] = useState<
-    MaintenanceOrder["status"] | undefined
-  >(undefined);
+const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
 
   const filteredOrders: MaintenanceOrder[] = statusFilter
     ? mockOrders.filter((order) => order.status === statusFilter)

@@ -3,6 +3,7 @@ import { UserServices } from "./components/UserServices";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { AppContextProvider } from "./context/appContext";
 import NotFoundPage from "./utils/404";
+import NoAccessPage from "./utils/403";
 import LoginPage from "./components/Login";
 import ThemeProvider from "./theme/antdTheme";
 import PrivateRoutes from "./protected_routes/ProtectedRoutes";
@@ -38,6 +39,7 @@ function App() {
                 <Route path="requests" element={<MyRequests />} />
                 <Route path="profile" element={<Profile />} />
               </Route>
+              <Route path="/403" element={<NoAccessPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </ThemeProvider>
