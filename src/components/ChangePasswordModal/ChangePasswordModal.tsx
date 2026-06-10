@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { verifyPassAPI } from "src/services/verifyPassAPI";
 import CryptoJS from "crypto-js";
+import { changePassAPI } from "src/services/changePassAPI";
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -65,9 +66,14 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                 ).toString();
                 const response = await verifyPassAPI(user_unique_id, encryptedPasswordCurr);
                 if (response?.success) {
-                    ToastMessage.success("Password changed successfully!", 3);
-                    formik.resetForm();
-                    onCancel();
+                    const responseChange = await changePassAPI({password: encryptedPasswordNew, user_unique_id: user_unique_id});
+                    if (responseChange?.success) {
+                        ToastMessage.success("Password changed successfully!", 3);
+                        formik.resetForm();
+                        onCancel();
+                    } else {
+                        ToastMessage.error("Coudn't change password");
+                    }
                 } else {
                     ToastMessage.error("Incorrect current password.", 3);
                 }
