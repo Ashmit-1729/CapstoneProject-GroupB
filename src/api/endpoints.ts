@@ -12,6 +12,7 @@ export interface Endpoints {
     UPDATE_PICTURE: "/update-picture" | "/uploadPicture.json";
     DELETE: "/delete" | "/delete.json";
     VERIFY_PASS: "/verify-pass" | "/verifyPass.json"
+    CHANGE_PASS: "/change-pass" | "/changePass.json"
 }
 
 // We declare and initialize the Endpoints object based on the environment
@@ -30,7 +31,8 @@ if (isDevEnv) {
         UPDATE_PROFILE:'/updateProfile.json',
         UPDATE_PICTURE:'/uploadPicture.json',
         DELETE: "/delete.json",
-        VERIFY_PASS: "/verifyPass.json"
+        VERIFY_PASS: "/verifyPass.json",
+        CHANGE_PASS: "/changePass.json"
     };
 } else {
     // Otherwise, use stubs endpoint
@@ -44,7 +46,8 @@ if (isDevEnv) {
         UPDATE_PROFILE:'/update-profile',
         UPDATE_PICTURE:'/update-picture',
         DELETE: '/delete.json',
-        VERIFY_PASS: '/verify-pass'
+        VERIFY_PASS: '/verify-pass',
+        CHANGE_PASS: '/change-pass'
     };
 }
 
