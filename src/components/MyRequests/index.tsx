@@ -1,15 +1,18 @@
 import React, { useState } from "react";
 import {
-  Card,
   Typography,
   Tag,
-  Space,
   Button,
   List,
   Modal,
   Form,
   Input,
   InputNumber,
+  Segmented,
+  Select,
+  Steps,
+  Col,
+  Row,
 } from "antd";
 import { useFormik } from "formik";
 import {
@@ -19,11 +22,14 @@ import {
   PlusOutlined,
 } from "@ant-design/icons";
 
+import { StyledMyRequestsPage, StyledRequestCard } from "./myrequests.styled";
+
 const { Title } = Typography;
 
 interface RequestItem {
   key: string;
   partName: string;
+
   quantity: number;
   status: "Pending" | "Approved" | "Delivered";
   requestedOn: string;
@@ -59,8 +65,30 @@ const statusColors: Record<string, string> = {
   Delivered: "green",
 };
 
+const getCurrentStep = (status: RequestItem["status"]) => {
+  switch (status) {
+    case "Pending":
+      return 0;
+    case "Approved":
+      return 1;
+    case "Delivered":
+      return 2;
+    default:
+      return 0;
+  }
+};
+
 const MyRequests: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<RequestItem | null>(
+    null,
+  );
+
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+
+  const [statusFilter, setStatusFilter] = useState<
+    "All" | "Pending" | "Approved" | "Delivered"
+  >("All");
 
   const [requests, setRequests] = useState<RequestItem[]>(() => {
     const storedRequests = sessionStorage.getItem("requests");
@@ -69,17 +97,19 @@ const MyRequests: React.FC = () => {
       return JSON.parse(storedRequests);
     }
 
-    sessionStorage.setItem(
-      "requests",
-      JSON.stringify(defaultRequests)
-    );
+    sessionStorage.setItem("requests", JSON.stringify(defaultRequests));
 
     return defaultRequests;
   });
 
+  const filteredRequests =
+    statusFilter === "All"
+      ? requests
+      : requests.filter((request) => request.status === statusFilter);
+
   const formik = useFormik({
     initialValues: {
-      partName: "",
+      partName: "Compressor",
       quantity: 1,
     },
 
@@ -100,26 +130,67 @@ const MyRequests: React.FC = () => {
 
       setRequests(updatedRequests);
 
-      sessionStorage.setItem(
-        "requests",
-        JSON.stringify(updatedRequests)
-      );
+      sessionStorage.setItem("requests", JSON.stringify(updatedRequests));
 
       resetForm();
       setIsModalOpen(false);
     },
   });
 
+  const partDescriptions: Record<string, string> = {
+    Compressor: `
+Power Rating: 18 MW
+Material: Titanium Alloy
+Weight: 320 kg
+Operating Temperature: 450°C
+Function: Compresses incoming air before combustion.
+`,
+
+    "Fan Blade": `
+Material: Carbon Fiber Composite
+Length: 1.2 m
+Weight: 8 kg
+Max RPM: 3,500
+Function: Generates primary engine airflow.
+`,
+
+    "Exhaust Nozzle": `
+Material: Nickel-Based Superalloy
+Diameter: 0.9 m
+Weight: 95 kg
+Temperature Tolerance: 1,200°C
+Function: Controls exhaust gas flow and thrust output.
+`,
+
+    "Turbine Blade": `
+Material: Single-Crystal Superalloy
+Weight: 2.5 kg
+Temperature Tolerance: 1,500°C
+Max Rotational Speed: 12,000 RPM
+Function: Extracts energy from high-temperature gases.
+`,
+
+    "Combustion Chamber Liner": `
+Material: Heat-Resistant Alloy Steel
+Thickness: 12 mm
+Weight: 75 kg
+Temperature Tolerance: 1,300°C
+Function: Protects the combustion chamber from thermal stress and erosion.
+`,
+
+    "Fuel Injector": `
+Material: Stainless Steel
+Flow Rate: 250 L/hr
+Operating Pressure: 3,500 psi
+Weight: 1.2 kg
+Function: Delivers fuel into the combustion chamber with precision.
+`,
+  };
+
   return (
-    <div style={{ padding: 16 }}>
-      <Space
-        style={{
-          width: "100%",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <Title level={4} style={{ margin: 0 }}>
+    <StyledMyRequestsPage>
+      <div className="page-header">
+        <Title level={4} className="page-title">
           My Requests
         </Title>
 
@@ -130,55 +201,103 @@ const MyRequests: React.FC = () => {
         >
           Add Request
         </Button>
-      </Space>
+      </div>
 
-      <List
-        dataSource={requests}
-        renderItem={(item) => (
-          <Card
-            key={item.key}
-            title={item.partName}
-            style={{
-              marginBottom: 16,
-              borderRadius: 8,
-            }}
-            extra={
-              <Tag
-                color={statusColors[item.status]}
-                icon={
-                  item.status === "Delivered" ? (
-                    <CheckCircleOutlined />
-                  ) : (
-                    <ClockCircleOutlined />
-                  )
+      <div className="filters-container">
+        <Select
+          value={statusFilter}
+          onChange={(value) =>
+            setStatusFilter(
+              value as "All" | "Pending" | "Approved" | "Delivered",
+            )
+          }
+          className="filter-select"
+          options={[
+            {
+              label: `All Requests (${requests.length})`,
+              value: "All",
+            },
+            {
+              label: `Pending (${
+                requests.filter((r) => r.status === "Pending").length
+              })`,
+              value: "Pending",
+            },
+            {
+              label: `Approved (${
+                requests.filter((r) => r.status === "Approved").length
+              })`,
+              value: "Approved",
+            },
+            {
+              label: `Delivered (${
+                requests.filter((r) => r.status === "Delivered").length
+              })`,
+              value: "Delivered",
+            },
+          ]}
+        />
+      </div>
+
+      <Row gutter={[16, 16]}>
+        {filteredRequests.length > 0 ? (
+          filteredRequests.map((item) => (
+            <Col key={item.key} xs={24} sm={24} md={12} lg={8} xl={8}>
+              <StyledRequestCard
+                title={item.partName}
+                className="request-card"
+                extra={
+                  <Tag
+                    color={statusColors[item.status]}
+                    icon={
+                      item.status === "Delivered" ? (
+                        <CheckCircleOutlined />
+                      ) : (
+                        <ClockCircleOutlined />
+                      )
+                    }
+                  >
+                    {item.status}
+                  </Tag>
                 }
               >
-                {item.status}
-              </Tag>
-            }
-          >
-            <Space direction="vertical">
-              <div>
-                <strong>Quantity:</strong> {item.quantity}
-              </div>
+                <div className="request-details">
+                  <div>
+                    <strong>Quantity:</strong> {item.quantity}
+                  </div>
 
-              <div>
-                <strong>Requested On:</strong>{" "}
-                {item.requestedOn}
-              </div>
+                  <div>
+                    <strong>Requested On:</strong> {item.requestedOn}
+                  </div>
 
-              <Button
-                type="link"
-                icon={<FileSearchOutlined />}
-                style={{ padding: 0 }}
-              >
-                View Details
-              </Button>
-            </Space>
-          </Card>
+                  <Button
+                    type="link"
+                    icon={<FileSearchOutlined />}
+                    className="view-details-btn"
+                    onClick={() => {
+                      setSelectedRequest(item);
+                      setIsDetailsModalOpen(true);
+                    }}
+                  >
+                    View Details
+                  </Button>
+                </div>
+              </StyledRequestCard>
+            </Col>
+          ))
+        ) : (
+          <Col span={24}>
+            <div
+              style={{
+                textAlign: "center",
+                padding: "40px",
+              }}
+            >
+              No requests found
+            </div>
+          </Col>
         )}
-      />
-
+      </Row>
       <Modal
         title="Add New Request"
         open={isModalOpen}
@@ -191,35 +310,76 @@ const MyRequests: React.FC = () => {
       >
         <Form layout="vertical">
           <Form.Item label="Part Name">
-            <Input
-              name="partName"
-              placeholder="Enter part name"
+            <Select
               value={formik.values.partName}
-              onChange={formik.handleChange}
+              placeholder="Select a part"
+              onChange={(value) => formik.setFieldValue("partName", value)}
+              options={Object.keys(partDescriptions).map((part) => ({
+                label: part,
+                value: part,
+              }))}
             />
           </Form.Item>
 
           <Form.Item label="Quantity">
             <InputNumber
               min={1}
-              style={{ width: "100%" }}
               value={formik.values.quantity}
-              onChange={(value) =>
-                formik.setFieldValue("quantity", value || 1)
-              }
+              style={{ width: "100%" }}
+              onChange={(value) => formik.setFieldValue("quantity", value || 1)}
             />
           </Form.Item>
 
-          <Button
-            type="primary"
-            block
-            onClick={() => formik.handleSubmit()}
-          >
+          <Button type="primary" block onClick={() => formik.handleSubmit()}>
             Submit Request
           </Button>
         </Form>
       </Modal>
-    </div>
+
+      <Modal
+        title="Request Details"
+        open={isDetailsModalOpen}
+        footer={null}
+        onCancel={() => setIsDetailsModalOpen(false)}
+      >
+        {selectedRequest && (
+          <>
+            <Typography.Title level={5}>
+              {selectedRequest.partName}
+            </Typography.Title>
+
+            <div>
+              <strong>Description:</strong>
+              <Typography.Paragraph
+                style={{
+                  whiteSpace: "pre-line",
+                  marginTop: 8,
+                }}
+              >
+                {partDescriptions[selectedRequest.partName]}
+              </Typography.Paragraph>
+            </div>
+
+            <Typography.Paragraph>
+              <strong>Quantity:</strong> {selectedRequest.quantity}
+            </Typography.Paragraph>
+
+            <Typography.Paragraph>
+              <strong>Order Date:</strong> {selectedRequest.requestedOn}
+            </Typography.Paragraph>
+
+            <Steps
+              current={getCurrentStep(selectedRequest.status)}
+              items={[
+                { title: "Pending" },
+                { title: "Approved" },
+                { title: "Delivered" },
+              ]}
+            />
+          </>
+        )}
+      </Modal>
+    </StyledMyRequestsPage>
   );
 };
 
