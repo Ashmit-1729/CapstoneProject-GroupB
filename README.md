@@ -3,7 +3,7 @@
 - [ ] **Decouple Styles:** - Currently Pending: Login, Register
 ## Backend Implementation
 - [ ] **Security:** Implement encryption for password hashing and verification at SERVER SIDE.
-- [ ] **Forgot Password:** Build the password reset flow.
+- [ ] **Implement Stub:** Implement stub for forget password
 ## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
