@@ -36,6 +36,7 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { deleteAPI } from "src/services/deleteAPI";
+import { ChangePasswordModal } from "../ChangePasswordModal/ChangePasswordModal";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -909,51 +910,11 @@ export const Profile = () => {
   return (
     <StyledProfilePage>
       <Tabs defaultActiveKey="profile" items={tabItems} />
-
-      <Modal
-        title="Change Password"
-        open={isPasswordModalOpen}
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        user_unique_id={userDetails.user_unique_id}
         onCancel={() => setIsPasswordModalOpen(false)}
-        footer={null}
-        destroyOnClose
-      >
-        <Form layout="vertical">
-          <Form.Item label="Current Password" required>
-            <Input.Password placeholder="Enter current password" />
-          </Form.Item>
-
-          <Form.Item label="New Password" required>
-            <Input.Password placeholder="Enter new password" />
-          </Form.Item>
-
-          <Form.Item label="Confirm New Password" required>
-            <Input.Password placeholder="Confirm new password" />
-          </Form.Item>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              gap: "12px",
-              marginTop: "24px",
-            }}
-          >
-            <Button onClick={() => setIsPasswordModalOpen(false)}>
-              Cancel
-            </Button>
-
-            <Button
-              type="primary"
-              onClick={() => {
-                // TODO: Call change password API
-                setIsPasswordModalOpen(false);
-              }}
-            >
-              Update Password
-            </Button>
-          </div>
-        </Form>
-      </Modal>
+      />
       <ProfilePicUploadModal
         isOpen={isUploadPictureModalOpen}
         currentImage={userDetails?.user_img}
