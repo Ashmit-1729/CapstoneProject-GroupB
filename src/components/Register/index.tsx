@@ -1,4 +1,4 @@
-import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space, Divider } from "antd";
+import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space, Divider, Avatar } from "antd";
 import { useState } from 'react';
 import { useFormik } from "formik";
 import { StyledRegisterPage } from "./register.styled";
@@ -16,6 +16,9 @@ import { validateUsername } from "src/services/validateUsernameAPI";
 import { validateEmail } from "src/services/validateEmailAPI";
 import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
+import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
+import FormList from "antd/es/form/FormList";
+import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
 
@@ -95,6 +98,7 @@ const validate = async (values: FieldType) => {
 
 export default function RegisterPage() {
   const [usernameError, setUsernameError] = useState<string | null>(null);
+  const [isImgModalOpen, setIsImgModalOpen] = useState<boolean>(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [currentStep, setCurrentStep] = useState<number>(0);
@@ -166,6 +170,14 @@ export default function RegisterPage() {
           user_active: true,
           user_org_limit: 1,
         };
+
+        const imageResponse = await uploadPictureAPI(formData.user_img);
+
+        if (imageResponse?.success) {
+          ToastMessage.success("Image uploaded successfully", 3)
+        } else {
+          ToastMessage.error("Failed to upload image", 3);
+        }
 
         const response = await registerAPI(formData);
         if (
@@ -456,21 +468,37 @@ export default function RegisterPage() {
                     <Input {...formik.getFieldProps("user_address")} size="large" style={{ height: "50px" }} prefix={<HomeOutlined style={iconStyle} />} placeholder="Address" />
                   </Form.Item>
 
-                  <Flex gap="middle">
+                  <Flex gap="middle" vertical>
                     <Form.Item
                       style={{ flex: 1 }}
                       validateStatus={formik.touched.user_bio && formik.errors.user_bio ? "error" : ""}
                       help={formik.touched.user_bio && formik.errors.user_bio}
                     >
-                      <Input {...formik.getFieldProps("user_bio")} size="large" style={{ height: "50px" }} prefix={<ProfileOutlined style={iconStyle} />} placeholder="Bio" />
+                      <Input.TextArea {...formik.getFieldProps("user_bio")} size="large" style={{ height: "120px", resize: "none"}} placeholder="Bio" />
                     </Form.Item>
 
                     <Form.Item
-                      style={{ flex: 1 }}
                       validateStatus={formik.touched.user_img && formik.errors.user_img ? "error" : ""}
-                      help={formik.touched.user_img && formik.errors.user_img}
+                      help={formik.touched.user_img && formik.errors.user_img ? String(formik.errors.user_img) : ""}
                     >
-                      <Input {...formik.getFieldProps("user_img")} size="large" style={{ height: "50px" }} prefix={<PictureOutlined style={iconStyle} />} placeholder="Image URL" />
+                      <Flex align="center" justify="center" gap="middle">
+                        <Avatar
+                          icon={<UserOutlined />}
+                          src={formik.values.user_img === "" ? null : formik.values.user_img}
+                          size={64}
+                          style={{ minWidth: "64px" }}
+                        />
+
+                        <Button
+                          type="dashed"
+                          size="large"
+                          style={{height: "64px" }}
+                          icon={<PictureOutlined style={iconStyle} />}
+                          onClick={() => setIsImgModalOpen(true)}
+                        >
+                          {formik.values.user_img ? "Change Profile Picture" : "Set Profile Picture"}
+                        </Button>
+                      </Flex>
                     </Form.Item>
                   </Flex>
 
@@ -502,17 +530,26 @@ export default function RegisterPage() {
           or
         </Divider>
         <Flex justify="center">
-        <Button
-          type="default"
-          block
-          size="large"
-          style={{width:'50%', height:'50px'}}
-          onClick={() => navigate("/")}
-        >
-          Already a user? Sign in
-        </Button>
+          <Button
+            type="default"
+            block
+            size="large"
+            style={{ width: '50%', height: '50px' }}
+            onClick={() => navigate("/")}
+          >
+            Already a user? Sign in
+          </Button>
         </Flex>
       </Card>
+      <ProfilePicUploadModal
+        isOpen={isImgModalOpen}
+        currentImage={formik.values.user_img === "" ? null : formik.values.user_img}
+        onCancel={() => setIsImgModalOpen(false)}
+        onSave={async (imageSource: string) => {
+          formik.setFieldValue("user_img", imageSource);
+          setIsImgModalOpen(false);
+        }}
+      />
     </StyledRegisterPage>
   );
 }
