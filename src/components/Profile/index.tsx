@@ -35,6 +35,7 @@ import { Logout } from "src/services/logoutAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
+import { deleteAPI } from "src/services/deleteAPI";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -47,15 +48,21 @@ export const Profile = () => {
   const [isEditable, setIsEditable] = useState(false);
   const { Option } = Select;
   const navigate = useNavigate();
-  const onLogoutClick = async () => {
-    const result: boolean = await Logout();
 
-    if (result) {
-      sessionStorage.clear(); // or removeItem("userDetails")
-      setUserDetails(null);
-      navigate("/");
+  const onDeleteClick = async () => {
+    const resultDelete = await deleteAPI(userDetails.user_unique_id);
+    if (resultDelete) {
+      ToastMessage.success("Account deleted");
+      await Logout();
+      const result: boolean = await Logout();
+      if (result) {
+        setUserDetails(null);
+        navigate("/");
+      } else {
+        ToastMessage.error("There was an problem logging out. Account has been deleted.")
+      }
     } else {
-      ToastMessage.error("Couldn't log out!");
+      ToastMessage.error("There was a problem deleting account");
     }
   };
 
@@ -282,7 +289,7 @@ export const Profile = () => {
           description="Are you sure you want to delete your account?"
           okText="Yes"
           cancelText="No"
-          onConfirm={onLogoutClick}
+          onConfirm={onDeleteClick}
         >
           <Button danger>Delete Account</Button>
         </Popconfirm>
