@@ -59,7 +59,7 @@ export const Profile = () => {
     }
   };
 
-  const handleAvatarSave = async (image_link: string) => {
+  const handleAvatarSave = async (image_link: string | undefined | null) => {
     try {
       const response = await uploadPictureAPI(image_link);
       if (response.success) {
@@ -311,7 +311,7 @@ export const Profile = () => {
                 <Avatar
                   size={64}
                   icon={<UserOutlined />}
-                  src={userDetails?.user_img}
+                  src={userDetails?.user_img ?? null}
                   className="profile-avatar"
                 >
                   {!userDetails?.user_img && userDetails?.user_first_name?.[0]}
