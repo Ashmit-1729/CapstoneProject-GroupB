@@ -18,6 +18,7 @@ import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { useEffect, useState } from "react";
 import { authService } from "src/services/authService";
+import { changePassAPI } from "src/services/changePassAPI";
 
 const { Title, Text } = Typography;
 
@@ -26,15 +27,6 @@ const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
 type FieldType = {
   user_newpassword?: string;
   user_confirmpassword?: string;
-};
-
-export const changePasswordAPI = async (newPassword: string) => {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  return {
-    status: 200,
-    data: {
-    },
-  };
 };
 
 const validate = (values: FieldType) => {
@@ -82,11 +74,8 @@ export default function ForgetPage() {
       ).toString();
 
       try {
-        const response = await changePasswordAPI(encryptedPassword);
-        if (
-          response &&
-          (response.status === 200 || response.status === 201)
-        ) {
+        const response = await changePassAPI({password: encryptedPassword, token: token});
+        if (response.success) {
           ToastMessage.success(
             "Password changed successfully!",
             3
