@@ -1,0 +1,17 @@
+.maintenance-container {
+  padding: 24px;
+}
+
+.filter-section {
+  margin-bottom: 16px;
+}
+
+.order-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.order-card:hover {
+  transform: scale(1.02);
+}
