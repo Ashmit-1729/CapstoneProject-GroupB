@@ -5,9 +5,10 @@ export interface Endpoints {
     VALIDATE_USERNAME: "/validate-username" | "/validateUsername.json";
     VALIDATE_EMAIL: "/validate-email" | "/validateEmail.json";
     VALIDATE_PHONE: "/validate-phone" | "/validatePhoneNumber.json";
-    LOGIN:"/login" | "/login.json";
-    SIGN_UP:"/register" | '/register.json';
+    LOGIN: "/login" | "/login.json";
+    SIGN_UP: "/register" | '/register.json';
     GET_SUMMARY: "/summary" | "/summary.json";
+    GET_DASHBOARD: "/dashboard" | "/dashboard.json";
     UPDATE_PROFILE: "/update-profile" | "/updateProfile.json";
 }
 
@@ -22,9 +23,10 @@ if (isDevEnv) {
         VALIDATE_EMAIL: "/validateEmail.json",
         VALIDATE_PHONE: "/validatePhoneNumber.json",
         GET_SUMMARY: "/summary.json",
+        GET_DASHBOARD: "/dashboard.json",
         LOGIN: "/login.json",
-        SIGN_UP:'/register.json',
-        UPDATE_PROFILE:'/updateProfile.json',
+        SIGN_UP: '/register.json',
+        UPDATE_PROFILE: '/updateProfile.json',
     };
 } else {
     // Otherwise, use stubs endpoint
@@ -33,9 +35,10 @@ if (isDevEnv) {
         VALIDATE_EMAIL: "/validate-email",
         VALIDATE_PHONE: "/validate-phone",
         GET_SUMMARY: "/summary",
-        LOGIN:"/login",
-        SIGN_UP:"/register",
-        UPDATE_PROFILE:'/update-profile',
+        GET_DASHBOARD: "/dashboard",
+        LOGIN: "/login",
+        SIGN_UP: "/register",
+        UPDATE_PROFILE: '/update-profile',
     };
 }
 
