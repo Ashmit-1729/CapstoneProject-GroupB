@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useAppContext } from "src/context/appContext";
 import { StyledProfilePage } from "./profile.styled";
 import { useFormik } from "formik";
+import { useNavigate } from "react-router-dom";
+import dayjs from "dayjs";
 import {
   Form,
   Input,
@@ -17,6 +19,8 @@ import {
   Avatar,
   Tabs,
   Modal,
+  DatePicker,
+  Popconfirm,
 } from "antd";
 import {
   EditOutlined,
@@ -25,29 +29,49 @@ import {
   UserOutlined,
 } from "@ant-design/icons";
 import { updateProfileAPI } from "src/services/updateProfileAPI";
+import { Logout } from "src/services/logoutAPI";
+import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
 
 export const Profile = () => {
-  const { userDetails,setUserDetails } = useAppContext(); // Replace with your global state management
+  const { userDetails, setUserDetails } = useAppContext(); // Replace with your global state management
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [form] = Form.useForm();
   const [isEditable, setIsEditable] = useState(false);
   const { Option } = Select;
+  const navigate = useNavigate();
+  const onLogoutClick = async () => {
+    const result: boolean = await Logout();
+
+    if (result) {
+      sessionStorage.clear(); // or removeItem("userDetails")
+      setUserDetails(null);
+      navigate("/");
+    } else {
+      ToastMessage.error("Couldn't log out!");
+    }
+  };
 
   const validate = (values: any) => {
     const errors: any = {};
 
     if (!values.user_first_name) {
       errors.user_first_name = "First name is required";
+    } else if (!/^[a-zA-Z]+$/.test(values.user_first_name))
+      errors.user_first_name = "First name must contain only letters";
+
+    if (!values.user_middle_name?.trim()) {
+      errors.user_middle_name = "Please input your middle name!";
+    } else if (!/^[a-zA-Z]+$/.test(values.user_middle_name.trim())) {
+      errors.user_middle_name = "Middle name must contain only letters";
     }
-    else if (!/^[a-zA-Z]+$/.test(values.user_first_name)) errors.user_first_name = "First name must contain only letters";
 
     if (!values.user_last_name?.trim()) {
       errors.user_last_name = "Last name is required";
-    }
-    else if (!/^[a-zA-Z]+$/.test(values.user_last_name)) errors.user_last_name = "Last name must contain only letters";
+    } else if (!/^[a-zA-Z]+$/.test(values.user_last_name))
+      errors.user_last_name = "Last name must contain only letters";
 
     if (!values.user_email?.trim()) {
       errors.user_email = "Email is required";
@@ -78,8 +102,8 @@ export const Profile = () => {
     // City
     if (!values.user_city?.trim()) {
       errors.user_city = "City is required";
-    }
-     else if (!/^[a-zA-Z]+$/.test(values.user_city)) errors.user_city = "City must contain only letters";
+    } else if (!/^[a-zA-Z]+$/.test(values.user_city))
+      errors.user_city = "City must contain only letters";
 
     // State
     if (!values.user_state?.trim()) {
@@ -96,6 +120,30 @@ export const Profile = () => {
       errors.user_address = "Address is required";
     } else if (values.user_address.length > 250) {
       errors.user_address = "Address must not exceed 250 characters";
+    }
+
+    if (!values.user_dob) {
+      errors.user_dob = "Please input your date of birth!";
+    } else {
+      const today = new Date();
+
+      const thirteenYearsAgo = new Date(
+        today.getFullYear() - 13,
+        today.getMonth(),
+        today.getDate(),
+      );
+
+      if (values.user_dob.toDate() > thirteenYearsAgo) {
+        errors.user_dob = "You must be at least 13 years old.";
+      }
+    }
+    console.log("Validation Dayjs?", dayjs.isDayjs(values.user_dob));
+
+    // Bio Validation
+    if (values.user_bio) {
+      if (values.user_bio.trim().length > 500) {
+        errors.user_bio = "Bio cannot exceed 500 characters";
+      }
     }
 
     return errors;
@@ -118,6 +166,8 @@ export const Profile = () => {
       user_state: userDetails?.user_state || "",
       user_country: userDetails?.user_country || "",
       user_address: userDetails?.user_address || "",
+      user_dob: userDetails?.user_dob ? dayjs(userDetails.user_dob) : null,
+      user_bio: userDetails?.user_bio || "",
     },
 
     validate,
@@ -132,6 +182,10 @@ export const Profile = () => {
   useEffect(() => {
     // Pre-fill form with user data when the component mounts
     if (userDetails) {
+      console.log(userDetails);
+      console.log("DOB Value:", formik.values.user_dob);
+      console.log("DOB Type:", typeof formik.values.user_dob);
+      console.log("Is Dayjs:", dayjs.isDayjs(formik.values.user_dob));
       form.setFieldsValue({
         ...userDetails,
       });
@@ -142,34 +196,33 @@ export const Profile = () => {
     setIsEditable(!isEditable);
   };
 
-const handleFormSubmit = async (values: any) => {
-  try {
-    const response = await updateProfileAPI(values);
+  const handleFormSubmit = async (values: any) => {
+    try {
+      const response = await updateProfileAPI(values);
 
-    if (response.success) {
-      const updatedUser = {
-        ...userDetails,
-        ...values,
-      };
+      if (response.success) {
+        const updatedUser = {
+          ...userDetails, // preserve existing fields
+          ...values, // overwrite only edited fields
+          user_dob: values.user_dob
+            ? values.user_dob.toISOString()
+            : userDetails?.user_dob,
+        };
+        setUserDetails(updatedUser);
 
-      setUserDetails(updatedUser);
+        sessionStorage.setItem("userDetails", JSON.stringify(updatedUser));
 
-      sessionStorage.setItem(
-        "userDetails",
-        JSON.stringify(updatedUser)
-      );
+        formik.resetForm({
+          values: updatedUser,
+        });
 
-      formik.resetForm({
-        values: updatedUser,
-      });
-
-      message.success("Profile updated successfully!");
-      setIsEditable(false);
+        message.success("Profile updated successfully!");
+        setIsEditable(false);
+      }
+    } catch (error) {
+      message.error("Failed to update profile");
     }
-  } catch (error) {
-    message.error("Failed to update profile");
-  }
-};
+  };
 
   const handleCancel = () => {
     setIsEditable(false);
@@ -199,7 +252,15 @@ const handleFormSubmit = async (values: any) => {
           cannot be undone.
         </Typography.Paragraph>
 
-        <Button danger>Delete Account</Button>
+        <Popconfirm
+          title="Confirm Delete Account"
+          description="Are you sure you want to delete your account?"
+          okText="Yes"
+          cancelText="No"
+          onConfirm={onLogoutClick}
+        >
+          <Button danger>Delete Account</Button>
+        </Popconfirm>
       </Card>
     </>
   );
@@ -286,7 +347,6 @@ const handleFormSubmit = async (values: any) => {
         >
           <Card className="section-card" title="Personal Information">
             <Row gutter={[24, 16]}>
-              
               {/* First Name */}
               <Col {...colLayout}>
                 <Form.Item
@@ -327,6 +387,17 @@ const handleFormSubmit = async (values: any) => {
                 <Form.Item
                   label="Middle Name"
                   name="user_middle_name"
+                  validateStatus={
+                    formik.touched.user_middle_name &&
+                    formik.errors.user_middle_name
+                      ? "error"
+                      : ""
+                  }
+                  help={
+                    formik.touched.user_middle_name
+                      ? String(formik.errors.user_middle_name || "")
+                      : ""
+                  }
                   labelCol={{
                     style: {
                       fontWeight: "bold",
@@ -489,6 +560,88 @@ const handleFormSubmit = async (values: any) => {
                     </Select>
                   ) : (
                     <Text>{userDetails?.user_gender || "N/A"}</Text>
+                  )}
+                </Form.Item>
+              </Col>
+
+              {/* Date of Birth */}
+              <Col {...colLayout}>
+                <Form.Item
+                  label="Date of Birth"
+                  validateStatus={
+                    formik.touched.user_dob && formik.errors.user_dob
+                      ? "error"
+                      : ""
+                  }
+                  help={
+                    formik.touched.user_dob
+                      ? String(formik.errors.user_dob || "")
+                      : ""
+                  }
+                  labelCol={{
+                    style: {
+                      fontWeight: "bold",
+                      padding: !isEditable ? 0 : "",
+                    },
+                  }}
+                >
+                  {isEditable ? (
+                    <DatePicker
+                      style={{ width: "100%" }}
+                      value={formik.values.user_dob}
+                      // disabledDate={(current) =>
+                      //   current && current.valueOf() > Date.now()
+                      // }
+                      onChange={(date) =>
+                        formik.setFieldValue("user_dob", date)
+                      }
+                      onBlur={() => formik.setFieldTouched("user_dob", true)}
+                    />
+                  ) : (
+                    <Text>
+                      {userDetails?.user_dob
+                        ? dayjs(userDetails.user_dob).format("DD/MM/YYYY")
+                        : "-"}
+                    </Text>
+                  )}
+                </Form.Item>
+              </Col>
+
+              {/* Bio */}
+              <Col span={24}>
+                <Form.Item
+                  label="Bio"
+                  name="user_bio"
+                  validateStatus={
+                    formik.touched.user_bio && formik.errors.user_bio
+                      ? "error"
+                      : ""
+                  }
+                  help={
+                    formik.touched.user_bio
+                      ? String(formik.errors.user_bio || "")
+                      : ""
+                  }
+                  labelCol={{
+                    style: {
+                      fontWeight: "bold",
+                      padding: !isEditable ? 0 : "",
+                    },
+                  }}
+                >
+                  {isEditable ? (
+                    <Input.TextArea
+                      name="user_bio"
+                      value={formik.values.user_bio}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      rows={4}
+                      maxLength={500}
+                      showCount
+                      placeholder="Tell us something about yourself"
+                    />
+                  ) : (
+                    <Text>{userDetails?.user_bio || "-"}</Text>
                   )}
                 </Form.Item>
               </Col>
@@ -714,68 +867,49 @@ const handleFormSubmit = async (values: any) => {
       <Tabs defaultActiveKey="profile" items={tabItems} />
 
       <Modal
-  title="Change Password"
-  open={isPasswordModalOpen}
-  onCancel={() => setIsPasswordModalOpen(false)}
-  footer={null}
-  destroyOnClose
->
-  <Form layout="vertical">
-    <Form.Item
-      label="Current Password"
-      required
-    >
-      <Input.Password
-        placeholder="Enter current password"
-      />
-    </Form.Item>
-
-    <Form.Item
-      label="New Password"
-      required
-    >
-      <Input.Password
-        placeholder="Enter new password"
-      />
-    </Form.Item>
-
-    <Form.Item
-      label="Confirm New Password"
-      required
-    >
-      <Input.Password
-        placeholder="Confirm new password"
-      />
-    </Form.Item>
-
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "flex-end",
-        gap: "12px",
-        marginTop: "24px",
-      }}
-    >
-      <Button
-        onClick={() =>
-          setIsPasswordModalOpen(false)
-        }
+        title="Change Password"
+        open={isPasswordModalOpen}
+        onCancel={() => setIsPasswordModalOpen(false)}
+        footer={null}
+        destroyOnClose
       >
-        Cancel
-      </Button>
+        <Form layout="vertical">
+          <Form.Item label="Current Password" required>
+            <Input.Password placeholder="Enter current password" />
+          </Form.Item>
 
-      <Button
-        type="primary"
-        onClick={() => {
-          // TODO: Call change password API
-          setIsPasswordModalOpen(false);
-        }}
-      >
-        Update Password
-      </Button>
-    </div>
-  </Form>
-</Modal>
+          <Form.Item label="New Password" required>
+            <Input.Password placeholder="Enter new password" />
+          </Form.Item>
+
+          <Form.Item label="Confirm New Password" required>
+            <Input.Password placeholder="Confirm new password" />
+          </Form.Item>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "12px",
+              marginTop: "24px",
+            }}
+          >
+            <Button onClick={() => setIsPasswordModalOpen(false)}>
+              Cancel
+            </Button>
+
+            <Button
+              type="primary"
+              onClick={() => {
+                // TODO: Call change password API
+                setIsPasswordModalOpen(false);
+              }}
+            >
+              Update Password
+            </Button>
+          </div>
+        </Form>
+      </Modal>
     </StyledProfilePage>
   );
 };
