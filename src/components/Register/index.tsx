@@ -9,7 +9,7 @@ import { registerAPI } from "src/services/registerAPI";
 import {
   UserOutlined, IdcardOutlined, MailOutlined, PhoneOutlined, KeyOutlined,
   EnvironmentOutlined, PushpinOutlined, HomeOutlined,
-  ProfileOutlined, PictureOutlined,
+  PictureOutlined,
 } from "@ant-design/icons";
 
 import { validateUsername } from "src/services/validateUsernameAPI";
@@ -17,7 +17,6 @@ import { validateEmail } from "src/services/validateEmailAPI";
 import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
-import FormList from "antd/es/form/FormList";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";

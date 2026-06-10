@@ -21,6 +21,7 @@ import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { authService } from "src/services/authService";
 import { useEffect, useState } from "react";
+import { ForgetPasswordModal } from "../ForgetPasswordModal/ForgetPasswordModal";
 
 const { Title, Text } = Typography;
 
@@ -53,6 +54,7 @@ const validate = (values: FieldType) => {
 
 export default function LoginPage() {
   const [isChecking, setChecking] = useState<boolean>(true);
+  const [isForgotModalOpen, setIsForgotModalOpen] = useState<boolean>(false);
   const navigate = useNavigate();
   const { setUserDetails } = useAppContext();
 
@@ -238,9 +240,7 @@ export default function LoginPage() {
 
               <Button
                 type="link"
-                onClick={() =>
-                  alert("Forgot Password functionality pending")
-                }
+                onClick={() => setIsForgotModalOpen(true)}
                 style={{ padding: 0 }}
               >
                 Forgot password?
@@ -279,6 +279,10 @@ export default function LoginPage() {
           Not a user? Sign up
         </Button>
       </Card>)}
+      <ForgetPasswordModal 
+        isOpen={isForgotModalOpen} 
+        onCancel={() => setIsForgotModalOpen(false)} 
+      />
     </StyledLoginPage>
   );
 }
