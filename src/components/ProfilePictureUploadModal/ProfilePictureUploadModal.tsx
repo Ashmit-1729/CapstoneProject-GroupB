@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Modal, Upload, Button, Avatar, Flex } from "antd";
-import { UserOutlined, UploadOutlined } from "@ant-design/icons";
+import { Modal, Upload, Button, Avatar, Flex, Input, Tabs, Badge } from "antd";
+import { UserOutlined, UploadOutlined, LinkOutlined, CloseCircleOutlined } from "@ant-design/icons";
 
 interface ProfilePicUploadModalProps {
     isOpen: boolean;
-    currentImage?: string;
+    currentImage: string | null | undefined;
     onCancel: () => void;
-    onSave: (base64Image: string) => Promise<void>;
+    onSave: (image_link: string) => Promise<void>;
 }
 
 export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
@@ -15,34 +15,58 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
     onCancel,
     onSave,
 }) => {
-    const [avatarFile, setAvatarFile] = useState<File | null>(null);
-    const [avatarPreview, setAvatarPreview] = useState<string>("");
+    const [avatarFile, setAvatarFile] = useState<string>("");
+    const [activeTab, setActiveTab] = useState<string>("upload");
+    const [avatarPreview, setAvatarPreview] = useState<string | undefined | null>("");
+    const [imageUrlInput, setImageUrlInput] = useState<string>("");
     const [isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
-        if (!isOpen) {
-            setAvatarFile(null);
-            setAvatarPreview("");
+        if (isOpen) {
+            setAvatarPreview(currentImage ?? null);
+            setAvatarFile("");
+            setImageUrlInput("");
+            setActiveTab("upload");
         }
-    }, [isOpen]);
+    }, [isOpen, currentImage]);
 
     const handleFileSelect = (file: File) => {
-        setAvatarFile(file);
         const reader = new FileReader();
-        reader.onload = (e) => setAvatarPreview(e.target?.result as string);
+        reader.onload = (e) => {
+            const link = e.target?.result as string;
+            setAvatarPreview(link);
+            setAvatarFile(link);
+        };
         reader.readAsDataURL(file);
         return false;
     };
 
+    const handleRemovePicture = () => {
+        setAvatarPreview(null);
+        setAvatarFile("");
+        setImageUrlInput("");
+    };
+
+    const handleTabChange = (key: string) => {
+        setActiveTab(key);
+        if (key === "upload" && avatarFile) {
+            setAvatarPreview(avatarFile);
+        }
+        if (key === "url" && imageUrlInput) {
+            setAvatarPreview(imageUrlInput);
+        }
+    };
+
     const handleSaveClick = async () => {
-        if (!avatarPreview) return;
         setIsSaving(true);
         try {
-            await onSave(avatarPreview);
+            await onSave(avatarPreview ?? "");
         } finally {
             setIsSaving(false);
         }
     };
+
+    const hasChanged = avatarPreview !== (currentImage || "");
 
     return (
         <Modal
@@ -51,24 +75,75 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
             onCancel={onCancel}
             onOk={handleSaveClick}
             okText="Save Picture"
-            okButtonProps={{ disabled: !avatarFile, loading: isSaving }}
+            okButtonProps={{ loading: isSaving, disabled: !hasChanged }}
             destroyOnHidden
         >
-            <Flex wrap justify="center" align="center">
-                <Avatar
-                    size={120}
-                    src={avatarPreview || currentImage}
-                    icon={<UserOutlined />}
-                />
-
-                <Upload
-                    maxCount={1}
-                    showUploadList={false}
-                    beforeUpload={handleFileSelect}
-                    accept="image/*"
+            <Flex wrap justify="center" align="center" vertical style={{ width: "100%" }}>
+                <Badge
+                    count={
+                        avatarPreview ? (
+                            <Button
+                                type="primary"
+                                danger
+                                shape="circle"
+                                icon={<CloseCircleOutlined />}
+                                size="small"
+                                onClick={handleRemovePicture}
+                            />
+                        ) : null
+                    }
+                    offset={[-12, 100]}
                 >
-                    <Button icon={<UploadOutlined />}>Select New Image</Button>
-                </Upload>
+                    <Avatar
+                        size={120}
+                        src={avatarPreview}
+                        icon={<UserOutlined />}
+                        style={{ marginBottom: "16px" }}
+                    />
+                </Badge>
+
+                <Tabs
+                    style={{ width: "100%" }}
+                    activeKey={activeTab}
+                    onChange={handleTabChange}
+                    items={[
+                        {
+                            key: "upload",
+                            label: "Upload File",
+                            children: (
+                                <Flex vertical justify="center" align="center" gap="small" style={{ padding: "16px 0" }}>
+                                    <Upload
+                                        maxCount={1}
+                                        showUploadList={false}
+                                        beforeUpload={handleFileSelect}
+                                        accept="image/*"
+                                    >
+                                        <Button icon={<UploadOutlined />}>Select Local Image</Button>
+                                    </Upload>
+                                </Flex>
+                            ),
+                        },
+                        {
+                            key: "url",
+                            label: "Image URL",
+                            children: (
+                                <Flex style={{ padding: "16px 0" }}>
+                                    <Input
+                                        placeholder="Paste image web address (https://...)"
+                                        prefix={<LinkOutlined />}
+                                        value={imageUrlInput}
+                                        onChange={(e) => {
+                                            const val = e.target.value;
+                                            setImageUrlInput(val);
+                                            setAvatarPreview(val);
+                                        }}
+                                        size="large"
+                                    />
+                                </Flex>
+                            ),
+                        },
+                    ]}
+                />
             </Flex>
         </Modal>
     );
