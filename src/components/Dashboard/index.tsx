@@ -42,13 +42,24 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
   return (
 
     <div
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow =
+          "0 0 20px rgba(102,179,255,0.35)";
+      }}
+
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow =
+          "0 2px 8px rgba(0,0,0,0.1)";
+      }}
       style={{
         background: backgroundColor,
         color: "white",
-        padding: "20px",
-        borderRadius: "30px",
-        width: "220px",
+        padding: "16px",
+        borderRadius: "20px",
+        width: "180px",
         boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+        transition: "all 0.3s ease",
+        cursor: "pointer",
       }}
     >
 
@@ -114,11 +125,11 @@ const Dashboard: React.FC = () => {
   return (
     <DashboardContainer>
 
-      <Title level={2}>
+      <Title level={2} style={{ color: "white" }}>
         Welcome Back 👋
       </Title>
 
-      <Text type="secondary">
+      <Text style={{ color: "#b0b3b8" }}>
         {dashboardTitle}
       </Text>
 
@@ -128,25 +139,25 @@ const Dashboard: React.FC = () => {
         <SummaryCard
           title="Total Orders"
           value={dashboardData?.totalOrders}
-          backgroundColor="#1677ff"
+          backgroundColor="#003366"
         />
 
         <SummaryCard
           title="Completed"
           value={dashboardData?.completed}
-          backgroundColor="#13c2c2"
+          backgroundColor="#003366"
         />
 
         <SummaryCard
           title="Pending"
           value={dashboardData?.pending}
-          backgroundColor="#fa8c16"
+          backgroundColor="#003366"
         />
 
         <SummaryCard
           title="In Progress"
           value={dashboardData?.inProgress}
-          backgroundColor="#722ed1"
+          backgroundColor="#003366"
         />
 
       </SummaryCardsWrapper>
@@ -157,11 +168,17 @@ const Dashboard: React.FC = () => {
 
 
         {/* Recent Activity */}
-        <SectionCard style={{ minWidth: "500px" }}>
+        <SectionCard style={{ minWidth: "400px" }}>
 
           <h2>Recent Activity</h2>
 
-          <ul style={{ paddingLeft: "20px" }}>
+          <ul
+            style={{
+              paddingLeft: "20px",
+              fontSize: "20px",
+              lineHeight: "1.8",
+            }}
+          >
 
             {recentActivity.map((activity, index) => (
 
@@ -197,6 +214,7 @@ const Dashboard: React.FC = () => {
                 background: "#1677ff",
                 color: "white",
                 cursor: "pointer",
+
               }}
             >
               Create Order
@@ -207,7 +225,7 @@ const Dashboard: React.FC = () => {
                 padding: "12px",
                 border: "none",
                 borderRadius: "8px",
-                background: "#13c2c2",
+                background: " #86bc25",
                 color: "white",
                 cursor: "pointer",
               }}
@@ -244,6 +262,74 @@ const Dashboard: React.FC = () => {
           </div>
 
         </SectionCard>
+        <SectionCard style={{ width: "320px" }}>
+
+          <h2>Orders Overview</h2>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "space-around",
+              height: "220px",
+              marginTop: "20px",
+            }}
+          >
+
+            <div style={{ textAlign: "center" }}>
+
+              <div
+                style={{
+                  width: "60px",
+                  height: "150px",
+                  background: "#1677ff",
+                  borderRadius: "10px 10px 0 0",
+                }}
+              />
+
+              <p style={{ color: "white", marginTop: "10px" }}>
+                Completed
+              </p>
+
+            </div>
+
+            <div style={{ textAlign: "center" }}>
+
+              <div
+                style={{
+                  width: "60px",
+                  height: "100px",
+                  background: "#3399ff",
+                  borderRadius: "10px 10px 0 0",
+                }}
+              />
+
+              <p style={{ color: "white", marginTop: "10px" }}>
+                Pending
+              </p>
+
+            </div>
+
+            <div style={{ textAlign: "center" }}>
+
+              <div
+                style={{
+                  width: "60px",
+                  height: "130px",
+                  background: "#66b3ff",
+                  borderRadius: "10px 10px 0 0",
+                }}
+              />
+
+              <p style={{ color: "white", marginTop: "10px" }}>
+                Progress
+              </p>
+
+            </div>
+
+          </div>
+
+        </SectionCard>
 
       </BottomSection>
 
@@ -251,22 +337,27 @@ const Dashboard: React.FC = () => {
       <div
         style={{
           marginTop: "32px",
-          background: "#ffffff",
+          background: "#111827",
           padding: "20px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+          borderRadius: "16px",
+          border: "1px solid rgba(255,255,255,0.15)",
+          boxShadow: "0 0 12px rgba(255,255,255,0.12)",
         }}
       >
 
-        <h2>Maintenance Progress</h2>
+        <h2 style={{ color: "white" }}>
+          Maintenance Progress
+        </h2>
 
         <div style={{ marginTop: "20px" }}>
 
-          <p>Completed Orders</p>
+          <p style={{ color: "white" }}>
+            Completed Orders
+          </p>
 
           <div
             style={{
-              background: "#f0f0f0",
+              background: "#1f2937",
               borderRadius: "10px",
               overflow: "hidden",
               height: "20px",
@@ -276,7 +367,7 @@ const Dashboard: React.FC = () => {
             <div
               style={{
                 width: "70%",
-                background: "#52c41a",
+                background: "#86bc2f",
                 height: "100%",
               }}
             />
@@ -287,11 +378,13 @@ const Dashboard: React.FC = () => {
 
         <div style={{ marginTop: "20px" }}>
 
-          <p>Pending Orders</p>
+          <p style={{ color: "white" }}>
+            Pending Orders
+          </p>
 
           <div
             style={{
-              background: "#f0f0f0",
+              background: "#1f2937",
               borderRadius: "10px",
               overflow: "hidden",
               height: "20px",
@@ -301,7 +394,7 @@ const Dashboard: React.FC = () => {
             <div
               style={{
                 width: "40%",
-                background: "#faad14",
+                background: "#86bc2f",
                 height: "100%",
               }}
             />
@@ -311,171 +404,118 @@ const Dashboard: React.FC = () => {
         </div>
 
       </div>
-      {/* Orders Overview Chart */}
+
+
+      {/* Top Performing Assets + System Alerts */}
       <div
         style={{
+          display: "flex",
+          gap: "24px",
           marginTop: "32px",
-          background: "#ffffff",
-          padding: "20px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+          alignItems: "flex-start",
         }}
       >
 
-        <h2>Orders Overview</h2>
+        {/* Top Performing Assets */}
+        <div
+          style={{
+            flex: 1,
+            background: "#111827",
+            padding: "20px",
+            borderRadius: "16px",
+            border: "1px solid rgba(255,255,255,0.15)",
+            boxShadow: "0 0 12px rgba(255,255,255,0.12)",
+          }}
+        >
 
-        <div style={{ marginTop: "20px" }}>
-
+          <h2 style={{ color: "white" }}>
+            Top Performing Assets
+          </h2>
 
           <div
             style={{
+              marginTop: "20px",
               display: "flex",
-              alignItems: "flex-end",
-              gap: "40px",
-              height: "250px",
-              padding: "20px",
+              flexDirection: "column",
+              gap: "16px",
             }}
           >
 
-            <div style={{ textAlign: "center" }}>
+            {topAssets.map((asset, index) => (
 
               <div
+                key={index}
                 style={{
-                  width: "80px",
-                  height: "170px",
-                  background: "#52c41a",
-                  borderRadius: "8px 8px 0 0",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  padding: "12px",
+                  background: "#1e3a5f",
+                  borderRadius: "10px",
+                  border: "1px solid rgba(255,255,255,0.08)",
                 }}
-              />
+              >
 
-              <p>Completed</p>
+                <span style={{ color: "white" }}>
+                  {asset.name}
+                </span>
 
-            </div>
+                <strong style={{ color: "#66b3ff" }}>
+                  {asset.efficiency} Efficiency
+                </strong>
 
-            <div style={{ textAlign: "center" }}>
+              </div>
 
-              <div
-                style={{
-                  width: "80px",
-                  height: "90px",
-                  background: "#faad14",
-                  borderRadius: "8px 8px 0 0",
-                }}
-              />
-
-              <p>Pending</p>
-
-            </div>
-
-            <div style={{ textAlign: "center" }}>
-
-              <div
-                style={{
-                  width: "80px",
-                  height: "120px",
-                  background: "#1677ff",
-                  borderRadius: "8px 8px 0 0",
-                }}
-              />
-
-              <p>In Progress</p>
-
-            </div>
+            ))}
 
           </div>
 
         </div>
 
-      </div>
-
-
-
-      {/* Top Performing Assets */}
-      <div
-        style={{
-          marginTop: "32px",
-          background: "#ffffff",
-          padding: "20px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-        }}
-      >
-
-        <h2>Top Performing Assets</h2>
-
+        {/* System Alerts */}
         <div
           style={{
-            marginTop: "20px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
+            flex: 1,
+            background: "#111827",
+            padding: "20px",
+            borderRadius: "16px",
+            border: "1px solid rgba(255,255,255,0.15)",
+            boxShadow: "0 0 12px rgba(255,255,255,0.12)",
           }}
         >
 
-          {topAssets.map((asset, index) => (
+          <h2 style={{ color: "white" }}>
+            System Alerts
+          </h2>
 
-            <div
-              key={index}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "12px",
-                background: "#f5f5f5",
-                borderRadius: "8px",
-              }}
-            >
+          <div
+            style={{
+              marginTop: "20px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
 
-              <span>{asset.name}</span>
+            {systemAlerts.map((alert, index) => (
 
-              <strong style={{ color: "#1677ff" }}>
-                {asset.efficiency} Efficiency
-              </strong>
+              <div
+                key={index}
+                style={{
+                  background: "#1e3a5f",
+                  color: "white",
+                  borderLeft: "6px solid #66b3ff",
+                  padding: "14px",
+                  borderRadius: "10px",
+                  boxShadow: "0 0 10px rgba(255,255,255,0.15)",
+                  fontWeight: "500",
+                }}
+              >
+                {alert}
+              </div>
 
-            </div>
+            ))}
 
-          ))}
-
-        </div>
-
-      </div>
-      {/* System Alerts */}
-      {/* System Alerts */}
-      <div
-        style={{
-          marginTop: "32px",
-          background: "#ffffff",
-          padding: "20px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-        }}
-      >
-
-        <h2>System Alerts</h2>
-
-        <div
-          style={{
-            marginTop: "20px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-          }}
-        >
-
-          {systemAlerts.map((alert, index) => (
-
-            <div
-              key={index}
-              style={{
-                background: "#fffbe6",
-                borderLeft: "6px solid #faad14",
-                padding: "14px",
-                borderRadius: "8px",
-              }}
-            >
-              {alert}
-            </div>
-
-          ))}
+          </div>
 
         </div>
 
