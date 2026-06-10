@@ -1,3 +1,4 @@
+import "./layout.css";
 import React, { useEffect, useState } from "react";
 import {
   ProductOutlined,
@@ -24,6 +25,21 @@ const { Content, Footer, Sider } = Layout;
 interface AppLayoutProps {
   children: React.ReactNode;
 }
+const routeMap: Record<string, string> = {
+  Dashboard: "/assets",
+  "Maintenance Orders": "/maintenance-orders",
+  "Work Instructions": "/work-instructions",
+  "My Requests": "/requests",
+  Profile: "/profile",
+};
+
+const pathToMenuKey: Record<string, string> = {
+  "/assets": "Dashboard",
+  "/maintenance-orders": "Maintenance Orders",
+  "/work-instructions": "Work Instructions",
+  "/requests": "My Requests",
+  "/profile": "Profile",
+};
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const { userDetails, isMobile } = useAppContext();
@@ -59,7 +75,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   function generateSideMenuItems(
     label: React.ReactNode,
     key: React.Key,
-    icon?: React.ReactNode
+    icon?: React.ReactNode,
   ) {
     return {
       key,
@@ -73,19 +89,16 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     setUserServices(userDetails?.services);
   }, [userDetails?.services]);
 
-  let servicesFromDB = userServices;
-  if (!servicesFromDB?.includes("Services")) {
-    //TODO: these service need to come from BE and Service need to be first
-    servicesFromDB?.unshift("Services");
-  }
+const servicesFromDB = [
+  ...(userServices?.includes("Dashboard") ? ["Dashboard"] : []),
+  ...(userServices ?? []).filter(
+    (service) => service !== "Dashboard",
+  ),
+];
   const items = servicesFromDB
     ?.filter((service: string) => allAllowedServices?.includes(service)) // Only include allowed services
     .map((service, index) =>
-      generateSideMenuItems(
-        service,
-        `${index + 1}`,
-        iconMapping[service as Service]
-      )
+      generateSideMenuItems(service, service, iconMapping[service as Service]),
     );
 
   const { setIsMobile } = useAppContext();
@@ -101,56 +114,19 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     };
   }, []);
 
-  useEffect(() => {//refresh when
-    // Determine the selected menu item based on the current URL
-    // const currentPath = routerLocation.pathname.toLocaleLowerCase();
-    // const matchedItem = items?.find(
-    //   (item) =>
-    //     typeof item.label === "string" &&
-    //     currentPath.includes(item?.label?.toLocaleLowerCase())
-    // );
-    // if (matchedItem) {
-    //   setSelectedKey(String(matchedItem.key));
-    // }
-
-    if (routerLocation.pathname === "/assets") {
-      // need to update this and below one in BP code
-      setSelectedKey(String(1));
-    } else if (routerLocation.pathname === "/maintenance-orders") {
-      setSelectedKey(String(2));
-    } else if (routerLocation.pathname === "/work-instructions") {
-      setSelectedKey(String(3));
-    } else if (routerLocation.pathname === "/requests") {
-      setSelectedKey(String(4));
-    } else if (routerLocation.pathname === "/profile") {
-      setSelectedKey(String(5));
-    }
-  }, [routerLocation?.pathname, items]);
+  useEffect(() => {
+    setSelectedKey(pathToMenuKey[routerLocation.pathname] || "");
+  }, [routerLocation.pathname]);
 
   const handleMenuClick = (e: any) => {
-    if (!items) return;
+    const path = routeMap[e.key];
 
-    if (items[e.key - 1]?.key == "1") {
-      navigate("/assets");
-      setSelectedKey(String(1));
-    } else if (items[e.key - 1]?.key == "2") {
-      navigate("/maintenance-orders");
-      setSelectedKey(String(2));
-    } else if (items[e.key - 1]?.key == "3") {
-      navigate("/work-instructions");
-      setSelectedKey(String(3));
-    } else if (items[e.key - 1]?.key == "4") {
-      navigate("/requests");
-      setSelectedKey(String(5));
-    } else if (items[e.key - 1]?.key == "5") {
-      navigate("/profile");
-      setSelectedKey(String(6));
+    if (path) {
+      navigate(path);
+      setSelectedKey(e.key);
     }
-    setOpenMobileMenu(!openMobileMenu);
-    // const navigatePath: string =
-    //   String(items[e.key - 1]?.label).toLocaleLowerCase() ?? "";
-    // navigate(navigatePath);
-    // setSelectedKey(e.key); // Update the selected key
+
+    setOpenMobileMenu(false);
   };
 
   const sideMenuList = () => {
@@ -158,7 +134,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       <Menu
         theme="dark"
         selectedKeys={[selectedKey]}
-        defaultSelectedKeys={["1"]}
+        defaultSelectedKeys={["Dashboard"]}
         mode="inline"
         items={items ?? []}
         onClick={handleMenuClick}
@@ -167,7 +143,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   };
 
   return (
-    <Layout style={{ minHeight: "100vh" }}>
+    <Layout className="app-layout">
       <AppHeader
         setOpenMobileMenu={setOpenMobileMenu}
         openMobileMenu={openMobileMenu}
@@ -177,20 +153,19 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           <Drawer
             placement="left"
             closable
-            onClose={() => {
-              setOpenMobileMenu(!openMobileMenu);
-            }}
+            onClose={() => setOpenMobileMenu(false)}
             open={openMobileMenu}
-            headerStyle={{ backgroundColor: "#001529" }} //TODO
-            bodyStyle={{ padding: 0, backgroundColor: "#001529" }}
-            closeIcon={
-              <span style={{ color: "#fff", fontSize: "18px" }}>✕</span>
-            }
+            classNames={{
+              header: "mobile-drawer-header",
+              body: "mobile-drawer-body",
+            }}
+            closeIcon={<span className="mobile-drawer-close-icon">✕</span>}
           >
             {sideMenuList()}
           </Drawer>
         ) : (
           <Sider
+            className="app-sider"
             collapsible
             collapsed={collapsed}
             onCollapse={(value) => setCollapsed(value)}
@@ -199,17 +174,16 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {sideMenuList()}
           </Sider>
         )}
-        <Layout>
-          <Content style={{ margin: "0 16px" }}>
+        <Layout className="app-main-layout">
+          <Content className="app-content">
             {/* TODO dynamic breadcrumb */}
             {/* <Breadcrumb style={{ margin: "16px 0" }}>
               <Breadcrumb.Item>Services</Breadcrumb.Item>
               <Breadcrumb.Item>Overview</Breadcrumb.Item>
             </Breadcrumb> */}
             <div
+              className="app-content-container"
               style={{
-                padding: 24,
-                minHeight: 360,
                 background: colorBgContainer,
                 borderRadius: borderRadiusLG,
               }}
@@ -217,7 +191,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               {children}
             </div>
           </Content>
-          <Footer style={{ textAlign: "center" }}>
+          <Footer className="app-footer">
             Deloitte. ©{new Date().getFullYear()}
           </Footer>
         </Layout>

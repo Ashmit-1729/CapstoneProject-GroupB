@@ -86,11 +86,7 @@ const AppHeader = (props: any) => {
   return (
     <>
       <Header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
+       className="app-header"
       >
         <div className="demo-logo">
           {isMobile && (
