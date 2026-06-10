@@ -2,6 +2,12 @@ import SummaryCard from "./SummaryCard";
 import { getDashboardAPI } from "src/services/dashboardAPI";
 import React, { useEffect, useState } from "react";
 import { Typography } from "antd";
+import {
+  DashboardContainer,
+  SummaryCardsWrapper,
+  BottomSection,
+  SectionCard,
+} from "./Dashboard.styled";
 
 const { Title, Text } = Typography;
 type DashboardData = {
@@ -67,7 +73,7 @@ const Dashboard: React.FC = () => {
   }, []);
 
   return (
-    <div style={{ padding: "24px" }}>
+    <DashboardContainer>
 
       <Title level={2}>
         Welcome Back 👋
@@ -78,14 +84,7 @@ const Dashboard: React.FC = () => {
       </Text>
 
       {/* Summary Cards */}
-      <div
-        style={{
-          marginTop: "24px",
-          display: "flex",
-          gap: "20px",
-          flexWrap: "wrap",
-        }}
-      >
+      <SummaryCardsWrapper>
 
         <SummaryCard
           title="Total Orders"
@@ -111,31 +110,15 @@ const Dashboard: React.FC = () => {
           backgroundColor="#722ed1"
         />
 
-      </div>
+      </SummaryCardsWrapper>
 
       {/* Bottom Section */}
-      <div
-        style={{
-          marginTop: "32px",
-          display: "flex",
-          gap: "20px",
-          flexWrap: "wrap",
-        }}
-      >
+      <BottomSection>
 
 
 
         {/* Recent Activity */}
-        <div
-          style={{
-            background: "#ffffff",
-            padding: "20px",
-            borderRadius: "12px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-
-            minWidth: "500px",
-          }}
-        >
+        <SectionCard style={{ minWidth: "500px" }}>
 
           <h2>Recent Activity</h2>
 
@@ -151,18 +134,10 @@ const Dashboard: React.FC = () => {
 
           </ul>
 
-        </div>
+        </SectionCard>
 
         {/* Quick Actions */}
-        <div
-          style={{
-            background: "#ffffff",
-            padding: "20px",
-            borderRadius: "12px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-            width: "320px",
-          }}
-        >
+        <SectionCard style={{ width: "320px" }}>
 
           <h2>Quick Actions</h2>
 
@@ -229,9 +204,9 @@ const Dashboard: React.FC = () => {
 
           </div>
 
-        </div>
+        </SectionCard>
 
-      </div>
+      </BottomSection>
 
       {/* Maintenance Progress */}
       <div
@@ -467,7 +442,7 @@ const Dashboard: React.FC = () => {
 
       </div>
 
-    </div>
+    </DashboardContainer>
   );
 };
 
