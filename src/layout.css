@@ -1,0 +1,68 @@
+.app-layout {
+  min-height: 100vh;
+}
+
+/* Content section starts below header */
+.app-main-layout {
+  margin-top: 50px;
+}
+
+/* Fixed sidebar */
+.app-sider {
+  position: fixed !important;
+  top: 64px;
+  left: 0;
+  bottom: 0;
+
+  overflow-y: auto;
+  z-index: 999;
+}
+
+/* Main content */
+.app-content {
+  margin: 16px;
+  margin-left: 200px;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 16px;
+  }
+
+  .app-footer {
+    margin-left: 0;
+  }
+}
+/* Handle collapsed sidebar */
+.ant-layout-sider-collapsed + .app-main-layout .app-content {
+  margin-left: 80px;
+}
+
+.app-content-container {
+  padding: 24px;
+  min-height: calc(100vh - 120px);
+}
+
+.app-footer {
+  text-align: center;
+  margin-left: 200px;
+}
+
+.ant-layout-sider-collapsed + .app-main-layout .app-footer {
+  margin-left: 80px;
+}
+
+/* Mobile drawer */
+.mobile-drawer-header {
+  background-color: #001529;
+}
+
+.mobile-drawer-body {
+  padding: 0;
+  background-color: #001529;
+}
+
+.mobile-drawer-close-icon {
+  color: white;
+  font-size: 18px;
+}
