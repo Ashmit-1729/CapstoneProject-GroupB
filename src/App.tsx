@@ -15,6 +15,7 @@ import Assets from "./components/Assets";
 import MaintenanceOrders from "./components/MaintenanceOrders";
 import WorkInstructions from "./components/WorkInstructions";
 import MyRequests from "./components/MyRequests";
+import ForgetPage from "./components/ForgetPass";
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
                 <Route path="profile" element={<Profile />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
+              <Route path="/forget-password/:token" element={<ForgetPage />} />
             </Routes>
           </ThemeProvider>
         </Router>
