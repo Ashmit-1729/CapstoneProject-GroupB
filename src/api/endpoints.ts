@@ -9,6 +9,7 @@ export interface Endpoints {
     SIGN_UP:"/register" | '/register.json';
     GET_SUMMARY: "/summary" | "/summary.json";
     UPDATE_PROFILE: "/update-profile" | "/updateProfile.json";
+    UPDATE_PICTURE: "/update-picture" | "/uploadPicture.json";
 }
 
 // We declare and initialize the Endpoints object based on the environment
@@ -25,6 +26,7 @@ if (isDevEnv) {
         LOGIN: "/login.json",
         SIGN_UP:'/register.json',
         UPDATE_PROFILE:'/updateProfile.json',
+        UPDATE_PICTURE:'/uploadPicture.json',
     };
 } else {
     // Otherwise, use stubs endpoint
@@ -36,6 +38,7 @@ if (isDevEnv) {
         LOGIN:"/login",
         SIGN_UP:"/register",
         UPDATE_PROFILE:'/update-profile',
+        UPDATE_PICTURE:'/update-picture',
     };
 }
 
