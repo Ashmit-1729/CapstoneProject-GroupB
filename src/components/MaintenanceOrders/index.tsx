@@ -34,7 +34,7 @@ const getStatusTag = (
 };
 
 const MaintenanceOrders: React.FC = () => {
-  const [statusFilter, setStatusFilter] = useState
+  const [statusFilter, setStatusFilter] = useState<
     MaintenanceOrder["status"] | undefined
   >(undefined);
 
