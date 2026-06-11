@@ -28,6 +28,7 @@ function App() {
               <Route path="/" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route element={<PrivateRoutes />}>
+                <Route path="dashboard" element={<Dashboard />} />
                 <Route path="assets" element={<Assets />} />
                 <Route
                   path="maintenance-orders"
