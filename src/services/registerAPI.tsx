@@ -28,8 +28,11 @@ type FormFields = {
 //   user_unique_id: string;
 // }
 
-const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
+const SECRET_KEY = process.env.REACT_APP_PASSWORD_SECRET_KEY;
 
+if (!SECRET_KEY) {
+    throw new Error("REACT_APP_PASSWORD_SECRET_KEY is not defined in environment variables");
+}
 export const registerAPI = async (formData: FormFields) => {
   try {
     const encryptedPassword = CryptoJS.AES.encrypt(
