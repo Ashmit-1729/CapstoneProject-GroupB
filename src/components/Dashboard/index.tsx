@@ -9,6 +9,7 @@ import {
 } from "./Dashboard.styled";
 
 const { Title, Text } = Typography;
+
 type DashboardData = {
   totalOrders: number;
   completed: number;
@@ -27,6 +28,7 @@ type DashboardResponse = {
   recentActivity: string[];
   systemAlerts: string[];
 };
+
 type SummaryCardProps = {
   title: string;
   value: number | undefined;
@@ -44,30 +46,32 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
     <div
       onMouseEnter={(e) => {
         e.currentTarget.style.boxShadow =
-          "0 0 20px rgba(102,179,255,0.35)";
+          "0 0 20px rgba(0,185,107,0.35)";
       }}
 
       onMouseLeave={(e) => {
         e.currentTarget.style.boxShadow =
-          "0 2px 8px rgba(0,0,0,0.1)";
+          "0 4px 16px rgba(0,0,0,0.15)";
       }}
+
       style={{
         background: backgroundColor,
-        color: "white",
+        color: "#FFFFFF",
         padding: "16px",
         borderRadius: "20px",
-        width: "180px",
-        boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+        flex: "1 1 180px",
+        minWidth: "180px",
+        boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
         transition: "all 0.3s ease",
         cursor: "pointer",
       }}
     >
 
-      <h3 style={{ color: "white" }}>
+      <h3 style={{ color: "#FFFFFF" }}>
         {title}
       </h3>
 
-      <h1 style={{ color: "white" }}>
+      <h1 style={{ color: "#FFFFFF" }}>
         {value}
       </h1>
 
@@ -76,8 +80,6 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
   );
 
 };
-
-
 
 const Dashboard: React.FC = () => {
 
@@ -95,8 +97,6 @@ const Dashboard: React.FC = () => {
     useState<string[]>([]);
 
   useEffect(() => {
-
-
 
     setDashboardTitle("Maintenance Dashboard");
 
@@ -125,11 +125,11 @@ const Dashboard: React.FC = () => {
   return (
     <DashboardContainer>
 
-      <Title level={2} style={{ color: "white" }}>
+      <Title level={2} style={{ color: "#000000" }}>
         Welcome Back 👋
       </Title>
 
-      <Text style={{ color: "#b0b3b8" }}>
+      <Text style={{ color: "#000000" }}>
         {dashboardTitle}
       </Text>
 
@@ -139,25 +139,25 @@ const Dashboard: React.FC = () => {
         <SummaryCard
           title="Total Orders"
           value={dashboardData?.totalOrders}
-          backgroundColor="#003366"
+          backgroundColor="#00b96b"
         />
 
         <SummaryCard
           title="Completed"
           value={dashboardData?.completed}
-          backgroundColor="#003366"
+          backgroundColor="#00b96b"
         />
 
         <SummaryCard
           title="Pending"
           value={dashboardData?.pending}
-          backgroundColor="#003366"
+          backgroundColor="#00b96b"
         />
 
         <SummaryCard
           title="In Progress"
           value={dashboardData?.inProgress}
-          backgroundColor="#003366"
+          backgroundColor="#00b96b"
         />
 
       </SummaryCardsWrapper>
@@ -165,17 +165,22 @@ const Dashboard: React.FC = () => {
       {/* Bottom Section */}
       <BottomSection>
 
-
-
         {/* Recent Activity */}
-        <SectionCard style={{ minWidth: "400px" }}>
+        <SectionCard
+          style={{
+            flex: "1 1 300px",
+            width: "100%",
+            borderRadius: "20px",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+          }}
+        >
 
           <h2>Recent Activity</h2>
 
           <ul
             style={{
               paddingLeft: "20px",
-              fontSize: "20px",
+              fontSize: "18px",
               lineHeight: "1.8",
             }}
           >
@@ -193,7 +198,13 @@ const Dashboard: React.FC = () => {
         </SectionCard>
 
         {/* Quick Actions */}
-        <SectionCard style={{ width: "320px" }}>
+        <SectionCard
+          style={{
+            width: "320px",
+            borderRadius: "20px",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+          }}
+        >
 
           <h2>Quick Actions</h2>
 
@@ -210,11 +221,11 @@ const Dashboard: React.FC = () => {
               style={{
                 padding: "12px",
                 border: "none",
-                borderRadius: "8px",
-                background: "#1677ff",
-                color: "white",
+                borderRadius: "12px",
+                background: "#00b96b",
+                color: "#FFFFFF",
                 cursor: "pointer",
-
+                fontWeight: "600",
               }}
             >
               Create Order
@@ -224,10 +235,11 @@ const Dashboard: React.FC = () => {
               style={{
                 padding: "12px",
                 border: "none",
-                borderRadius: "8px",
-                background: " #86bc25",
-                color: "white",
+                borderRadius: "12px",
+                background: "#00b96b",
+                color: "#FFFFFF",
                 cursor: "pointer",
+                fontWeight: "600",
               }}
             >
               View Reports
@@ -237,10 +249,11 @@ const Dashboard: React.FC = () => {
               style={{
                 padding: "12px",
                 border: "none",
-                borderRadius: "8px",
-                background: "#fa8c16",
-                color: "white",
+                borderRadius: "12px",
+                background: "#00b96b",
+                color: "#FFFFFF",
                 cursor: "pointer",
+                fontWeight: "600",
               }}
             >
               Assign Technician
@@ -250,10 +263,11 @@ const Dashboard: React.FC = () => {
               style={{
                 padding: "12px",
                 border: "none",
-                borderRadius: "8px",
-                background: "#52c41a",
-                color: "white",
+                borderRadius: "12px",
+                background: "#00b96b",
+                color: "#FFFFFF",
                 cursor: "pointer",
+                fontWeight: "600",
               }}
             >
               Schedule Maintenance
@@ -262,7 +276,14 @@ const Dashboard: React.FC = () => {
           </div>
 
         </SectionCard>
-        <SectionCard style={{ width: "320px" }}>
+
+        <SectionCard
+          style={{
+            width: "320px",
+            borderRadius: "20px",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+          }}
+        >
 
           <h2>Orders Overview</h2>
 
@@ -282,12 +303,12 @@ const Dashboard: React.FC = () => {
                 style={{
                   width: "60px",
                   height: "150px",
-                  background: "#1677ff",
+                  background: "#00b96b",
                   borderRadius: "10px 10px 0 0",
                 }}
               />
 
-              <p style={{ color: "white", marginTop: "10px" }}>
+              <p style={{ color: "#000000", marginTop: "10px" }}>
                 Completed
               </p>
 
@@ -299,12 +320,12 @@ const Dashboard: React.FC = () => {
                 style={{
                   width: "60px",
                   height: "100px",
-                  background: "#3399ff",
+                  background: "#33c98a",
                   borderRadius: "10px 10px 0 0",
                 }}
               />
 
-              <p style={{ color: "white", marginTop: "10px" }}>
+              <p style={{ color: "#000000", marginTop: "10px" }}>
                 Pending
               </p>
 
@@ -316,12 +337,12 @@ const Dashboard: React.FC = () => {
                 style={{
                   width: "60px",
                   height: "130px",
-                  background: "#66b3ff",
+                  background: "#66d9a9",
                   borderRadius: "10px 10px 0 0",
                 }}
               />
 
-              <p style={{ color: "white", marginTop: "10px" }}>
+              <p style={{ color: "#000000", marginTop: "10px" }}>
                 Progress
               </p>
 
@@ -337,27 +358,27 @@ const Dashboard: React.FC = () => {
       <div
         style={{
           marginTop: "32px",
-          background: "#111827",
+          background: "#f6ffed",
           padding: "20px",
-          borderRadius: "16px",
+          borderRadius: "20px",
           border: "1px solid rgba(255,255,255,0.15)",
-          boxShadow: "0 0 12px rgba(255,255,255,0.12)",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
         }}
       >
 
-        <h2 style={{ color: "white" }}>
+        <h2 style={{ color: "#000000" }}>
           Maintenance Progress
         </h2>
 
         <div style={{ marginTop: "20px" }}>
 
-          <p style={{ color: "white" }}>
+          <p style={{ color: "#000000" }}>
             Completed Orders
           </p>
 
           <div
             style={{
-              background: "#1f2937",
+              background: "#e8f5e9",
               borderRadius: "10px",
               overflow: "hidden",
               height: "20px",
@@ -367,7 +388,7 @@ const Dashboard: React.FC = () => {
             <div
               style={{
                 width: "70%",
-                background: "#86bc2f",
+                background: "#00b96b",
                 height: "100%",
               }}
             />
@@ -378,13 +399,13 @@ const Dashboard: React.FC = () => {
 
         <div style={{ marginTop: "20px" }}>
 
-          <p style={{ color: "white" }}>
+          <p style={{ color: "#000000" }}>
             Pending Orders
           </p>
 
           <div
             style={{
-              background: "#1f2937",
+              background: "#f6ffed",
               borderRadius: "10px",
               overflow: "hidden",
               height: "20px",
@@ -394,7 +415,7 @@ const Dashboard: React.FC = () => {
             <div
               style={{
                 width: "40%",
-                background: "#86bc2f",
+                background: "#00b96b",
                 height: "100%",
               }}
             />
@@ -404,8 +425,6 @@ const Dashboard: React.FC = () => {
         </div>
 
       </div>
-
-
       {/* Top Performing Assets + System Alerts */}
       <div
         style={{
@@ -413,6 +432,7 @@ const Dashboard: React.FC = () => {
           gap: "24px",
           marginTop: "32px",
           alignItems: "flex-start",
+          flexWrap: "wrap",
         }}
       >
 
@@ -420,15 +440,16 @@ const Dashboard: React.FC = () => {
         <div
           style={{
             flex: 1,
-            background: "#111827",
+            background: "#f6ffed",
             padding: "20px",
-            borderRadius: "16px",
+            borderRadius: "20px",
             border: "1px solid rgba(255,255,255,0.15)",
-            boxShadow: "0 0 12px rgba(255,255,255,0.12)",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+            minWidth: "320px",
           }}
         >
 
-          <h2 style={{ color: "white" }}>
+          <h2 style={{ color: "#000000" }}>
             Top Performing Assets
           </h2>
 
@@ -449,17 +470,17 @@ const Dashboard: React.FC = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   padding: "12px",
-                  background: "#1e3a5f",
-                  borderRadius: "10px",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "#f6ffed",
+                  borderRadius: "16px",
+                  border: "1px solid rgba(0,0,0,0.08)",
                 }}
               >
 
-                <span style={{ color: "white" }}>
+                <span style={{ color: "#000000" }}>
                   {asset.name}
                 </span>
 
-                <strong style={{ color: "#66b3ff" }}>
+                <strong style={{ color: "#00b96b" }}>
                   {asset.efficiency} Efficiency
                 </strong>
 
@@ -475,15 +496,15 @@ const Dashboard: React.FC = () => {
         <div
           style={{
             flex: 1,
-            background: "#111827",
+            background: "#f6ffed",
             padding: "20px",
-            borderRadius: "16px",
+            borderRadius: "20px",
             border: "1px solid rgba(255,255,255,0.15)",
-            boxShadow: "0 0 12px rgba(255,255,255,0.12)",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
           }}
         >
 
-          <h2 style={{ color: "white" }}>
+          <h2 style={{ color: "#000000" }}>
             System Alerts
           </h2>
 
@@ -501,12 +522,12 @@ const Dashboard: React.FC = () => {
               <div
                 key={index}
                 style={{
-                  background: "#1e3a5f",
-                  color: "white",
-                  borderLeft: "6px solid #66b3ff",
+                  background: "#f6ffed",
+                  color: "#000000",
+                  borderLeft: "6px solid #00b96b",
                   padding: "14px",
-                  borderRadius: "10px",
-                  boxShadow: "0 0 10px rgba(255,255,255,0.15)",
+                  borderRadius: "16px",
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
                   fontWeight: "500",
                 }}
               >
