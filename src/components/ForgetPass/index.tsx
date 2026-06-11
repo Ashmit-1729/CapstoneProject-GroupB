@@ -27,6 +27,7 @@ import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
 import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
 import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
 const { Title, Text } = Typography;
 
@@ -105,62 +106,72 @@ export default function ForgetPage() {
 
   return (
     <StyledForgetPage>
-      {(isChecking ? <Spin></Spin> : <StyledCard
-        customWidth={400}
-        customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
-        customBorderRadius={8}
-      >
-        <StyledFlex vertical align="center" customMarginBottom={24}>
-          <StyledTypography.Title level={3} customMargin={0}>Let's Change Your Password</StyledTypography.Title>
-
-          <Text type="secondary">
-            Please enter a new password to change to.
-          </Text>
-        </StyledFlex>
-
-        <form onSubmit={formik.handleSubmit}>
-          <Form
-            component={false}
-            layout="vertical"
-            autoComplete="off"
+      {(isChecking ? <Spin></Spin> :
+        <Flex vertical align="center" gap="large">
+          <StyledLogo
+            src={"/icons/deloittelogo.svg"}
+            alt="Deloitte Logo"
+            width={"250px"}
+            backgroundColor='#001529'
+            customPadding="20px"
+            borderRadius="20px"
+            preview={false}
+          /><StyledCard
+            customWidth={400}
+            customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
+            customBorderRadius={8}
           >
-            <Form.Item
-              validateStatus={formik.touched.user_newpassword && formik.errors.user_newpassword ? "error" : ""}
-              help={formik.touched.user_newpassword && formik.errors.user_newpassword}
-            >
-              <StyledInput.Password
-                {...formik.getFieldProps("user_newpassword")}
-                customHeight="50px"
-                prefix={<StyledIconWrapper color="grey" marginright={8}>
-                  <KeyOutlined />
-                </StyledIconWrapper>}
-                placeholder="New Password"
-              />
-            </Form.Item>
+            <StyledFlex vertical align="center" customMarginBottom={24}>
+              <StyledTypography.Title level={3} customMargin={0}>Let's Change Your Password</StyledTypography.Title>
 
-            <Form.Item
-              validateStatus={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword ? "error" : ""}
-              help={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword}
-            >
-              <StyledInput.Password
-                {...formik.getFieldProps("user_confirmpassword")}
-                customHeight="50px"
-                prefix={
-                  <StyledIconWrapper color="grey" marginright={8}>
-                    <LockOutlined />
-                  </StyledIconWrapper>
-                }
-                placeholder="Confirm New Password"
-              />
-            </Form.Item>
-            <StyledFormItem customMarginBottom={0}>
-              <StyledButton type="primary" htmlType="submit" size="large">
-                Reset Password
-              </StyledButton>
-            </StyledFormItem>
-          </Form>
-        </form>
-      </StyledCard>)}
+              <Text type="secondary">
+                Please enter a new password to change to.
+              </Text>
+            </StyledFlex>
+
+            <form onSubmit={formik.handleSubmit}>
+              <Form
+                component={false}
+                layout="vertical"
+                autoComplete="off"
+              >
+                <Form.Item
+                  validateStatus={formik.touched.user_newpassword && formik.errors.user_newpassword ? "error" : ""}
+                  help={formik.touched.user_newpassword && formik.errors.user_newpassword}
+                >
+                  <StyledInput.Password
+                    {...formik.getFieldProps("user_newpassword")}
+                    customHeight="50px"
+                    prefix={<StyledIconWrapper color="grey" marginright={8}>
+                      <KeyOutlined />
+                    </StyledIconWrapper>}
+                    placeholder="New Password"
+                  />
+                </Form.Item>
+
+                <Form.Item
+                  validateStatus={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword ? "error" : ""}
+                  help={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword}
+                >
+                  <StyledInput.Password
+                    {...formik.getFieldProps("user_confirmpassword")}
+                    customHeight="50px"
+                    prefix={
+                      <StyledIconWrapper color="grey" marginright={8}>
+                        <LockOutlined />
+                      </StyledIconWrapper>
+                    }
+                    placeholder="Confirm New Password"
+                  />
+                </Form.Item>
+                <StyledFormItem customMarginBottom={0}>
+                  <StyledButton type="primary" htmlType="submit" size="large">
+                    Reset Password
+                  </StyledButton>
+                </StyledFormItem>
+              </Form>
+            </form>
+          </StyledCard> </Flex>)}
     </StyledForgetPage>
   );
 }

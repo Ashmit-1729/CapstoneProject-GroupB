@@ -13,7 +13,7 @@ import {
   SolutionOutlined,
   ExceptionOutlined,
 } from "@ant-design/icons";
-import { Breadcrumb, Drawer, Flex, Layout, Menu, Spin, theme } from "antd";
+import { Breadcrumb, Drawer, Flex, Image, Layout, Menu, Spin, theme, Typography } from "antd";
 import AppHeader from "./utils/AppHeader/app-header";
 import { useAppContext } from "./context/appContext";
 import { UserSummary } from "./interfaces/summaryInterface";
@@ -22,8 +22,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ToastMessage } from "./asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { getSummaryAPI } from "./api";
 import { authService } from "./services/authService";
+import { StyledLogo } from "./asserts/UI_components/Logo/logo.styled";
 
 const { Content, Footer, Sider } = Layout;
+const { Text } = Typography
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -90,7 +92,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   useEffect(() => {
     const fetchSummary = async () => {
       const sessionId = authService.getSessionToken();
-      
+
       if (!sessionId) {
         setIsFetching(false);
         navigate("/");
@@ -121,18 +123,18 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     } else {
       setIsFetching(false);
     }
-  }, [userDetails, navigate]); 
+  }, [userDetails, navigate]);
 
   useEffect(() => {
     setUserServices(userDetails?.services);
   }, [userDetails?.services]);
 
-const servicesFromDB = [
-  ...(userServices?.includes("Dashboard") ? ["Dashboard"] : []),
-  ...(userServices ?? []).filter(
-    (service) => service !== "Dashboard",
-  ),
-];
+  const servicesFromDB = [
+    ...(userServices?.includes("Dashboard") ? ["Dashboard"] : []),
+    ...(userServices ?? []).filter(
+      (service) => service !== "Dashboard",
+    ),
+  ];
   const items = servicesFromDB
     ?.filter((service: string) => allAllowedServices?.includes(service)) // Only include allowed services
     .map((service, index) =>
@@ -238,7 +240,20 @@ const servicesFromDB = [
             </div>
           </Content>
           <Footer className="app-footer">
-            Deloitte. ©{new Date().getFullYear()}
+            <Flex align="center" justify="center" gap="small">
+              <StyledLogo
+                src="/icons/deloittelogo-small.svg"
+                width="30px"
+                height="30px"
+                backgroundColor="black"
+                borderRadius={5}
+                customPadding="4px"
+              />
+
+              <Text type="secondary">
+                Deloitte. © {new Date().getFullYear()}
+              </Text>
+            </Flex>
           </Footer>
         </Layout>
       </Layout>
