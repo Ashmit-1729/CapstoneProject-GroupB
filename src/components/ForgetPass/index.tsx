@@ -19,6 +19,7 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { useEffect, useState } from "react";
 import { authService } from "src/services/authService";
 import { changePassAPI } from "src/services/changePassAPI";
+import { validateConfirmPasswordField, validatePasswordField } from "src/utils/validators";
 
 const { Title, Text } = Typography;
 
@@ -30,14 +31,13 @@ type FieldType = {
 };
 
 const validate = (values: FieldType) => {
-  const errors: { [K in keyof FieldType]: string } = {};
+  const errors: Partial<Record<keyof FieldType, string>> = {};
 
-  if (!values.user_newpassword) errors.user_newpassword = "Please input your password!";
-  else if (values.user_newpassword.length < 8) errors.user_newpassword = "Password must be at least 8 characters";
-  else if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/.test(values.user_newpassword)) errors.user_newpassword = "Password must contain an uppercase letter, a number, and a special character";
+  const passErr = validatePasswordField(values.user_newpassword);
+  if (passErr) errors.user_newpassword = passErr;
 
-  if (!values.user_confirmpassword) errors.user_confirmpassword = "Please confirm your password!";
-  else if (values.user_confirmpassword !== values.user_confirmpassword) errors.user_confirmpassword = "Passwords do not match!";
+  const confirmErr = validateConfirmPasswordField(values.user_confirmpassword, values.user_newpassword);
+  if (confirmErr) errors.user_confirmpassword = confirmErr;
 
   return errors;
 };
