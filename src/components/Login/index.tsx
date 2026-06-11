@@ -1,5 +1,5 @@
 import { StyledLoginPage } from "./login.styled";
-import { Spin } from "antd";
+import { Image, Spin } from "antd";
 import {
   Form,
   Input,
@@ -31,6 +31,7 @@ import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
 import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
 import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
+import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
 const { Title, Text } = Typography;
 
@@ -161,6 +162,16 @@ export default function LoginPage() {
       {isChecking ? (
         <Flex><Spin size="large" /></Flex>
       ) : (
+        <Flex vertical align="center" gap="large">
+          <StyledLogo
+            src={"/icons/deloittelogo.svg"}
+            alt="Deloitte Logo"
+            width={"250px"}
+            backgroundColor = '#001529'
+            customPadding="20px"
+            borderRadius= "20px"
+            preview={false}
+          />
         <StyledCard
           customWidth={400}
           customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
@@ -237,6 +248,7 @@ export default function LoginPage() {
             Not a user? Sign up
           </Button>
         </StyledCard>
+        </Flex>
       )}
 
       <ForgetPasswordModal
