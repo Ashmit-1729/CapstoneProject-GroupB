@@ -13,12 +13,15 @@ import {
   SolutionOutlined,
   ExceptionOutlined,
 } from "@ant-design/icons";
-import { Breadcrumb, Drawer, Layout, Menu, theme } from "antd";
+import { Breadcrumb, Drawer, Flex, Layout, Menu, Spin, theme } from "antd";
 import AppHeader from "./utils/AppHeader/app-header";
 import { useAppContext } from "./context/appContext";
 import { UserSummary } from "./interfaces/summaryInterface";
 import { allAllowedServices } from "./utils/constants";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ToastMessage } from "./asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { getSummaryAPI } from "./api";
+import { authService } from "./services/authService";
 
 const { Content, Footer, Sider } = Layout;
 
@@ -42,14 +45,14 @@ const pathToMenuKey: Record<string, string> = {
 };
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
-  const { userDetails, isMobile } = useAppContext();
-  const [userServices, setUserServices] = useState<
-    UserSummary["services"] | null
-  >(userDetails?.services);
+  const { userDetails, isMobile, setUserDetails } = useAppContext();
+  const [userServices, setUserServices] = useState<UserSummary["services"] | null>(userDetails?.services);
   const [collapsed, setCollapsed] = useState(false);
   const [openMobileMenu, setOpenMobileMenu] = useState(false);
   const [selectedKey, setSelectedKey] = useState("");
   const routerLocation = useLocation();
+  const isUserEmpty = !userDetails || Object.keys(userDetails).length === 0;
+  const [isFetching, setIsFetching] = useState(isUserEmpty);
 
   type Service = (typeof allAllowedServices)[number];
   const navigate = useNavigate();
@@ -85,7 +88,42 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   }
 
   useEffect(() => {
-    // Generate items using the services array from summary.json
+    const fetchSummary = async () => {
+      const sessionId = authService.getSessionToken();
+      
+      if (!sessionId) {
+        setIsFetching(false);
+        navigate("/");
+        return;
+      }
+
+      try {
+        const summaryResponse = await getSummaryAPI(sessionId);
+
+        if (summaryResponse?.userSummary && Object.keys(summaryResponse.userSummary).length > 0) {
+          setUserDetails(summaryResponse.userSummary);
+          sessionStorage.setItem("userDetails", JSON.stringify(summaryResponse.userSummary));
+        } else {
+          ToastMessage.error("Session expired. Please log in again.", 3);
+          navigate("/");
+        }
+      } catch (error) {
+        ToastMessage.error("Failed to restore session. Please try again.", 3);
+        navigate("/");
+      } finally {
+        setIsFetching(false);
+      }
+    };
+
+    const checkEmpty = !userDetails || Object.keys(userDetails).length === 0;
+    if (checkEmpty) {
+      fetchSummary();
+    } else {
+      setIsFetching(false);
+    }
+  }, [userDetails, navigate]); 
+
+  useEffect(() => {
     setUserServices(userDetails?.services);
   }, [userDetails?.services]);
 
@@ -141,6 +179,14 @@ const servicesFromDB = [
       />
     );
   };
+
+  if (isFetching) {
+    return (
+      <Flex justify="center" align="center" style={{ height: "100vh", width: "100vw" }}>
+        <Spin size="large" description="Restoring previous state" />
+      </Flex>
+    );
+  }
 
   return (
     <Layout className="app-layout">
