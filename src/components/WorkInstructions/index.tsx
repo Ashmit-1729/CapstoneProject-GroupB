@@ -79,7 +79,7 @@ const WorkInstructionsDemo: React.FC = () => {
         </Paragraph>
 
         <Steps
-          orientation="vertical"
+          direction="vertical"
           current={currentStep}
           items={demoInstructions.map((step, index) => ({
             title: `Step ${step.step}: ${step.title}`,
@@ -122,14 +122,13 @@ const WorkInstructionsDemo: React.FC = () => {
         open={modalOpen}
         onOk={() => setModalOpen(false)}
         onCancel={() => setModalOpen(false)}
-        width={{
-          xs: '90%',
-          sm: '80%',
-          md: '70%',
-          lg: '60%',
-          xl: '50%',
-          xxl: '40%',
-        }}
+        styles={{
+    content: {
+      maxWidth: "800px",
+      margin: "0 auto",
+    },
+  }}
+
       >
         <div style={{ textAlign: "center", padding: "24px" }}>
           <CheckCircleOutlined

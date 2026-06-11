@@ -42,6 +42,7 @@ function App() {
 
                 <Route element={<PrivateRoutes />}>
                   <Route path="/assets" element={<Assets />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/maintenance-orders" element={<MaintenanceOrders />} />
                   <Route path="/work-instructions" element={<WorkInstructions />} />
                   <Route path="/requests" element={<MyRequests />} />

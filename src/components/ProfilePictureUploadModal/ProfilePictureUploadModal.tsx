@@ -76,7 +76,7 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
             onOk={handleSaveClick}
             okText="Save Picture"
             okButtonProps={{ loading: isSaving, disabled: !hasChanged }}
-            destroyOnHidden
+            destroyOnClose
         >
             <Flex wrap justify="center" align="center" vertical style={{ width: "100%" }}>
                 <Badge
