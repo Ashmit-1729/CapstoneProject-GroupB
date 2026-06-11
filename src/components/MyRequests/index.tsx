@@ -23,6 +23,9 @@ import {
 } from "@ant-design/icons";
 
 import { StyledMyRequestsPage, StyledRequestCard } from "./myrequests.styled";
+import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
+import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
 
 const { Title } = Typography;
 
@@ -218,21 +221,18 @@ Function: Delivers fuel into the combustion chamber with precision.
               value: "All",
             },
             {
-              label: `Pending (${
-                requests.filter((r) => r.status === "Pending").length
-              })`,
+              label: `Pending (${requests.filter((r) => r.status === "Pending").length
+                })`,
               value: "Pending",
             },
             {
-              label: `Approved (${
-                requests.filter((r) => r.status === "Approved").length
-              })`,
+              label: `Approved (${requests.filter((r) => r.status === "Approved").length
+                })`,
               value: "Approved",
             },
             {
-              label: `Delivered (${
-                requests.filter((r) => r.status === "Delivered").length
-              })`,
+              label: `Delivered (${requests.filter((r) => r.status === "Delivered").length
+                })`,
               value: "Delivered",
             },
           ]}
@@ -287,14 +287,9 @@ Function: Delivers fuel into the combustion chamber with precision.
           ))
         ) : (
           <Col span={24}>
-            <div
-              style={{
-                textAlign: "center",
-                padding: "40px",
-              }}
-            >
+            <StyledContentWrapper textAlign="center" customPadding="40px">
               No requests found
-            </div>
+            </StyledContentWrapper>
           </Col>
         )}
       </Row>
@@ -322,10 +317,10 @@ Function: Delivers fuel into the combustion chamber with precision.
           </Form.Item>
 
           <Form.Item label="Quantity">
-            <InputNumber
+            <StyledInput.Number
               min={1}
               value={formik.values.quantity}
-              style={{ width: "100%" }}
+              customWidth="100%"
               onChange={(value) => formik.setFieldValue("quantity", value || 1)}
             />
           </Form.Item>
@@ -350,14 +345,12 @@ Function: Delivers fuel into the combustion chamber with precision.
 
             <div>
               <strong>Description:</strong>
-              <Typography.Paragraph
-                style={{
-                  whiteSpace: "pre-line",
-                  marginTop: 8,
-                }}
+              <StyledTypography.Paragraph
+                customWhiteSpace="pre-line"
+                customMargin={8}
               >
                 {partDescriptions[selectedRequest.partName]}
-              </Typography.Paragraph>
+              </StyledTypography.Paragraph>
             </div>
 
             <Typography.Paragraph>

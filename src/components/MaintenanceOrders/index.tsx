@@ -8,6 +8,7 @@ import {
   FilterWrapper,
   StyledCard,
 } from "./MaintenanceOrders.styled";
+import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
 
 const { Title } = Typography;
 const { Option } = Select;
@@ -36,7 +37,7 @@ const getStatusTag = (
 
 const MaintenanceOrders: React.FC = () => {
   const { userDetails } = useAppContext();
-  const isAdmin: boolean =true;
+  const isAdmin: boolean = true;
 
   const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
 
@@ -62,19 +63,19 @@ const MaintenanceOrders: React.FC = () => {
       <Title level={3}>Maintenance Orders</Title>
       <FilterWrapper>
         <span>Filter by Status:</span>
-        <Select
+        <StyledSelect
           placeholder="All"
           allowClear
+          customWidth={200}
           onChange={(value: MaintenanceOrder["status"] | undefined) =>
             setStatusFilter(value)
           }
-          style={{ width: 200 }}
           aria-label="Filter maintenance orders by status"
         >
           <Option value="Open">Open</Option>
           <Option value="In Progress">In Progress</Option>
           <Option value="Completed">Completed</Option>
-        </Select>
+        </StyledSelect>
       </FilterWrapper>
 
       <Row gutter={[24, 24]}>
@@ -94,18 +95,18 @@ const MaintenanceOrders: React.FC = () => {
                 <p>
                   <strong>Status: </strong>
                   {isAdmin ? (
-                    <Select
+                    <StyledSelect
                       value={order.status}
+                      customWidth={150}
                       onChange={(value: MaintenanceOrder["status"]) =>
                         handleStatusChange(order.id, value)
                       }
-                      style={{ width: 150 }}
                       aria-label={`Change status for order ${order.id}`}
                     >
                       <Option value="Open">Open</Option>
                       <Option value="In Progress">In Progress</Option>
                       <Option value="Completed">Completed</Option>
-                    </Select>
+                    </StyledSelect>
                   ) : (
                     getStatusTag(order.status)
                   )}
