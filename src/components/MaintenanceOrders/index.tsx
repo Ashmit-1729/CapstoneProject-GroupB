@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Card, Tag, Typography, Select, Row, Col } from "antd";
 import { MaintenanceOrder } from "../../interfaces/maintenanceOrderInterface";
 import { mockOrders } from "../../stubs/maintenanceOrders";
+import { useAppContext } from "../../context/appContext";
 import {
   OrdersContainer,
   FilterWrapper,
@@ -34,11 +35,27 @@ const getStatusTag = (
 };
 
 const MaintenanceOrders: React.FC = () => {
-const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
+  const { userDetails } = useAppContext();
+  const isAdmin: boolean =true;
+
+  const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
+
+  const [orders, setOrders] = useState<MaintenanceOrder[]>(mockOrders);
 
   const filteredOrders: MaintenanceOrder[] = statusFilter
-    ? mockOrders.filter((order) => order.status === statusFilter)
-    : mockOrders;
+    ? orders.filter((order) => order.status === statusFilter)
+    : orders;
+
+  const handleStatusChange = (
+    orderId: string,
+    newStatus: MaintenanceOrder["status"]
+  ): void => {
+    setOrders((prevOrders) =>
+      prevOrders.map((order) =>
+        order.id === orderId ? { ...order, status: newStatus } : order
+      )
+    );
+  };
 
   return (
     <OrdersContainer>
@@ -59,6 +76,7 @@ const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | un
           <Option value="Completed">Completed</Option>
         </Select>
       </FilterWrapper>
+
       <Row gutter={[24, 24]}>
         {filteredOrders.map((order) => (
           <Col xs={24} sm={12} md={8} lg={6} key={order.id}>
@@ -73,7 +91,25 @@ const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | un
                 <p><strong>Part:</strong> {order.part}</p>
                 <p><strong>Issue:</strong> {order.issue}</p>
                 <p><strong>Priority:</strong> {getPriorityTag(order.priority)}</p>
-                <p><strong>Status:</strong> {getStatusTag(order.status)}</p>
+                <p>
+                  <strong>Status: </strong>
+                  {isAdmin ? (
+                    <Select
+                      value={order.status}
+                      onChange={(value: MaintenanceOrder["status"]) =>
+                        handleStatusChange(order.id, value)
+                      }
+                      style={{ width: 150 }}
+                      aria-label={`Change status for order ${order.id}`}
+                    >
+                      <Option value="Open">Open</Option>
+                      <Option value="In Progress">In Progress</Option>
+                      <Option value="Completed">Completed</Option>
+                    </Select>
+                  ) : (
+                    getStatusTag(order.status)
+                  )}
+                </p>
               </Card>
             </StyledCard>
           </Col>
