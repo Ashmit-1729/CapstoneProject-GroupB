@@ -183,7 +183,7 @@ const servicesFromDB = [
   if (isFetching) {
     return (
       <Flex justify="center" align="center" style={{ height: "100vh", width: "100vw" }}>
-        <Spin size="large" description="Restoring previous state" />
+        <Spin size="large" tip="Restoring previous state" />
       </Flex>
     );
   }
