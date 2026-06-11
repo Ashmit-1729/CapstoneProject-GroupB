@@ -5,8 +5,9 @@ import React, {
   useEffect,
   useContext,
 } from "react";
-import { ConfigProvider, theme as antdTheme } from "antd";
+import { ConfigProvider, theme as antdTheme, message } from "antd";
 import AppHeader from "../utils/AppHeader/app-header"; // Adjust the path accordingly
+import { MessageInstance } from "antd/es/message/interface";
 
 interface ThemeProviderProps {
   children: ReactNode;
@@ -52,6 +53,10 @@ const darkTheme = {
   },
 };
 
+export const globalMessage = {
+  api: null as MessageInstance | null,
+};
+
 // Create context to store theme and toggle function
 const ThemeContext = createContext({
   toggleTheme: () => {},
@@ -63,10 +68,15 @@ export const useTheme = () => useContext(ThemeContext);
 
 const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<any>(lightTheme);
+  const [messageApi, contextHolder] = message.useMessage();
 
   const toggleTheme = () => {
     setTheme(theme === lightTheme ? darkTheme : lightTheme);
   };
+
+useEffect(() => {
+    globalMessage.api = messageApi;
+  }, [messageApi]);
 
   useEffect(() => {
     if (theme === darkTheme) {
@@ -79,6 +89,7 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   return (
     <ThemeContext.Provider value={{ toggleTheme, theme }}>
       <ConfigProvider theme={theme}>
+        {contextHolder}
         {children} {/* All children will have access to theme context */}
       </ConfigProvider>
     </ThemeContext.Provider>
