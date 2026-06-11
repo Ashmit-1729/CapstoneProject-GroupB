@@ -35,7 +35,7 @@ jest.mock("./context/appContext", () => ({
 }));
 
 test("should render login page", async () => {
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/login");
 
   render(<App />);
 
