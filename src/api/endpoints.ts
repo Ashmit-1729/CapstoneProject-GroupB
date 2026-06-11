@@ -14,6 +14,7 @@ export interface Endpoints {
     DELETE: "/delete" | "/successResult.json";
     VERIFY_PASS: "/verify-pass" | "/successResult.json"
     CHANGE_PASS: "/change-pass" | "/successResult.json"
+    GET_INSTRUCTIONS: "/get-instructions" | "/mockInstructions.json"
 }
 
 // We declare and initialize the Endpoints object based on the environment
@@ -37,7 +38,8 @@ if (isDevEnv) {
         UPDATE_PICTURE:'/uploadPicture.json',
         DELETE: "/successResult.json",
         VERIFY_PASS: "/successResult.json",
-        CHANGE_PASS: "/successResult.json"
+        CHANGE_PASS: "/successResult.json",
+        GET_INSTRUCTIONS: "/mockInstructions.json"
     };
 
 } else {
@@ -55,7 +57,8 @@ if (isDevEnv) {
         UPDATE_PICTURE:'/update-picture',
         DELETE: '/delete',
         VERIFY_PASS: '/verify-pass',
-        CHANGE_PASS: '/change-pass'
+        CHANGE_PASS: '/change-pass',
+        GET_INSTRUCTIONS: '/get-instructions'
     };
 
 }
