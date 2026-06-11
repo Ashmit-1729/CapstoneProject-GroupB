@@ -63,7 +63,7 @@ export const ForgetPasswordModal: React.FC<ForgetPasswordModalProps> = ({ isOpen
                 onCancel();
             }}
             footer={null}
-            destroyOnHidden
+            destroyOnClose
         >
             <Flex vertical gap="middle" style={{ marginTop: "16px" }}>
                 <Text type="secondary">

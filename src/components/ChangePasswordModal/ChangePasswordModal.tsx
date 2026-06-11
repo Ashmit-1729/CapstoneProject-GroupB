@@ -95,7 +95,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             open={isOpen}
             onCancel={onCancel}
             footer={null}
-            destroyOnHidden
+            destroyOnClose
         >
             <form onSubmit={formik.handleSubmit}>
                 <Form component={false} layout="vertical">
