@@ -13,11 +13,12 @@ import {
 } from "@ant-design/icons";
 
 import { validateUsername } from "src/services/validateUsernameAPI";
-import { validateEmail } from "src/services/validateEmailAPI";
+import { validateEmailAPI } from "src/services/validateEmailAPI";
 import { validatePhone } from "src/services/validatePhoneAPI";
 import { useNavigate } from "react-router-dom";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
+import { REGEX, validateAge13, validateConfirmPasswordField, validateEmailField, validateName, validatePasswordField, validatePhoneField, validateUsernameField } from "src/utils/validators";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
 
@@ -49,50 +50,46 @@ type FieldType = {
 const validate = async (values: FieldType) => {
   const errors: Partial<Record<keyof FieldType, string>> = {};
 
-  if (!values.user_unique_id) errors.user_unique_id = "Please input your username!";
-  else if (values.user_unique_id.length < 3 || values.user_unique_id.length > 50) errors.user_unique_id = "Username must be between 3 and 50 characters";
-  else if (!/^[a-zA-Z0-9]+$/.test(values.user_unique_id)) errors.user_unique_id = "Username must be alphanumeric";
+  const userErr = validateUsernameField(values.user_unique_id);
+  if (userErr) errors.user_unique_id = userErr;
 
-  if (!values.user_first_name) errors.user_first_name = "Please input your first name!";
-  else if (!/^[a-zA-Z]+$/.test(values.user_first_name)) errors.user_first_name = "First name must contain only letters";
+  const fNameErr = validateName(values.user_first_name, "first name");
+  if (fNameErr) errors.user_first_name = fNameErr;
 
-  if (values.user_middle_name && !/^[a-zA-Z]+$/.test(values.user_middle_name)) errors.user_middle_name = "Middle name must contain only letters";
+  if (values.user_middle_name && !REGEX.LETTERS_ONLY.test(values.user_middle_name)) {
+    errors.user_middle_name = "Middle name must contain only letters";
+  }
 
-  if (!values.user_last_name) errors.user_last_name = "Please input your last name!";
-  else if (!/^[a-zA-Z]+$/.test(values.user_last_name)) errors.user_last_name = "Last name must contain only letters";
+  const lNameErr = validateName(values.user_last_name, "last name");
+  if (lNameErr) errors.user_last_name = lNameErr;
 
   if (!values.user_gender) errors.user_gender = "Please select gender!";
 
-  if (!values.user_dob) errors.user_dob = "Please input your date of birth!";
-  else {
-    const today = new Date();
-    const thirteenYearsAgo = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
-    if (new Date(values.user_dob) > thirteenYearsAgo) errors.user_dob = "You must be at least 13 years old.";
-  }
+  const dobErr = validateAge13(values.user_dob);
+  if (dobErr) errors.user_dob = dobErr;
 
-  if (!values.user_email) errors.user_email = "Please input your email!";
-  else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.user_email)) errors.user_email = "Invalid email address";
+  const emailErr = validateEmailField(values.user_email);
+  if (emailErr) errors.user_email = emailErr;
 
-  if (!values.prefix) {
-    errors.prefix = "Please input phone prefix!";
-  } else if (!/^\+\d{1,4}$/.test(values.prefix)) {
-    errors.prefix = "Invalid prefix format";
-  }
+  if (!values.prefix) errors.prefix = "Please input phone prefix!";
+  else if (!REGEX.PREFIX.test(values.prefix)) errors.prefix = "Invalid prefix format";
 
-  if (!values.user_phone) errors.user_phone = "Please input your phone number!";
-  else if (!/^\d{7,15}$/.test(values.user_phone)) errors.user_phone = "Phone number must be between 7 and 15 digits";
+  const phoneErr = validatePhoneField(values.user_phone);
+  if (phoneErr) errors.user_phone = phoneErr;
 
-  if (!values.user_password) errors.user_password = "Please input your password!";
-  else if (values.user_password.length < 8) errors.user_password = "Password must be at least 8 characters";
-  else if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/.test(values.user_password)) errors.user_password = "Password must contain an uppercase letter, a number, and a special character";
+  const passErr = validatePasswordField(values.user_password);
+  if (passErr) errors.user_password = passErr;
 
-  if (!values.confirm_password) errors.confirm_password = "Please confirm your password!";
-  else if (values.confirm_password !== values.user_password) errors.confirm_password = "Passwords do not match!";
+  const confirmErr = validateConfirmPasswordField(values.confirm_password, values.user_password);
+  if (confirmErr) errors.confirm_password = confirmErr;
 
   if (!values.user_country) errors.user_country = "Please select your country!";
-  if (values.user_pincode && !/^\d{5,10}$/.test(values.user_pincode)) errors.user_pincode = "Pincode must be between 5 and 10 digits";
+  if (values.user_pincode && !REGEX.PINCODE.test(values.user_pincode)) {
+    errors.user_pincode = "Pincode must be between 5 and 10 digits";
+  }
+
   return errors;
-}
+};
 
 export default function RegisterPage() {
   const [usernameError, setUsernameError] = useState<string | null>(null);
@@ -105,7 +102,7 @@ export default function RegisterPage() {
 
   const iconStyle = { color: "grey", marginRight: 8 };
   const commonInputStyle = { height: "50px" };
-  const commonBtnProps = { size: "large" as const, style: { height: "50px" }};
+  const commonBtnProps = { size: "large" as const, style: { height: "50px" } };
 
   const handleUsernameBlur = async (username: string) => {
     if (!username) return;
@@ -120,7 +117,7 @@ export default function RegisterPage() {
   const handleEmailBlur = async (email: string) => {
     if (!email) return;
     try {
-      const response = await validateEmail(email);
+      const response = await validateEmailAPI(email);
       if (response.success && response.emailValidation?.exists) {
         setEmailError("Email already exists");
       } else setEmailError(null);

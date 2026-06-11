@@ -22,6 +22,7 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { authService } from "src/services/authService";
 import { useEffect, useState } from "react";
 import { ForgetPasswordModal } from "../ForgetPasswordModal/ForgetPasswordModal";
+import { validatePasswordField } from "src/utils/validators";
 
 const { Title, Text } = Typography;
 
@@ -42,11 +43,9 @@ const validate = (values: FieldType) => {
     errors.user_unique_id = "Please input your username!";
   }
 
-  if (!values.user_password) {
-    errors.user_password = "Please input your password!";
-  } else if (!/^(?=.*[A-Z])(?=.*[!@#$%^&*])/.test(values.user_password)) {
-    errors.user_password =
-      "Password must contain at least one uppercase letter and one special character!";
+  const passErr = validatePasswordField(values.user_password, false); 
+  if (passErr) {
+    errors.user_password = passErr;
   }
 
   return errors;

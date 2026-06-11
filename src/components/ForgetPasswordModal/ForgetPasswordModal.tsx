@@ -3,6 +3,7 @@ import { Modal, Form, Input, Button, Flex, Typography } from "antd";
 import { MailOutlined } from "@ant-design/icons";
 import { useFormik } from "formik";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { validateEmailField } from "src/utils/validators";
 
 const { Text } = Typography;
 
@@ -19,13 +20,12 @@ const forgotPasswordAPI = async (email: string) => {
     return new Promise((resolve) => setTimeout(() => resolve({ status: 200 }), 1000));
 };
 
-const validateFn = (values: FieldType) => {
+const validate = (values: FieldType) => {
     const errors: { user_email?: string } = {};
-    if (!values.user_email) {
-        errors.user_email = "Please input your email!";
-    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.user_email)) {
-        errors.user_email = "Invalid email address";
-    }
+    
+    const emailErr = validateEmailField(values.user_email);
+    if (emailErr) errors.user_email = emailErr;
+
     return errors;
 }
 
@@ -36,7 +36,7 @@ export const ForgetPasswordModal: React.FC<ForgetPasswordModalProps> = ({ isOpen
         initialValues: {
             user_email: "",
         },
-        validate: validateFn,
+        validate: validate,
         onSubmit: async (values, { resetForm }) => {
             setIsLoading(true);
             try {
