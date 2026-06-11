@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Typography,
   Tag,
@@ -26,6 +26,9 @@ import { StyledMyRequestsPage, StyledRequestCard } from "./myrequests.styled";
 import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
 import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
 import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+import { getRequestsAPI } from "src/services/getRequestsAPI";
+import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { useAppContext } from "src/context/appContext";
 
 const { Title } = Typography;
 
@@ -37,30 +40,6 @@ interface RequestItem {
   status: "Pending" | "Approved" | "Delivered";
   requestedOn: string;
 }
-
-const defaultRequests: RequestItem[] = [
-  {
-    key: "1",
-    partName: "Compressor",
-    quantity: 2,
-    status: "Pending",
-    requestedOn: "2025-04-28",
-  },
-  {
-    key: "2",
-    partName: "Fan Blade",
-    quantity: 1,
-    status: "Approved",
-    requestedOn: "2025-04-25",
-  },
-  {
-    key: "3",
-    partName: "Exhaust Nozzle",
-    quantity: 3,
-    status: "Delivered",
-    requestedOn: "2025-04-20",
-  },
-];
 
 const statusColors: Record<string, string> = {
   Pending: "orange",
@@ -87,23 +66,53 @@ const MyRequests: React.FC = () => {
     null,
   );
 
+  const [loading, setLoading] = useState<boolean>(true);
+
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
 
   const [statusFilter, setStatusFilter] = useState<
     "All" | "Pending" | "Approved" | "Delivered"
   >("All");
 
-  const [requests, setRequests] = useState<RequestItem[]>(() => {
-    const storedRequests = sessionStorage.getItem("requests");
+  const [requests, setRequests] = useState<RequestItem[]>([]);
+  const {userDetails} = useAppContext()
 
-    if (storedRequests) {
-      return JSON.parse(storedRequests);
+  useEffect(() => {
+    const fetchRequests = async () => {
+      const cacheKey = "requests_data";
+      const cacheTimeKey = "requests_data_timestamp";
+      const CACHE_EXPIRATION_MS = 1000 * 60 * 60;
+
+      const cachedData = sessionStorage.getItem(cacheKey);
+      const cachedTime = sessionStorage.getItem(cacheTimeKey);
+      const now = Date.now();
+
+      if (cachedData && cachedTime && (now - parseInt(cachedTime, 10) < CACHE_EXPIRATION_MS)) {
+        setRequests(JSON.parse(cachedData));
+        setLoading(false);
+      } else {
+        try {
+          const data = await getRequestsAPI(userDetails?.user_unique_id);
+          setRequests(data);
+          sessionStorage.setItem(cacheKey, JSON.stringify(data));
+          sessionStorage.setItem(cacheTimeKey, now.toString());
+        } catch (error) {
+          ToastMessage.error("Failed to fetch requests");
+        } finally {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchRequests();
+  }, []);
+
+  useEffect(() => {
+    if (requests.length > 0) {
+      sessionStorage.setItem("requests_data", JSON.stringify(requests));
+      sessionStorage.setItem("requests_data_timestamp", Date.now().toString());
     }
-
-    sessionStorage.setItem("requests", JSON.stringify(defaultRequests));
-
-    return defaultRequests;
-  });
+  }, [requests]);
 
   const filteredRequests =
     statusFilter === "All"
