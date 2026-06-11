@@ -35,6 +35,8 @@ import { Logout } from "src/services/logoutAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
+import { deleteAPI } from "src/services/deleteAPI";
+import { ChangePasswordModal } from "../ChangePasswordModal/ChangePasswordModal";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -47,15 +49,21 @@ export const Profile = () => {
   const [isEditable, setIsEditable] = useState(false);
   const { Option } = Select;
   const navigate = useNavigate();
-  const onLogoutClick = async () => {
-    const result: boolean = await Logout();
 
-    if (result) {
-      sessionStorage.clear(); // or removeItem("userDetails")
-      setUserDetails(null);
-      navigate("/");
+  const onDeleteClick = async () => {
+    const resultDelete = await deleteAPI(userDetails.user_unique_id);
+    if (resultDelete) {
+      ToastMessage.success("Account deleted");
+      await Logout();
+      const result: boolean = await Logout();
+      if (result) {
+        setUserDetails(null);
+        navigate("/");
+      } else {
+        ToastMessage.error("There was an problem logging out. Account has been deleted.")
+      }
     } else {
-      ToastMessage.error("Couldn't log out!");
+      ToastMessage.error("There was a problem deleting account");
     }
   };
 
@@ -282,13 +290,42 @@ export const Profile = () => {
           description="Are you sure you want to delete your account?"
           okText="Yes"
           cancelText="No"
-          onConfirm={onLogoutClick}
+          onConfirm={onDeleteClick}
         >
           <Button danger>Delete Account</Button>
         </Popconfirm>
       </Card>
     </>
   );
+
+  const renderEditableField = (
+    name: string,
+    label: string,
+    fallback: string = "--",
+    customInput?: React.ReactNode,
+    customDisplay?: React.ReactNode,
+    colProps: any = colLayout
+  ) => {
+    const isTouched = (formik.touched as any)[name];
+    const errorMsg = (formik.errors as any)[name];
+
+    return (
+      <Col {...colProps}>
+        <Form.Item
+          label={label}
+          validateStatus={isTouched && errorMsg ? "error" : ""}
+          help={isTouched && errorMsg ? String(errorMsg) : ""}
+          labelCol={{ style: { fontWeight: "bold", padding: !isEditable ? 0 : "" } }}
+        >
+          {isEditable ? (
+            customInput || <Input {...formik.getFieldProps(name)} />
+          ) : (
+            customDisplay || <Text>{(userDetails as any)?.[name] || fallback}</Text>
+          )}
+        </Form.Item>
+      </Col>
+    );
+  }
 
   const profileContent = (
     <Row gutter={[24, 24]}>
@@ -299,21 +336,13 @@ export const Profile = () => {
               <Badge
                 count={
                   <Button
-                    type="primary"
-                    shape="circle"
-                    icon={<CameraOutlined />}
-                    size="small"
+                    type="primary" shape="circle" icon={<CameraOutlined />} size="small"
                     onClick={() => setIsUploadPictureModalOpen(true)}
                   />
                 }
                 offset={[-4, 56]}
               >
-                <Avatar
-                  size={64}
-                  icon={<UserOutlined />}
-                  src={userDetails?.user_img ?? null}
-                  className="profile-avatar"
-                >
+                <Avatar size={64} icon={<UserOutlined />} src={userDetails?.user_img ?? null} className="profile-avatar">
                   {!userDetails?.user_img && userDetails?.user_first_name?.[0]}
                 </Avatar>
               </Badge>
@@ -321,55 +350,30 @@ export const Profile = () => {
                 <Typography.Title level={4} className="profile-name">
                   {userDetails?.user_first_name} {userDetails?.user_last_name}
                 </Typography.Title>
-
-                <Text type="secondary" className="profile-email">
-                  {userDetails?.user_email}
-                </Text>
+                <Text type="secondary" className="profile-email">{userDetails?.user_email}</Text>
               </div>
             </div>
 
             <div className="profile-meta">
               <div className="profile-meta-item">
                 <span className="meta-label">User ID</span>
-                <span className="meta-value">
-                  {userDetails?.user_unique_id || "--"}
-                </span>
+                <span className="meta-value">{userDetails?.user_unique_id || "--"}</span>
               </div>
-
               <div className="profile-meta-item">
                 <span className="meta-label">Phone</span>
-                <span className="meta-value">
-                  {userDetails?.prefix}
-                  {userDetails?.user_phone}
-                </span>
+                <span className="meta-value">{userDetails?.prefix}{userDetails?.user_phone}</span>
               </div>
             </div>
 
             <div className="profile-actions">
               <Button
-                block
-                type="primary"
-                icon={isEditable ? <SaveOutlined /> : <EditOutlined />}
-                onClick={() => {
-                  if (isEditable) {
-                    formik.handleSubmit();
-                  } else {
-                    handleEditToggle();
-                  }
-                }}
+                block type="primary" icon={isEditable ? <SaveOutlined /> : <EditOutlined />}
+                onClick={() => isEditable ? formik.handleSubmit() : handleEditToggle()}
               >
                 {isEditable ? "Save Profile" : "Edit Profile"}
               </Button>
-
               {isEditable && (
-                <Button
-                  block
-                  danger
-                  icon={<CloseOutlined />}
-                  onClick={handleCancel}
-                >
-                  Cancel
-                </Button>
+                <Button block danger icon={<CloseOutlined />} onClick={handleCancel}>Cancel</Button>
               )}
             </div>
           </div>
@@ -377,512 +381,74 @@ export const Profile = () => {
       </Col>
 
       <Col xs={24} lg={18}>
-        <Form
-          form={form}
-          layout="vertical"
-          onFinish={handleFormSubmit}
-          initialValues={userDetails}
-        >
+        <Form form={form} layout="vertical" onFinish={handleFormSubmit} initialValues={userDetails}>
+          
           <Card className="section-card" title="Personal Information">
             <Row gutter={[24, 16]}>
-              {/* First Name */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="First Name"
-                  name="user_first_name"
-                  validateStatus={
-                    formik.touched.user_first_name &&
-                      formik.errors.user_first_name
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_first_name
-                      ? String(formik.errors.user_first_name || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_first_name"
-                      value={formik.values.user_first_name}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_first_name}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Middle Name */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Middle Name"
-                  name="user_middle_name"
-                  validateStatus={
-                    formik.touched.user_middle_name &&
-                      formik.errors.user_middle_name
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_middle_name
-                      ? String(formik.errors.user_middle_name || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_middle_name"
-                      value={formik.values.user_middle_name}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_middle_name || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Last Name */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Last Name"
-                  name="user_last_name"
-                  validateStatus={
-                    formik.touched.user_last_name &&
-                      formik.errors.user_last_name
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_last_name
-                      ? String(formik.errors.user_last_name || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_last_name"
-                      value={formik.values.user_last_name}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_last_name}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Email */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Email"
-                  name="user_email"
-                  validateStatus={
-                    formik.touched.user_email && formik.errors.user_email
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_email
-                      ? String(formik.errors.user_email || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_email"
-                      value={formik.values.user_email}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_email}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Phone */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Phone"
-                  name="user_phone"
-                  validateStatus={
-                    formik.touched.user_phone && formik.errors.user_phone
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_phone
-                      ? String(formik.errors.user_phone || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_phone"
-                      value={formik.values.user_phone}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      addonBefore={userDetails?.prefix}
-                    />
-                  ) : (
-                    <Text>{`${userDetails?.prefix || ""}${userDetails?.user_phone
-                      }`}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Gender Dropdown */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Gender"
-                  name="user_gender"
-                  validateStatus={
-                    formik.touched.user_gender && formik.errors.user_gender
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_gender
-                      ? String(formik.errors.user_gender || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Select
-                      value={formik.values.user_gender}
-                      onChange={(value) =>
-                        formik.setFieldValue("user_gender", value)
-                      }
-                      onBlur={() => formik.setFieldTouched("user_gender", true)}
-                      placeholder="Select Gender"
-                    >
-                      <Option value="male">Male</Option>
-                      <Option value="female">Female</Option>
-                      <Option value="other">Other</Option>
-                    </Select>
-                  ) : (
-                    <Text>{userDetails?.user_gender || "N/A"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
+              {renderEditableField("user_first_name", "First Name", "")}
+              {renderEditableField("user_middle_name", "Middle Name")}
+              {renderEditableField("user_last_name", "Last Name", "")}
+              {renderEditableField("user_email", "Email", "")}
 
-              {/* Date of Birth */}
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Date of Birth"
-                  validateStatus={
-                    formik.touched.user_dob && formik.errors.user_dob
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_dob
-                      ? String(formik.errors.user_dob || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <DatePicker
-                      style={{ width: "100%" }}
-                      value={formik.values.user_dob}
-                      // disabledDate={(current) =>
-                      //   current && current.valueOf() > Date.now()
-                      // }
-                      onChange={(date) =>
-                        formik.setFieldValue("user_dob", date)
-                      }
-                      onBlur={() => formik.setFieldTouched("user_dob", true)}
-                    />
-                  ) : (
-                    <Text>
-                      {userDetails?.user_dob
-                        ? dayjs(userDetails.user_dob).format("DD/MM/YYYY")
-                        : "-"}
-                    </Text>
-                  )}
-                </Form.Item>
-              </Col>
+              {renderEditableField(
+                "user_phone", "Phone", "--",
+                <Input {...formik.getFieldProps("user_phone")} addonBefore={userDetails?.prefix} />,
+                <Text>{`${userDetails?.prefix || ""}${userDetails?.user_phone}`}</Text>
+              )}
 
-              {/* Bio */}
-              <Col span={24}>
-                <Form.Item
-                  label="Bio"
-                  name="user_bio"
-                  validateStatus={
-                    formik.touched.user_bio && formik.errors.user_bio
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_bio
-                      ? String(formik.errors.user_bio || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
+              {renderEditableField(
+                "user_gender", "Gender", "N/A",
+                <Select
+                  value={formik.values.user_gender}
+                  onChange={(val) => formik.setFieldValue("user_gender", val)}
+                  onBlur={() => formik.setFieldTouched("user_gender", true)}
+                  placeholder="Select Gender"
                 >
-                  {isEditable ? (
-                    <Input.TextArea
-                      name="user_bio"
-                      value={formik.values.user_bio}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      rows={4}
-                      maxLength={500}
-                      showCount
-                      placeholder="Tell us something about yourself"
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_bio || "-"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
+                  <Option value="male">Male</Option>
+                  <Option value="female">Female</Option>
+                  <Option value="other">Other</Option>
+                </Select>
+              )}
+
+              {renderEditableField(
+                "user_dob", "Date of Birth", "-",
+                <DatePicker
+                  style={{ width: "100%" }}
+                  value={formik.values.user_dob}
+                  onChange={(date) => formik.setFieldValue("user_dob", date)}
+                  onBlur={() => formik.setFieldTouched("user_dob", true)}
+                />,
+                <Text>{userDetails?.user_dob ? dayjs(userDetails.user_dob).format("DD/MM/YYYY") : "-"}</Text>
+              )}
+
+              {renderEditableField(
+                "user_bio", "Bio", "-",
+                <Input.TextArea {...formik.getFieldProps("user_bio")} rows={4} maxLength={500} showCount placeholder="Tell us something about yourself" />,
+                undefined,
+                { span: 24 }
+              )}
             </Row>
           </Card>
+
           <Card title="Address Details" className="section-card">
             <Row gutter={[24, 16]}>
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Pincode"
-                  name="user_pincode"
-                  validateStatus={
-                    formik.touched.user_pincode && formik.errors.user_pincode
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_pincode
-                      ? String(formik.errors.user_pincode || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_pincode"
-                      value={formik.values.user_pincode}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_pincode || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Landmark"
-                  name="user_landmark"
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_landmark"
-                      value={formik.values.user_landmark}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_landmark || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              <Col {...colLayout}>
-                <Form.Item
-                  label="City"
-                  name="user_city"
-                  validateStatus={
-                    formik.touched.user_city && formik.errors.user_city
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_city
-                      ? String(formik.errors.user_city || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_city"
-                      value={formik.values.user_city}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_city || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              <Col {...colLayout}>
-                <Form.Item
-                  label="State"
-                  name="user_state"
-                  validateStatus={
-                    formik.touched.user_state && formik.errors.user_state
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_state
-                      ? String(formik.errors.user_state || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_state"
-                      value={formik.values.user_state}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_state || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              <Col {...colLayout}>
-                <Form.Item
-                  label="Country"
-                  name="user_country"
-                  validateStatus={
-                    formik.touched.user_country && formik.errors.user_country
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_country
-                      ? String(formik.errors.user_country || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input
-                      name="user_country"
-                      value={formik.values.user_country}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_country || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
-              {/* Address */}
-              <Col xs={24}>
-                <Form.Item
-                  label="Address"
-                  name="user_address"
-                  validateStatus={
-                    formik.touched.user_address && formik.errors.user_address
-                      ? "error"
-                      : ""
-                  }
-                  help={
-                    formik.touched.user_address
-                      ? String(formik.errors.user_address || "")
-                      : ""
-                  }
-                  labelCol={{
-                    style: {
-                      fontWeight: "bold",
-                      padding: !isEditable ? 0 : "",
-                    },
-                  }}
-                >
-                  {isEditable ? (
-                    <Input.TextArea
-                      rows={3}
-                      name="user_address"
-                      value={formik.values.user_address}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                    />
-                  ) : (
-                    <Text>{userDetails?.user_address || "--"}</Text>
-                  )}
-                </Form.Item>
-              </Col>
+              {renderEditableField("user_pincode", "Pincode")}
+              {renderEditableField("user_landmark", "Landmark")}
+              {renderEditableField("user_city", "City")}
+              {renderEditableField("user_state", "State")}
+              {renderEditableField("user_country", "Country")}
+
+              {renderEditableField(
+                "user_address", "Address", "--",
+                <Input.TextArea {...formik.getFieldProps("user_address")} rows={3} />,
+                undefined,
+                { xs: 24 }
+              )}
             </Row>
           </Card>
+
         </Form>
       </Col>
-
-      {/* <Divider />
-          <OrganizationForm /> */}
     </Row>
   );
 
@@ -902,51 +468,11 @@ export const Profile = () => {
   return (
     <StyledProfilePage>
       <Tabs defaultActiveKey="profile" items={tabItems} />
-
-      <Modal
-        title="Change Password"
-        open={isPasswordModalOpen}
+      <ChangePasswordModal
+        isOpen={isPasswordModalOpen}
+        user_unique_id={userDetails.user_unique_id}
         onCancel={() => setIsPasswordModalOpen(false)}
-        footer={null}
-        destroyOnClose
-      >
-        <Form layout="vertical">
-          <Form.Item label="Current Password" required>
-            <Input.Password placeholder="Enter current password" />
-          </Form.Item>
-
-          <Form.Item label="New Password" required>
-            <Input.Password placeholder="Enter new password" />
-          </Form.Item>
-
-          <Form.Item label="Confirm New Password" required>
-            <Input.Password placeholder="Confirm new password" />
-          </Form.Item>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              gap: "12px",
-              marginTop: "24px",
-            }}
-          >
-            <Button onClick={() => setIsPasswordModalOpen(false)}>
-              Cancel
-            </Button>
-
-            <Button
-              type="primary"
-              onClick={() => {
-                // TODO: Call change password API
-                setIsPasswordModalOpen(false);
-              }}
-            >
-              Update Password
-            </Button>
-          </div>
-        </Form>
-      </Modal>
+      />
       <ProfilePicUploadModal
         isOpen={isUploadPictureModalOpen}
         currentImage={userDetails?.user_img}
