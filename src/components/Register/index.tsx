@@ -114,10 +114,6 @@ export default function RegisterPage() {
   const { Title, Text } = Typography;
   const navigate = useNavigate();
 
-  const iconStyle = { color: "grey", marginRight: 8 };
-  const commonInputStyle = { height: "50px" };
-  const commonBtnProps = { size: "large" as const, style: { height: "50px" } };
-
   const handleUsernameBlur = async (username: string) => {
     if (!username) return;
     try {
