@@ -1,5 +1,5 @@
 import { StyledLoginPage } from "./login.styled";
-import  { Spin } from "antd";
+import { Spin } from "antd";
 import {
   Form,
   Input,
@@ -144,144 +144,91 @@ export default function LoginPage() {
     }
   })
 
-  
+  const getValidationProps = (fieldName: keyof FieldType) => ({
+    validateStatus: formik.touched[fieldName] && formik.errors[fieldName] ? ("error" as const) : ("" as const),
+    help: formik.touched[fieldName] && formik.errors[fieldName] ? formik.errors[fieldName] : undefined,
+  });
 
   return (
     <StyledLoginPage>
-      {isChecking ? <Flex><Spin size="large"/></Flex> :(<Card
-        style={{
-          width: 400,
-          boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-          borderRadius: 8,
-        }}
-      >
-        <Flex
-          vertical
-          align="center"
-          style={{ marginBottom: 24 }}
-        >
-          <Title level={3} style={{ margin: 0 }}>
-            Welcome Back
-          </Title>
-
-          <Text type="secondary">
-            Please enter your details to sign in.
-          </Text>
-        </Flex>
-
-        <form onSubmit={formik.handleSubmit}>
-          <Form
-          component={false}
-            layout="vertical"
-            autoComplete="off"
-          >
-            <Form.Item
-              validateStatus={
-                formik.touched.user_unique_id && formik.errors.user_unique_id
-                  ? "error"
-                  : ""
-              }
-              help={
-                formik.touched.user_unique_id && formik.errors.user_unique_id
-              }
-            >
-              <Input
-                {...formik.getFieldProps("user_unique_id")}
-                style={{ height: "50px" }}
-                prefix={
-                  <UserOutlined
-                    style={{
-                      color: "grey",
-                      marginRight: 8,
-                    }}
-                  />
-                }
-                placeholder="Username"
-              />
-            </Form.Item>
-
-            <Form.Item
-              validateStatus={
-                formik.touched.user_password && formik.errors.user_password
-                  ? "error"
-                  : ""
-              }
-              help={
-                formik.touched.user_password && formik.errors.user_password
-              }
-            >
-              <Input.Password
-                {...formik.getFieldProps("user_password")}
-                style={{ height: "50px" }}
-                prefix={
-                  <KeyOutlined
-                    style={{
-                      color: "grey",
-                      marginRight: 8,
-                    }}
-                  />
-                }
-                placeholder="Password"
-              />
-            </Form.Item>
-
-            <Flex
-              justify="space-between"
-              align="center"
-              style={{ marginBottom: 24 }}
-            >
-              <Form.Item
-                name="remember"
-                valuePropName="checked"
-                noStyle
-              >
-                <Checkbox>Remember me</Checkbox>
-              </Form.Item>
-
-              <Button
-                type="link"
-                onClick={() => setIsForgotModalOpen(true)}
-                style={{ padding: 0 }}
-              >
-                Forgot password?
-              </Button>
-            </Flex>
-
-            <Form.Item style={{ marginBottom: 0 }}>
-              <Button
-                type="primary"
-                htmlType="submit"
-                block
-                size="large"
-              >
-                Sign In
-              </Button>
-            </Form.Item>
-          </Form>
-        </form>
-
-        <Divider
-          plain
+      {isChecking ? (
+        <Flex><Spin size="large" /></Flex>
+      ) : (
+        <Card
           style={{
-            color: "grey",
-            borderColor: "black",
+            width: 400, 
+            boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
+            borderRadius: 8,
           }}
         >
-          or
-        </Divider>
+          <Flex vertical align="center" style={{ marginBottom: 24 }}>
+            <Title level={3} style={{ margin: 0 }}>
+              Welcome Back
+            </Title>
+            <Text type="secondary">
+              Please enter your details to sign in.
+            </Text>
+          </Flex>
 
-        <Button
-          type="default"
-          block
-          size="large"
-          onClick={() => navigate("/register")}
-        >
-          Not a user? Sign up
-        </Button>
-      </Card>)}
-      <ForgetPasswordModal 
-        isOpen={isForgotModalOpen} 
-        onCancel={() => setIsForgotModalOpen(false)} 
+          <form onSubmit={formik.handleSubmit}>
+            <Form component={false} layout="vertical" autoComplete="off">
+              <Form.Item {...getValidationProps("user_unique_id")}>
+                <Input
+                  {...formik.getFieldProps("user_unique_id")}
+                  style={{ height: "50px" }}
+                  prefix={<UserOutlined style={{ color: "grey", marginRight: 8 }} />}
+                  placeholder="Username"
+                />
+              </Form.Item>
+              <Form.Item {...getValidationProps("user_password")}>
+                <Input.Password
+                  {...formik.getFieldProps("user_password")}
+                  style={{ height: "50px" }}
+                  prefix={<KeyOutlined style={{ color: "grey", marginRight: 8 }} />}
+                  placeholder="Password"
+                />
+              </Form.Item>
+
+              <Flex justify="space-between" align="center" style={{ marginBottom: 24 }}>
+                <Form.Item name="remember" valuePropName="checked" noStyle>
+                  <Checkbox>Remember me</Checkbox>
+                </Form.Item>
+
+                <Button
+                  type="link"
+                  onClick={() => setIsForgotModalOpen(true)}
+                  style={{ padding: 0 }}
+                >
+                  Forgot password?
+                </Button>
+              </Flex>
+
+              <Form.Item style={{ marginBottom: 0 }}>
+                <Button type="primary" htmlType="submit" block size="large">
+                  Sign In
+                </Button>
+              </Form.Item>
+            </Form>
+          </form>
+
+          <Divider plain style={{ color: "grey", borderColor: "black" }}>
+            or
+          </Divider>
+
+          <Button
+            type="default"
+            block
+            size="large"
+            onClick={() => navigate("/register")}
+          >
+            Not a user? Sign up
+          </Button>
+        </Card>
+      )}
+
+      <ForgetPasswordModal
+        isOpen={isForgotModalOpen}
+        onCancel={() => setIsForgotModalOpen(false)}
       />
     </StyledLoginPage>
   );
