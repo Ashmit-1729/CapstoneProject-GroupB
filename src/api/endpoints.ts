@@ -16,6 +16,7 @@ export interface Endpoints {
     CHANGE_PASS: "/change-pass" | "/successResult.json"
     GET_INSTRUCTIONS: "/get-instructions" | "/mockInstructions.json"
     GET_REQUESTS: "/get-requests" | "/mockRequests.json"
+    GET_ORDERS: "/get-orders" | "/mockOrders.json"
 }
 
 // We declare and initialize the Endpoints object based on the environment
@@ -41,7 +42,8 @@ if (isDevEnv) {
         VERIFY_PASS: "/successResult.json",
         CHANGE_PASS: "/successResult.json",
         GET_INSTRUCTIONS: "/mockInstructions.json",
-        GET_REQUESTS: '/mockRequests.json'
+        GET_REQUESTS: '/mockRequests.json',
+        GET_ORDERS: '/mockOrders.json'
     };
 
 } else {
@@ -61,7 +63,8 @@ if (isDevEnv) {
         VERIFY_PASS: '/verify-pass',
         CHANGE_PASS: '/change-pass',
         GET_INSTRUCTIONS: '/get-instructions',
-        GET_REQUESTS: '/get-requests'
+        GET_REQUESTS: '/get-requests',
+        GET_ORDERS: '/get-orders'
     };
 
 }
