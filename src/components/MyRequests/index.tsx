@@ -13,6 +13,8 @@ import {
   Steps,
   Col,
   Row,
+  Flex,
+  Spin,
 } from "antd";
 import { useFormik } from "formik";
 import {
@@ -199,7 +201,9 @@ Function: Delivers fuel into the combustion chamber with precision.
 `,
   };
 
-  return (
+  return (loading ? <Flex justify="center" align="center">
+            <Spin size="large" />
+          </Flex> : (
     <StyledMyRequestsPage>
       <div className="page-header">
         <Title level={4} className="page-title">
@@ -382,7 +386,7 @@ Function: Delivers fuel into the combustion chamber with precision.
         )}
       </Modal>
     </StyledMyRequestsPage>
-  );
+  ));
 };
 
 export default MyRequests;
