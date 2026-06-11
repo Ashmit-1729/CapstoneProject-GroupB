@@ -4,12 +4,13 @@ import {
   Typography,
   Progress,
   List,
+  Row,
+  Col,
 } from "antd";
 
 import {
   DashboardContainer,
-  SummaryCardsWrapper,
-  BottomSection,
+  DashboardRow,
 
   SummaryCardContainer,
   SummaryCardTitle,
@@ -31,7 +32,6 @@ import {
   ChartLabel,
   MaintenanceProgressCard,
   ProgressSection,
-  AssetsAlertsContainer,
   AssetsCard,
   AlertsCard,
   AssetName,
@@ -135,129 +135,143 @@ const Dashboard: React.FC = () => {
       </DashboardSubtitle>
 
       {/* Summary Cards */}
-      <SummaryCardsWrapper>
+      <Row gutter={[24, 24]}>
 
-        <SummaryCard
-          title="Total Orders"
-          value={dashboardData?.totalOrders}
-          backgroundColor="#00b96b"
-        />
+        <Col xs={24} sm={12} lg={6}>
+          <SummaryCard
+            title="Total Orders"
+            value={dashboardData?.totalOrders}
+            backgroundColor="#00b96b"
+          />
+        </Col>
 
-        <SummaryCard
-          title="Completed"
-          value={dashboardData?.completed}
-          backgroundColor="#00b96b"
-        />
+        <Col xs={24} sm={12} lg={6}>
+          <SummaryCard
+            title="Completed"
+            value={dashboardData?.completed}
+            backgroundColor="#00b96b"
+          />
+        </Col>
 
-        <SummaryCard
-          title="Pending"
-          value={dashboardData?.pending}
-          backgroundColor="#00b96b"
-        />
+        <Col xs={24} sm={12} lg={6}>
+          <SummaryCard
+            title="Pending"
+            value={dashboardData?.pending}
+            backgroundColor="#00b96b"
+          />
+        </Col>
 
-        <SummaryCard
-          title="In Progress"
-          value={dashboardData?.inProgress}
-          backgroundColor="#00b96b"
-        />
+        <Col xs={24} sm={12} lg={6}>
+          <SummaryCard
+            title="In Progress"
+            value={dashboardData?.inProgress}
+            backgroundColor="#00b96b"
+          />
+        </Col>
 
-      </SummaryCardsWrapper>
+      </Row>
 
       {/* Bottom Section */}
-      <BottomSection>
+      <DashboardRow gutter={[24, 24]}>
 
         {/* Recent Activity */}
-        <RecentActivityCard>
+        <Col xs={24} md={24} lg={12}>
+          <RecentActivityCard>
 
-          <Title level={4}>
-            Recent Activity
-          </Title>
+            <Title level={4}>
+              Recent Activity
+            </Title>
 
-          <List
-            dataSource={recentActivity}
-            renderItem={(activity) => (
-              <List.Item>
-                {activity}
-              </List.Item>
-            )}
-          />
+            <List
+              dataSource={recentActivity}
+              renderItem={(activity) => (
+                <List.Item>
+                  {activity}
+                </List.Item>
+              )}
+            />
 
-        </RecentActivityCard>
+          </RecentActivityCard>
+        </Col>
 
         {/* Quick Actions */}
-        <QuickActionsCard>
+        <Col xs={24} sm={12} lg={6}>
+          <QuickActionsCard>
 
-          <Title level={4}>
-            Quick Actions
-          </Title>
+            <Title level={4}>
+              Quick Actions
+            </Title>
 
-          <QuickActionsFlex
-            vertical
-            gap={12}
-          >
+            <QuickActionsFlex
+              vertical
+              gap={12}
+            >
 
-            <ActionButton type="primary">
-              Create Order
-            </ActionButton>
+              <ActionButton type="primary">
+                Create Order
+              </ActionButton>
 
-            <ActionButton type="primary">
-              View Reports
-            </ActionButton>
+              <ActionButton type="primary">
+                View Reports
+              </ActionButton>
 
-            <ActionButton type="primary">
-              Assign Technician
-            </ActionButton>
+              <ActionButton type="primary">
+                Assign Technician
+              </ActionButton>
 
-            <ActionButton type="primary">
-              Schedule Maintenance
-            </ActionButton>
+              <ActionButton type="primary">
+                Schedule Maintenance
+              </ActionButton>
 
-          </QuickActionsFlex>
+            </QuickActionsFlex>
 
-        </QuickActionsCard>
+          </QuickActionsCard>
+        </Col>
 
-        <OrdersOverviewCard>
+        <Col xs={24} sm={12} lg={6}>
+          <OrdersOverviewCard>
 
-          <Title level={4}>
-            Orders Overview
-          </Title>
+            <Title level={4}>
+              Orders Overview
+            </Title>
 
-          <OrdersChartContainer>
+            <OrdersChartContainer>
 
-            <ChartColumn>
+              <ChartColumn>
 
-              <CompletedBar />
+                <CompletedBar />
 
-              <ChartLabel>
-                Completed
-              </ChartLabel>
+                <ChartLabel>
+                  Completed
+                </ChartLabel>
 
-            </ChartColumn>
+              </ChartColumn>
 
-            <ChartColumn>
+              <ChartColumn>
 
-              <PendingBar />
+                <PendingBar />
 
-              <ChartLabel>
-                Pending
-              </ChartLabel>
+                <ChartLabel>
+                  Pending
+                </ChartLabel>
 
-            </ChartColumn>
+              </ChartColumn>
 
-            <ChartColumn>
+              <ChartColumn>
 
-              <ProgressBar />
+                <ProgressBar />
 
-              <ChartLabel>
-                In Progress
-              </ChartLabel>
+                <ChartLabel>
+                  In Progress
+                </ChartLabel>
 
-            </ChartColumn>
+              </ChartColumn>
 
-          </OrdersChartContainer>
+            </OrdersChartContainer>
 
-        </OrdersOverviewCard>
-      </BottomSection>
+          </OrdersOverviewCard>
+        </Col>
+      </DashboardRow>
 
       {/* Maintenance Progress */}
       {/* Maintenance Progress */}
@@ -298,57 +312,61 @@ const Dashboard: React.FC = () => {
       </MaintenanceProgressCard>
 
       {/* Top Performing Assets + System Alerts */}
-      <AssetsAlertsContainer>
+      <Row gutter={[24, 24]}>
 
-        <AssetsCard>
+        <Col xs={24} lg={12}>
+          <AssetsCard>
 
-          <Title level={4}>
-            Top Performing Assets
-          </Title>
+            <Title level={4}>
+              Top Performing Assets
+            </Title>
 
-          <List
-            dataSource={topAssets}
-            renderItem={(asset) => (
-              <List.Item>
+            <List
+              dataSource={topAssets}
+              renderItem={(asset) => (
+                <List.Item>
 
-                <AssetName>
-                  {asset.name}
-                </AssetName>
+                  <AssetName>
+                    {asset.name}
+                  </AssetName>
 
-                <AssetEfficiency>
-                  {asset.efficiency} Efficiency
-                </AssetEfficiency>
+                  <AssetEfficiency>
+                    {asset.efficiency} Efficiency
+                  </AssetEfficiency>
 
-              </List.Item>
-            )}
-          />
+                </List.Item>
+              )}
+            />
 
-        </AssetsCard>
+          </AssetsCard>
+        </Col>
 
-        <AlertsCard>
+        <Col xs={24} lg={12}>
+          <AlertsCard>
 
-          <Title level={4}>
-            System Alerts
-          </Title>
+            <Title level={4}>
+              System Alerts
+            </Title>
 
-          <List
-            dataSource={systemAlerts}
-            renderItem={(alert) => (
-              <List.Item>
+            <List
+              dataSource={systemAlerts}
+              renderItem={(alert) => (
+                <List.Item>
 
-                <StyledAlert
-                  message={alert}
-                  type="success"
-                  showIcon
-                />
+                  <StyledAlert
+                    message={alert}
+                    type="success"
+                    showIcon
+                  />
 
-              </List.Item>
-            )}
-          />
+                </List.Item>
+              )}
+            />
 
-        </AlertsCard>
+          </AlertsCard>
+        </Col>
 
-      </AssetsAlertsContainer>
+      </Row>
 
 
     </DashboardContainer>

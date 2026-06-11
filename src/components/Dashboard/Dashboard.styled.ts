@@ -6,6 +6,7 @@ import {
     Card,
     List,
     Alert,
+    Row,
 } from "antd";
 
 export const DashboardContainer = styled.div`
@@ -75,7 +76,7 @@ export const SummaryCardValue = styled.h1`
   color: #ffffff;
 `;
 export const QuickActionsCard = styled(SectionCard)`
-  width: 320px;
+  width: 100%;
 `;
 
 export const ActionButton = styled(Button)`
@@ -101,7 +102,7 @@ export const ActivityList = styled.ul`
   line-height: 1.8;
 `;
 export const OrdersOverviewCard = styled(SectionCard)`
-  width: 320px;
+  width: 100%;
 `;
 
 export const OrdersChartContainer = styled.div`
@@ -187,6 +188,9 @@ export const DashboardTitle = styled(Typography.Title)`
 
 export const DashboardSubtitle = styled(Typography.Text)`
   color: #000000 !important;
+`;
+export const DashboardRow = styled(Row)`
+  margin-top: 32px;
 `;
 
 
