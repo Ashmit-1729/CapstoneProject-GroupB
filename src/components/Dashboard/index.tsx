@@ -1,11 +1,45 @@
 import { getDashboardAPI } from "src/services/dashboardAPI";
 import React, { useEffect, useState } from "react";
-import { Typography } from "antd";
+import {
+  Typography,
+  Progress,
+  List,
+  Alert,
+} from "antd";
+
 import {
   DashboardContainer,
   SummaryCardsWrapper,
   BottomSection,
   SectionCard,
+
+  SummaryCardContainer,
+  SummaryCardTitle,
+  SummaryCardValue,
+
+  RecentActivityCard,
+
+
+  QuickActionsCard,
+  ActionButton,
+  QuickActionsFlex,
+
+  OrdersOverviewCard,
+  OrdersChartContainer,
+  ChartColumn,
+  CompletedBar,
+  PendingBar,
+  ProgressBar,
+  ChartLabel,
+  MaintenanceProgressCard,
+  ProgressSection,
+  AssetsAlertsContainer,
+  AssetsCard,
+  AlertsCard,
+  AssetName,
+  AssetEfficiency,
+  StyledAlert,
+  ActivityList,
 } from "./Dashboard.styled";
 
 const { Title, Text } = Typography;
@@ -40,45 +74,17 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
   value,
   backgroundColor,
 }) => {
-
   return (
-
-    <div
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow =
-          "0 0 20px rgba(0,185,107,0.35)";
-      }}
-
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow =
-          "0 4px 16px rgba(0,0,0,0.15)";
-      }}
-
-      style={{
-        background: backgroundColor,
-        color: "#FFFFFF",
-        padding: "16px",
-        borderRadius: "20px",
-        flex: "1 1 180px",
-        minWidth: "180px",
-        boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-        transition: "all 0.3s ease",
-        cursor: "pointer",
-      }}
-    >
-
-      <h3 style={{ color: "#FFFFFF" }}>
+    <SummaryCardContainer backgroundColor={backgroundColor}>
+      <SummaryCardTitle>
         {title}
-      </h3>
+      </SummaryCardTitle>
 
-      <h1 style={{ color: "#FFFFFF" }}>
+      <SummaryCardValue>
         {value}
-      </h1>
-
-    </div>
-
+      </SummaryCardValue>
+    </SummaryCardContainer>
   );
-
 };
 
 const Dashboard: React.FC = () => {
@@ -166,381 +172,189 @@ const Dashboard: React.FC = () => {
       <BottomSection>
 
         {/* Recent Activity */}
-        <SectionCard
-          style={{
-            flex: "1 1 300px",
-            width: "100%",
-            borderRadius: "20px",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-          }}
-        >
+        <RecentActivityCard>
 
-          <h2>Recent Activity</h2>
+          <Title level={4}>
+            Recent Activity
+          </Title>
 
-          <ul
-            style={{
-              paddingLeft: "20px",
-              fontSize: "18px",
-              lineHeight: "1.8",
-            }}
-          >
-
-            {recentActivity.map((activity, index) => (
-
-              <li key={index}>
+          <List
+            dataSource={recentActivity}
+            renderItem={(activity) => (
+              <List.Item>
                 {activity}
-              </li>
+              </List.Item>
+            )}
+          />
 
-            ))}
-
-          </ul>
-
-        </SectionCard>
+        </RecentActivityCard>
 
         {/* Quick Actions */}
-        <SectionCard
-          style={{
-            width: "320px",
-            borderRadius: "20px",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-          }}
-        >
+        <QuickActionsCard>
 
-          <h2>Quick Actions</h2>
+          <Title level={4}>
+            Quick Actions
+          </Title>
 
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-              marginTop: "16px",
-            }}
+          <QuickActionsFlex
+            vertical
+            gap={12}
           >
 
-            <button
-              style={{
-                padding: "12px",
-                border: "none",
-                borderRadius: "12px",
-                background: "#00b96b",
-                color: "#FFFFFF",
-                cursor: "pointer",
-                fontWeight: "600",
-              }}
-            >
+            <ActionButton type="primary">
               Create Order
-            </button>
+            </ActionButton>
 
-            <button
-              style={{
-                padding: "12px",
-                border: "none",
-                borderRadius: "12px",
-                background: "#00b96b",
-                color: "#FFFFFF",
-                cursor: "pointer",
-                fontWeight: "600",
-              }}
-            >
+            <ActionButton type="primary">
               View Reports
-            </button>
+            </ActionButton>
 
-            <button
-              style={{
-                padding: "12px",
-                border: "none",
-                borderRadius: "12px",
-                background: "#00b96b",
-                color: "#FFFFFF",
-                cursor: "pointer",
-                fontWeight: "600",
-              }}
-            >
+            <ActionButton type="primary">
               Assign Technician
-            </button>
+            </ActionButton>
 
-            <button
-              style={{
-                padding: "12px",
-                border: "none",
-                borderRadius: "12px",
-                background: "#00b96b",
-                color: "#FFFFFF",
-                cursor: "pointer",
-                fontWeight: "600",
-              }}
-            >
+            <ActionButton type="primary">
               Schedule Maintenance
-            </button>
+            </ActionButton>
 
-          </div>
+          </QuickActionsFlex>
 
-        </SectionCard>
+        </QuickActionsCard>
 
-        <SectionCard
-          style={{
-            width: "320px",
-            borderRadius: "20px",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-          }}
-        >
+        <OrdersOverviewCard>
 
-          <h2>Orders Overview</h2>
+          <Title level={4}>
+            Orders Overview
+          </Title>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "space-around",
-              height: "220px",
-              marginTop: "20px",
-            }}
-          >
+          <OrdersChartContainer>
 
-            <div style={{ textAlign: "center" }}>
+            <ChartColumn>
 
-              <div
-                style={{
-                  width: "60px",
-                  height: "150px",
-                  background: "#00b96b",
-                  borderRadius: "10px 10px 0 0",
-                }}
-              />
+              <CompletedBar />
 
-              <p style={{ color: "#000000", marginTop: "10px" }}>
+              <ChartLabel>
                 Completed
-              </p>
+              </ChartLabel>
 
-            </div>
+            </ChartColumn>
 
-            <div style={{ textAlign: "center" }}>
+            <ChartColumn>
 
-              <div
-                style={{
-                  width: "60px",
-                  height: "100px",
-                  background: "#33c98a",
-                  borderRadius: "10px 10px 0 0",
-                }}
-              />
+              <PendingBar />
 
-              <p style={{ color: "#000000", marginTop: "10px" }}>
+              <ChartLabel>
                 Pending
-              </p>
+              </ChartLabel>
 
-            </div>
+            </ChartColumn>
 
-            <div style={{ textAlign: "center" }}>
+            <ChartColumn>
 
-              <div
-                style={{
-                  width: "60px",
-                  height: "130px",
-                  background: "#66d9a9",
-                  borderRadius: "10px 10px 0 0",
-                }}
-              />
+              <ProgressBar />
 
-              <p style={{ color: "#000000", marginTop: "10px" }}>
-                Progress
-              </p>
+              <ChartLabel>
+                In Progress
+              </ChartLabel>
 
-            </div>
+            </ChartColumn>
 
-          </div>
+          </OrdersChartContainer>
 
-        </SectionCard>
-
+        </OrdersOverviewCard>
       </BottomSection>
 
       {/* Maintenance Progress */}
-      <div
-        style={{
-          marginTop: "32px",
-          background: "#f6ffed",
-          padding: "20px",
-          borderRadius: "20px",
-          border: "1px solid rgba(255,255,255,0.15)",
-          boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-        }}
-      >
+      {/* Maintenance Progress */}
+      <MaintenanceProgressCard>
 
-        <h2 style={{ color: "#000000" }}>
+        <Title level={4}>
           Maintenance Progress
-        </h2>
+        </Title>
 
-        <div style={{ marginTop: "20px" }}>
+        <ProgressSection>
 
-          <p style={{ color: "#000000" }}>
+          <Text>
             Completed Orders
-          </p>
+          </Text>
 
-          <div
-            style={{
-              background: "#e8f5e9",
-              borderRadius: "10px",
-              overflow: "hidden",
-              height: "20px",
-            }}
-          >
+          <Progress
+            percent={70}
+            strokeColor="#00b96b"
+            showInfo={false}
+          />
 
-            <div
-              style={{
-                width: "70%",
-                background: "#00b96b",
-                height: "100%",
-              }}
-            />
+        </ProgressSection>
 
-          </div>
+        <ProgressSection>
 
-        </div>
-
-        <div style={{ marginTop: "20px" }}>
-
-          <p style={{ color: "#000000" }}>
+          <Text>
             Pending Orders
-          </p>
+          </Text>
 
-          <div
-            style={{
-              background: "#f6ffed",
-              borderRadius: "10px",
-              overflow: "hidden",
-              height: "20px",
-            }}
-          >
+          <Progress
+            percent={40}
+            strokeColor="#00b96b"
+            showInfo={false}
+          />
 
-            <div
-              style={{
-                width: "40%",
-                background: "#00b96b",
-                height: "100%",
-              }}
-            />
+        </ProgressSection>
 
-          </div>
+      </MaintenanceProgressCard>
 
-        </div>
-
-      </div>
       {/* Top Performing Assets + System Alerts */}
-      <div
-        style={{
-          display: "flex",
-          gap: "24px",
-          marginTop: "32px",
-          alignItems: "flex-start",
-          flexWrap: "wrap",
-        }}
-      >
+      <AssetsAlertsContainer>
 
-        {/* Top Performing Assets */}
-        <div
-          style={{
-            flex: 1,
-            background: "#f6ffed",
-            padding: "20px",
-            borderRadius: "20px",
-            border: "1px solid rgba(255,255,255,0.15)",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-            minWidth: "320px",
-          }}
-        >
+        <AssetsCard>
 
-          <h2 style={{ color: "#000000" }}>
+          <Title level={4}>
             Top Performing Assets
-          </h2>
+          </Title>
 
-          <div
-            style={{
-              marginTop: "20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-            }}
-          >
+          <List
+            dataSource={topAssets}
+            renderItem={(asset) => (
+              <List.Item>
 
-            {topAssets.map((asset, index) => (
-
-              <div
-                key={index}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  padding: "12px",
-                  background: "#f6ffed",
-                  borderRadius: "16px",
-                  border: "1px solid rgba(0,0,0,0.08)",
-                }}
-              >
-
-                <span style={{ color: "#000000" }}>
+                <AssetName>
                   {asset.name}
-                </span>
+                </AssetName>
 
-                <strong style={{ color: "#00b96b" }}>
+                <AssetEfficiency>
                   {asset.efficiency} Efficiency
-                </strong>
+                </AssetEfficiency>
 
-              </div>
+              </List.Item>
+            )}
+          />
 
-            ))}
+        </AssetsCard>
 
-          </div>
+        <AlertsCard>
 
-        </div>
-
-        {/* System Alerts */}
-        <div
-          style={{
-            flex: 1,
-            background: "#f6ffed",
-            padding: "20px",
-            borderRadius: "20px",
-            border: "1px solid rgba(255,255,255,0.15)",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-          }}
-        >
-
-          <h2 style={{ color: "#000000" }}>
+          <Title level={4}>
             System Alerts
-          </h2>
+          </Title>
 
-          <div
-            style={{
-              marginTop: "20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-            }}
-          >
+          <List
+            dataSource={systemAlerts}
+            renderItem={(alert) => (
+              <List.Item>
 
-            {systemAlerts.map((alert, index) => (
+                <StyledAlert
+                  message={alert}
+                  type="success"
+                  showIcon
+                />
 
-              <div
-                key={index}
-                style={{
-                  background: "#f6ffed",
-                  color: "#000000",
-                  borderLeft: "6px solid #00b96b",
-                  padding: "14px",
-                  borderRadius: "16px",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
-                  fontWeight: "500",
-                }}
-              >
-                {alert}
-              </div>
+              </List.Item>
+            )}
+          />
 
-            ))}
+        </AlertsCard>
 
-          </div>
+      </AssetsAlertsContainer>
 
-        </div>
-
-      </div>
 
     </DashboardContainer>
   );
