@@ -7,6 +7,7 @@ import ThemeProvider from "./theme/antdTheme";
 import PrivateRoutes from "./protected_routes/ProtectedRoutes";
 
 import LoginPage from "./components/Login";
+import Dashboard from "./components/Dashboard";
 
 const RegisterPage = lazy(() => import("./components/Register"));
 const ForgetPage = lazy(() => import("./components/ForgetPass"));
@@ -23,7 +24,7 @@ const NoAccessPage = lazy(() => import("./utils/403"));
 
 const GlobalLoader = () => (
   <Flex justify="center" align="center" style={{ height: "100vh" }}>
-    <Spin size="large" description="Loading page" />
+    <Spin size="large" tip="Loading page" />
   </Flex>
 );
 
