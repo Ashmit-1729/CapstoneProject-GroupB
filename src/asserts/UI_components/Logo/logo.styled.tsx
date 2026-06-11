@@ -24,17 +24,16 @@ const StyledLogoComponent = styled(Image).withConfig({
   margin-bottom: ${(props) =>
         typeof props.customMarginBottom === 'number' ? `${props.customMarginBottom}px` : props.customMarginBottom || "0"};
   
-  width: ${(props) =>
+    width: ${(props) =>
         typeof props.customWidth === 'number' ? `${props.customWidth}px` : props.customWidth || "auto"};
         
-  background-color: ${(props) => props.backgroundColor || "transparent"};
+    background-color: ${(props) => props.backgroundColor || "transparent"};
   
-  border-radius: ${(props) =>
+    border-radius: ${(props) =>
         typeof props.borderRadius === 'number' ? `${props.borderRadius}px` : props.borderRadius || "0"};
         
-  padding: ${(props) =>
+    padding: ${(props) =>
         typeof props.customPadding === 'number' ? `${props.customPadding}px` : props.customPadding || "0"};
-        
 `;
 
 export const StyledLogo = (props: CustomLogoProps) => (
