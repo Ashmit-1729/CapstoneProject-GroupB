@@ -72,31 +72,36 @@ const WorkInstructionsDemo: React.FC = () => {
       customPadding="24px"
       customMaxWidth={800}
       customMargin="0 auto"
-    >
+    >{loading ? (
+      <Flex justify="center" align="center">
+        <Spin size="large" />
+      </Flex>
+    ) : (
       <StyledCard
         title="Work Instructions - Engine A"
         customBorderRadius={10}
         customBoxShadow="0 4px 12px rgba(0, 0, 0, 0.1)"
       >
-        <Paragraph type="secondary">
-          Follow these steps to repair the selected motor.
-        </Paragraph>
-        {loading ? (
-          <Flex justify="center" align="center">
-            <Spin size="large" />
-          </Flex>
-        ) : (
-          <Steps
-            direction="vertical"
-            current={currentStep}
-            items={instructions.map((step, index) => ({
-              title: `Step ${step.step}: ${step.title}`,
-              status: index === currentStep ? "process" : index < currentStep ? "finish" : "wait",
-              description: (
-                <StyledContentWrapper customFontWeight={index === currentStep ? 500 : 400}>
-                  <p>{step.instruction}</p>
 
-                  {/* {step.image && (
+        {!instructions ? <Paragraph type="secondary">
+          No content found
+        </Paragraph> :
+          <>
+            <Paragraph type="secondary">
+              Follow these steps to repair the selected motor.
+            </Paragraph>
+
+            <Steps
+              direction="vertical"
+              current={currentStep}
+              items={instructions.map((step, index) => ({
+                title: `Step ${step.step}: ${step.title}`,
+                status: index === currentStep ? "process" : index < currentStep ? "finish" : "wait",
+                description: (
+                  <StyledContentWrapper customFontWeight={index === currentStep ? 500 : 400}>
+                    <p>{step.instruction}</p>
+
+                    {/* {step.image && (
           <Image
             src={step.image}
             alt={step.title}
@@ -111,18 +116,17 @@ const WorkInstructionsDemo: React.FC = () => {
             }}
           />
         )} */}
-                </StyledContentWrapper>
-              ),
-            }))}
-          />
-        )}
-        <StyledContentWrapper textAlign="right" customMarginTop={24}>
-          <Flex gap="small" justify="flex-end" wrap="wrap">
-            <Button danger onClick={clickHandlerDecrease} type="primary">Go Back to Previous Step</Button>
-            <Button onClick={clickHandlerIncrease} type="primary">Mark as Completed</Button>
-          </Flex>
-        </StyledContentWrapper>
-      </StyledCard>
+                  </StyledContentWrapper>
+                ),
+              }))}
+            />
+            <StyledContentWrapper textAlign="right" customMarginTop={24}>
+              <Flex gap="small" justify="flex-end" wrap="wrap">
+                <Button danger onClick={clickHandlerDecrease} type="primary">Go Back to Previous Step</Button>
+                <Button onClick={clickHandlerIncrease} type="primary">Mark as Completed</Button>
+              </Flex>
+            </StyledContentWrapper></>}
+      </StyledCard>)}
       <Modal
         centered
         closable={false}
