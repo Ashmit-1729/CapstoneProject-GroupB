@@ -29,7 +29,7 @@ interface AppLayoutProps {
   children: React.ReactNode;
 }
 const routeMap: Record<string, string> = {
-  Dashboard: "/assets",
+  Dashboard: "/",
   "Maintenance Orders": "/maintenance-orders",
   "Work Instructions": "/work-instructions",
   "My Requests": "/requests",
@@ -37,7 +37,7 @@ const routeMap: Record<string, string> = {
 };
 
 const pathToMenuKey: Record<string, string> = {
-  "/assets": "Dashboard",
+  "/": "Dashboard",
   "/maintenance-orders": "Maintenance Orders",
   "/work-instructions": "Work Instructions",
   "/requests": "My Requests",
