@@ -160,8 +160,7 @@ export const AssetsAlertsContainer = styled.div`
 `;
 
 export const AssetsCard = styled(Card)`
-  flex: 1;
-  min-width: 320px;
+  width: 100%;
   border-radius: 20px !important;
 `;
 

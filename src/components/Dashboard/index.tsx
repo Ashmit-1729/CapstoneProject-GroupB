@@ -273,7 +273,7 @@ const Dashboard: React.FC = () => {
         </Col>
       </DashboardRow>
 
-      {/* Maintenance Progress */}
+
       {/* Maintenance Progress */}
       <MaintenanceProgressCard>
 
