@@ -106,6 +106,7 @@ export default function LoginPage() {
     onSubmit: async (values) => {
       const user_unique_id = values?.user_unique_id || "";
       const user_password = values?.user_password || "";
+      const rememberMe = values?.remember || false; 
 
       const encryptedPassword = CryptoJS.AES.encrypt(
         user_password,
@@ -119,14 +120,13 @@ export default function LoginPage() {
 
       try {
         const response = await loginAPI(formData);
-
         const sessionId = response?.data?.sessionId;
 
         if (
           response &&
           (response.status === 200 || response.status === 201)
         ) {
-          authService.setSession(response.data.sessionId);
+          authService.setSession(response.data.sessionId, rememberMe ? 1 : undefined);
           getSummary(sessionId);
         } else {
           ToastMessage.error(
