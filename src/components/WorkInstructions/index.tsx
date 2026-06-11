@@ -82,7 +82,7 @@ const WorkInstructionsDemo: React.FC = () => {
           Follow these steps to repair the selected motor.
         </Paragraph>
         {loading ? (
-          <Flex justify="center" align="center" style={{ minHeight: "200px" }}>
+          <Flex justify="center" align="center">
             <Spin size="large" />
           </Flex>
         ) : (
