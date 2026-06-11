@@ -19,8 +19,6 @@ type FieldType = {
     user_confirmpassword: string,
 }
 
-const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
-
 const validateFn = (values: FieldType) => {
     const errors: Record<string, string> = {};
     if (!values.current_password) {
@@ -57,17 +55,9 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         validate: validateFn,
         onSubmit: async (values) => {
             try {
-                const encryptedPasswordCurr = CryptoJS.AES.encrypt(
-                    values.current_password,
-                    SECRET_KEY
-                ).toString();
-                const encryptedPasswordNew = CryptoJS.AES.encrypt(
-                    values.user_newpassword,
-                    SECRET_KEY
-                ).toString();
-                const response = await verifyPassAPI(user_unique_id, encryptedPasswordCurr);
+                const response = await verifyPassAPI(user_unique_id, values.current_password);
                 if (response?.success) {
-                    const responseChange = await changePassAPI({ password: encryptedPasswordNew, user_unique_id: user_unique_id });
+                    const responseChange = await changePassAPI({ password: values.user_newpassword, user_unique_id: user_unique_id });
                     if (responseChange?.success) {
                         ToastMessage.success("Password changed successfully!", 3);
                         formik.resetForm();

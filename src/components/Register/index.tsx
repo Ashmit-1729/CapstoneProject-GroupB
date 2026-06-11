@@ -34,8 +34,6 @@ import { StyledSpaceCompact } from "src/asserts/UI_components/Space/space.styled
 import { StyledAutoComplete } from "src/asserts/UI_components/AutoComplete/autocomplete.styled";
 import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
-const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
-
 type FieldType = {
   user_unique_id: string;
   user_first_name: string;
@@ -169,14 +167,8 @@ export default function RegisterPage() {
       }
 
       try {
-        const encryptedPassword = CryptoJS.AES.encrypt(
-          values.user_password || "",
-          SECRET_KEY
-        ).toString();
-
         const formData = {
           ...values,
-          user_password: encryptedPassword,
           user_verified: "false",
           user_active: true,
           user_org_limit: 1,

@@ -1,4 +1,4 @@
-import { useInternalMessage } from "antd/es/message/useMessage";
+import CryptoJS from "crypto-js";
 import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
@@ -28,14 +28,20 @@ type FormFields = {
 //   user_unique_id: string;
 // }
 
-export const registerAPI= async (formData: FormFields) => {
-    try {
-      const response = await apiClient("post", Endpoints.SIGN_UP, formData);
+const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
 
-      return response.data;
-    } catch (error) {
-      console.error(error);
-      throw new Error('Error fetching summary');
-    }
+export const registerAPI = async (formData: FormFields) => {
+  try {
+    const encryptedPassword = CryptoJS.AES.encrypt(
+      formData.user_password || "",
+      SECRET_KEY
+    ).toString();
+    formData.user_password = encryptedPassword;
+    const response = await apiClient("post", Endpoints.SIGN_UP, formData);
+
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw new Error('Error fetching summary');
   }
-  
+}
