@@ -69,7 +69,7 @@ export default function LoginPage() {
   useEffect(() => {
     const sessionId = authService.getSessionToken();
     if (sessionId) {
-      navigate('/assets');
+      navigate('/');
     } else {
       setChecking(false);
     }
@@ -89,7 +89,7 @@ export default function LoginPage() {
 
         console.log("User Summary:", summaryResponse.userSummary);
 
-        navigate("/assets");
+        navigate("/");
       } else {
         ToastMessage.error(
           "Something went wrong please try again",

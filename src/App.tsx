@@ -36,14 +36,12 @@ function App() {
           <ThemeProvider>
             <Suspense fallback={<GlobalLoader />}>
               <Routes>
-                
-                <Route path="/" element={<LoginPage />} />
+                <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forget-password/:token" element={<ForgetPage />} />
 
                 <Route element={<PrivateRoutes />}>
-                  <Route path="/assets" element={<Assets />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/" element={<Dashboard />} />
                   <Route path="/maintenance-orders" element={<MaintenanceOrders />} />
                   <Route path="/work-instructions" element={<WorkInstructions />} />
                   <Route path="/requests" element={<MyRequests />} />
