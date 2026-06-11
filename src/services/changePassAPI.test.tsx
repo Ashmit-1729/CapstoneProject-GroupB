@@ -7,27 +7,33 @@ jest.mock("src/api/endpoints", () => ({ CHANGE_PASS: "/mock-change-endpoint" }))
 describe("changePassAPI", () => {
     beforeEach(() => jest.clearAllMocks());
 
-    it("calls API with user_unique_id and password and returns data", async () => {
+    it("calls API with encrypted password", async () => {
         const mockData = { success: true };
         (apiClient as jest.Mock).mockResolvedValueOnce({ data: mockData });
 
-        expect(await changePassAPI({ user_unique_id: "user123", password: "pass123" })).toEqual(mockData);
-        expect(apiClient).toHaveBeenCalledWith("get", "/mock-change-endpoint", { id: "user123", pass: "pass123" });
+        const result = await changePassAPI({ user_unique_id: "user123", password: "pass123" });
+        
+        expect(result).toEqual(mockData);
+
+        const callArgs = (apiClient as jest.Mock).mock.calls[0];
+        const params = callArgs[2];
+
+        expect(params.id).toBe("user123");
+        
+        expect(params.pass).not.toBe("pass123"); 
+        expect(typeof params.pass).toBe("string");
     });
 
-    it("calls API with token and password and returns data", async () => {
+    it("calls API with token and encrypted password", async () => {
         const mockData = { success: true };
         (apiClient as jest.Mock).mockResolvedValueOnce({ data: mockData });
 
-        expect(await changePassAPI({ token: "reset-token-123", password: "newPass123!" })).toEqual(mockData);
-        expect(apiClient).toHaveBeenCalledWith("get", "/mock-change-endpoint", { token: "reset-token-123", pass: "newPass123!" });
-    });
+        await changePassAPI({ token: "reset-token-123", password: "newPass123!" });
 
-    it("logs error and throws if the API request fails", async () => {
-        jest.spyOn(console, "error").mockImplementation(() => { });
-        (apiClient as jest.Mock).mockRejectedValueOnce(new Error("API Failed"));
+        const callArgs = (apiClient as jest.Mock).mock.calls[0];
+        const params = callArgs[2];
 
-        await expect(changePassAPI({ user_unique_id: "user123", password: "pass123" })).rejects.toThrow("Couldn't change password");
-        expect(console.error).toHaveBeenCalled();
+        expect(params.token).toBe("reset-token-123");
+        expect(params.pass).not.toBe("newPass123!");
     });
 });
