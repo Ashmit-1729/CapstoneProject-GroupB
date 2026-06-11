@@ -108,7 +108,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                     >
                         <Input.Password
                             {...formik.getFieldProps("current_password")}
-                            placeholder="Enter current password"
+                            placeholder="Enter Current Password"
                         />
                     </Form.Item>
 
@@ -120,7 +120,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                     >
                         <Input.Password
                             {...formik.getFieldProps("user_newpassword")}
-                            placeholder="Enter new password"
+                            placeholder="Enter New Password"
                         />
                     </Form.Item>
 
@@ -132,11 +132,12 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                     >
                         <Input.Password
                             {...formik.getFieldProps("user_confirmpassword")}
-                            placeholder="Confirm new password"
+                            placeholder="Confirm New Password"
                         />
                     </Form.Item>
 
-                    <StyledFlex justify="end" gap="middle" customMarginTop={24}>                        <Button onClick={onCancel} disabled={formik.isSubmitting}>
+                    <StyledFlex justify="end" gap="middle" customMarginTop={24}>
+                        <Button onClick={onCancel} disabled={formik.isSubmitting}>
                         Cancel
                     </Button>
 
