@@ -5,6 +5,7 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { verifyPassAPI } from "src/services/verifyPassAPI";
 import CryptoJS from "crypto-js";
 import { changePassAPI } from "src/services/changePassAPI";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -66,7 +67,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                 ).toString();
                 const response = await verifyPassAPI(user_unique_id, encryptedPasswordCurr);
                 if (response?.success) {
-                    const responseChange = await changePassAPI({password: encryptedPasswordNew, user_unique_id: user_unique_id});
+                    const responseChange = await changePassAPI({ password: encryptedPasswordNew, user_unique_id: user_unique_id });
                     if (responseChange?.success) {
                         ToastMessage.success("Password changed successfully!", 3);
                         formik.resetForm();
@@ -135,10 +136,9 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                         />
                     </Form.Item>
 
-                    <Flex justify="end" gap="middle" style={{ marginTop: "24px" }}>
-                        <Button onClick={onCancel} disabled={formik.isSubmitting}>
-                            Cancel
-                        </Button>
+                    <StyledFlex justify="end" gap="middle" customMarginTop={24}>                        <Button onClick={onCancel} disabled={formik.isSubmitting}>
+                        Cancel
+                    </Button>
 
                         <Button
                             type="primary"
@@ -147,7 +147,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                         >
                             Update Password
                         </Button>
-                    </Flex>
+                    </StyledFlex>
                 </Form>
             </form>
         </Modal >)

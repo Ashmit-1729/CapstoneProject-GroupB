@@ -20,6 +20,13 @@ import { useEffect, useState } from "react";
 import { authService } from "src/services/authService";
 import { changePassAPI } from "src/services/changePassAPI";
 import { validateConfirmPasswordField, validatePasswordField } from "src/utils/validators";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
+import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
+import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
 
 const { Title, Text } = Typography;
 
@@ -74,7 +81,7 @@ export default function ForgetPage() {
       ).toString();
 
       try {
-        const response = await changePassAPI({password: encryptedPassword, token: token});
+        const response = await changePassAPI({ password: encryptedPassword, token: token });
         if (response.success) {
           ToastMessage.success(
             "Password changed successfully!",
@@ -98,26 +105,18 @@ export default function ForgetPage() {
 
   return (
     <StyledForgetPage>
-      {(isChecking ? <Spin></Spin> :<Card
-        style={{
-          width: 400,
-          boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-          borderRadius: 8,
-        }}
+      {(isChecking ? <Spin></Spin> : <StyledCard
+        customWidth={400}
+        customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
+        customBorderRadius={8}
       >
-        <Flex
-          vertical
-          align="center"
-          style={{ marginBottom: 24 }}
-        >
-          <Title level={3} style={{ margin: 0 }}>
-            Let's Change Your Password
-          </Title>
+        <StyledFlex vertical align="center" customMarginBottom={24}>
+          <StyledTypography.Title level={3} customMargin={0}>Let's Change Your Password</StyledTypography.Title>
 
           <Text type="secondary">
             Please enter a new password to change to.
           </Text>
-        </Flex>
+        </StyledFlex>
 
         <form onSubmit={formik.handleSubmit}>
           <Form
@@ -129,10 +128,12 @@ export default function ForgetPage() {
               validateStatus={formik.touched.user_newpassword && formik.errors.user_newpassword ? "error" : ""}
               help={formik.touched.user_newpassword && formik.errors.user_newpassword}
             >
-              <Input.Password
+              <StyledInput.Password
                 {...formik.getFieldProps("user_newpassword")}
-                style={{ height: "50px" }}
-                prefix={<KeyOutlined style={{ color: "grey", marginRight: 8 }} />}
+                customHeight="50px"
+                prefix={<StyledIconWrapper color="grey" marginright={8}>
+                  <KeyOutlined />
+                </StyledIconWrapper>}
                 placeholder="New Password"
               />
             </Form.Item>
@@ -141,26 +142,25 @@ export default function ForgetPage() {
               validateStatus={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword ? "error" : ""}
               help={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword}
             >
-              <Input.Password
+              <StyledInput.Password
                 {...formik.getFieldProps("user_confirmpassword")}
-                style={{ height: "50px" }}
-                prefix={<LockOutlined style={{ color: "grey", marginRight: 8 }} />}
+                customHeight="50px"
+                prefix={
+                  <StyledIconWrapper color="grey" marginright={8}>
+                    <LockOutlined />
+                  </StyledIconWrapper>
+                }
                 placeholder="Confirm New Password"
               />
             </Form.Item>
-            <Form.Item style={{ marginBottom: 0 }}>
-              <Button
-                type="primary"
-                htmlType="submit"
-                block
-                size="large"
-              >
+            <StyledFormItem customMarginBottom={0}>
+              <StyledButton type="primary" htmlType="submit" size="large">
                 Reset Password
-              </Button>
-            </Form.Item>
+              </StyledButton>
+            </StyledFormItem>
           </Form>
         </form>
-      </Card>)}
+      </StyledCard>)}
     </StyledForgetPage>
   );
 }

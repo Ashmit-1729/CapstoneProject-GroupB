@@ -23,6 +23,14 @@ import { authService } from "src/services/authService";
 import { useEffect, useState } from "react";
 import { ForgetPasswordModal } from "../ForgetPasswordModal/ForgetPasswordModal";
 import { validatePasswordField } from "src/utils/validators";
+import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
+import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
+import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
 
 const { Title, Text } = Typography;
 
@@ -43,7 +51,7 @@ const validate = (values: FieldType) => {
     errors.user_unique_id = "Please input your username!";
   }
 
-  const passErr = validatePasswordField(values.user_password, false); 
+  const passErr = validatePasswordField(values.user_password, false);
   if (passErr) {
     errors.user_password = passErr;
   }
@@ -106,7 +114,7 @@ export default function LoginPage() {
     onSubmit: async (values) => {
       const user_unique_id = values?.user_unique_id || "";
       const user_password = values?.user_password || "";
-      const rememberMe = values?.remember || false; 
+      const rememberMe = values?.remember || false;
 
       const encryptedPassword = CryptoJS.AES.encrypt(
         user_password,
@@ -153,66 +161,72 @@ export default function LoginPage() {
       {isChecking ? (
         <Flex><Spin size="large" /></Flex>
       ) : (
-        <Card
-          style={{
-            width: 400, 
-            boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-            borderRadius: 8,
-          }}
+        <StyledCard
+          customWidth={400}
+          customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
+          customBorderRadius={8}
         >
-          <Flex vertical align="center" style={{ marginBottom: 24 }}>
-            <Title level={3} style={{ margin: 0 }}>
+          <StyledFlex vertical align="center" customMarginBottom={24}>
+            <StyledTypography.Title level={3} customMargin={0}>
               Welcome Back
-            </Title>
+            </StyledTypography.Title>
             <Text type="secondary">
               Please enter your details to sign in.
             </Text>
-          </Flex>
+          </StyledFlex>
 
           <form onSubmit={formik.handleSubmit}>
             <Form component={false} layout="vertical" autoComplete="off">
               <Form.Item {...getValidationProps("user_unique_id")}>
-                <Input
+                <StyledInput
                   {...formik.getFieldProps("user_unique_id")}
-                  style={{ height: "50px" }}
-                  prefix={<UserOutlined style={{ color: "grey", marginRight: 8 }} />}
+                  customHeight="50px"
+                  prefix={
+                    <StyledIconWrapper color="grey" marginright={8}>
+                      <UserOutlined />
+                    </StyledIconWrapper>
+                  }
                   placeholder="Username"
                 />
               </Form.Item>
               <Form.Item {...getValidationProps("user_password")}>
-                <Input.Password
+                <StyledInput.Password
                   {...formik.getFieldProps("user_password")}
-                  style={{ height: "50px" }}
-                  prefix={<KeyOutlined style={{ color: "grey", marginRight: 8 }} />}
+                  customHeight="50px"
+                  prefix={
+                    <StyledIconWrapper color="grey" marginright={8}>
+                      <KeyOutlined />
+                    </StyledIconWrapper>
+                  }
                   placeholder="Password"
                 />
               </Form.Item>
 
-              <Flex justify="space-between" align="center" style={{ marginBottom: 24 }}>
+              <StyledFlex justify="space-between" align="center" customMarginBottom={24}>
                 <Form.Item name="remember" valuePropName="checked" noStyle>
                   <Checkbox>Remember me</Checkbox>
                 </Form.Item>
 
-                <Button
+                <StyledButton
                   type="link"
                   onClick={() => setIsForgotModalOpen(true)}
-                  style={{ padding: 0 }}
+                  width="auto"
                 >
                   Forgot password?
-                </Button>
-              </Flex>
+                </StyledButton>
+              </StyledFlex>
 
-              <Form.Item style={{ marginBottom: 0 }}>
-                <Button type="primary" htmlType="submit" block size="large">
+              <StyledFormItem customMarginBottom={0}>
+                <StyledButton type="primary" htmlType="submit" size="large">
                   Sign In
-                </Button>
-              </Form.Item>
+                </StyledButton>
+              </StyledFormItem>
             </Form>
           </form>
 
-          <Divider plain style={{ color: "grey", borderColor: "black" }}>
+          <StyledDivider plain customTextColor="grey" customBorderColor="black">
             or
-          </Divider>
+          </StyledDivider>
 
           <Button
             type="default"
@@ -222,7 +236,7 @@ export default function LoginPage() {
           >
             Not a user? Sign up
           </Button>
-        </Card>
+        </StyledCard>
       )}
 
       <ForgetPasswordModal

@@ -4,6 +4,10 @@ import { MailOutlined } from "@ant-design/icons";
 import { useFormik } from "formik";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { validateEmailField } from "src/utils/validators";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
 
 const { Text } = Typography;
 
@@ -22,7 +26,7 @@ const forgotPasswordAPI = async (email: string) => {
 
 const validate = (values: FieldType) => {
     const errors: { user_email?: string } = {};
-    
+
     const emailErr = validateEmailField(values.user_email);
     if (emailErr) errors.user_email = emailErr;
 
@@ -65,7 +69,7 @@ export const ForgetPasswordModal: React.FC<ForgetPasswordModalProps> = ({ isOpen
             footer={null}
             destroyOnClose
         >
-            <Flex vertical gap="middle" style={{ marginTop: "16px" }}>
+            <StyledFlex vertical gap="middle" customMarginTop={16}>
                 <Text type="secondary">
                     Enter the email address associated with your account and we'll send you a link to reset your password.
                 </Text>
@@ -76,28 +80,31 @@ export const ForgetPasswordModal: React.FC<ForgetPasswordModalProps> = ({ isOpen
                             validateStatus={formik.touched.user_email && formik.errors.user_email ? "error" : ""}
                             help={formik.touched.user_email && formik.errors.user_email}
                         >
-                            <Input
+                            <StyledInput
                                 {...formik.getFieldProps("user_email")}
                                 size="large"
-                                style={{ height: "50px" }}
-                                prefix={<MailOutlined style={{ color: "grey", marginRight: 8 }} />}
+                                customHeight="50px"
+                                prefix={
+                                    <StyledIconWrapper color="grey" marginright={8}>
+                                        <MailOutlined />
+                                    </StyledIconWrapper>
+                                }
                                 placeholder="Enter your email"
                             />
                         </Form.Item>
 
-                        <Button
+                        <StyledButton
                             type="primary"
                             htmlType="submit"
-                            block
                             size="large"
                             loading={isLoading}
-                            style={{ marginTop: "8px" }}
+                            customMarginTop={8}
                         >
                             Send Reset Link
-                        </Button>
+                        </StyledButton>
                     </Form>
                 </form>
-            </Flex>
+            </StyledFlex>
         </Modal>
     );
 };

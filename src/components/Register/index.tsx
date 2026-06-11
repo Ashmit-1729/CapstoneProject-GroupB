@@ -19,6 +19,19 @@ import { useNavigate } from "react-router-dom";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { REGEX, validateAge13, validateConfirmPasswordField, validateEmailField, validateName, validatePasswordField, validatePhoneField, validateUsernameField } from "src/utils/validators";
+import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
+import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
+import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
+import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
+import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
+import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
+import { StyledSpaceCompact } from "src/asserts/UI_components/Space/space.styled";
+import { StyledAutoComplete } from "src/asserts/UI_components/AutoComplete/autocomplete.styled";
 
 const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
 
@@ -209,18 +222,27 @@ export default function RegisterPage() {
     help: phoneErrorMsg ? String(phoneErrorMsg) : undefined,
   };
 
+  const iconPrefix = (Icon: React.ComponentType) => (
+    <StyledIconWrapper color="grey" marginright={8}>
+      <Icon />
+    </StyledIconWrapper>
+  );
+
   return (
     <StyledRegisterPage>
-      <Card style={{ width: 700, boxShadow: '0 4px 12px rgba(0,0,0,0.05)', borderRadius: 8 }}>
-        <Flex vertical align="center" style={{ marginBottom: 24 }}>
-          <Title level={3} style={{ margin: 0 }}>Let's get signed up!</Title>
+      <StyledCard customWidth={700} customBoxShadow="0 4px 12px rgba(0,0,0,0.05)" customBorderRadius={8}>
+
+        <StyledFlex vertical align="center" customMarginBottom={24}>
+          <StyledTypography.Title level={3} customMargin={0}>
+            Let's get signed up!
+          </StyledTypography.Title>
           <Text type="secondary">Please enter your details to sign up.</Text>
-        </Flex>
+        </StyledFlex>
 
         <form onSubmit={formik.handleSubmit}>
           <Form component={false} layout="vertical" preserve={true} autoComplete="off">
-            <Flex vertical gap="large">
-              <Flex justify="center">
+            <StyledFlex vertical gap="large">
+              <StyledFlex justify="center">
                 <Steps
                   size="small"
                   current={currentStep}
@@ -230,64 +252,92 @@ export default function RegisterPage() {
                     { title: 'Locality and Bio' },
                   ]}
                 />
-              </Flex>
+              </StyledFlex>
+
               {currentStep === 0 && (
                 <>
-                  <Flex gap="middle">
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_first_name")}>
-                      <Input {...formik.getFieldProps("user_first_name")} size="large" style={commonInputStyle} prefix={<UserOutlined style={iconStyle} />} placeholder="First Name" />
-                    </Form.Item>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_middle_name")}>
-                      <Input {...formik.getFieldProps("user_middle_name")} size="large" style={commonInputStyle} prefix={<IdcardOutlined style={iconStyle} />} placeholder="Middle Name" />
-                    </Form.Item>
-                  </Flex>
+                  <StyledFlex gap="middle">
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_first_name")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_first_name")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(UserOutlined)}
+                        placeholder="First Name"
+                      />
+                    </StyledFormItem>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_middle_name")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_middle_name")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(IdcardOutlined)}
+                        placeholder="Middle Name"
+                      />
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Flex gap="middle">
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_last_name")}>
-                      <Input {...formik.getFieldProps("user_last_name")} size="large" style={commonInputStyle} prefix={<UserOutlined style={iconStyle} />} placeholder="Last Name" />
-                    </Form.Item>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_unique_id", usernameError)}>
-                      <Input
+                  <StyledFlex gap="middle">
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_last_name")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_last_name")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(UserOutlined)}
+                        placeholder="Last Name"
+                      />
+                    </StyledFormItem>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_unique_id", usernameError)}>
+                      <StyledInput
                         {...formik.getFieldProps("user_unique_id")}
                         onBlur={(e) => {
                           formik.handleBlur(e);
                           handleUsernameBlur(e.target.value);
                         }}
                         onChange={(e) => handleFieldChange("user_unique_id", e.target.value)}
-                        size="large" style={commonInputStyle} prefix={<UserOutlined style={iconStyle} />} placeholder="Username"
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(UserOutlined)}
+                        placeholder="Username"
                       />
-                    </Form.Item>
-                  </Flex>
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Flex gap="middle">
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_gender")}>
-                      <Select
-                        size="large" style={commonInputStyle} placeholder="Select Gender"
+                  <StyledFlex gap="middle">
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_gender")}>
+                      <StyledSelect
+                        customWidth="100%"
+                        customHeight="50px"
+                        placeholder="Select Gender"
                         value={formik.values.user_gender || undefined}
                         onChange={(val) => formik.setFieldValue("user_gender", val)}
                         onBlur={() => formik.setFieldTouched("user_gender", true)}
                       >
-                        <Select.Option value="male">Male</Select.Option>
-                        <Select.Option value="female">Female</Select.Option>
-                        <Select.Option value="others">Others</Select.Option>
-                      </Select>
-                    </Form.Item>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_dob")}>
-                      <DatePicker
-                        size="large" style={{ width: '100%', ...commonInputStyle }} placeholder="Date of Birth"
-                        value={formik.values.user_dob}
+                        <StyledSelect.Option value="male">Male</StyledSelect.Option>
+                        <StyledSelect.Option value="female">Female</StyledSelect.Option>
+                        <StyledSelect.Option value="others">Others</StyledSelect.Option>
+                      </StyledSelect>
+                    </StyledFormItem>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_dob")}>
+                      <StyledDatePicker
+                        size="large"
+                        customWidth="100%"
+                        customHeight="50px"
+                        placeholder="Date of Birth"
+                        value={formik.values.user_dob as any}
                         disabledDate={(current) => current && current.valueOf() > Date.now()}
                         onChange={(date) => formik.setFieldValue("user_dob", date)}
                         onBlur={() => formik.setFieldTouched("user_dob", true)}
                       />
-                    </Form.Item>
-                  </Flex>
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Flex justify="center">
-                    <Button
+                  <StyledFlex justify="center">
+                    <StyledButton
                       type="primary"
-                      {...commonBtnProps}
-                      style={{ ...commonBtnProps.style, width: "50%" }}
+                      size="large"
+                      customHeight="50px"
+                      width="50%"
                       onClick={async () => {
                         await formik.setTouched({ user_first_name: true, user_last_name: true, user_unique_id: true, user_gender: true, user_dob: true });
                         const errors = await formik.validateForm();
@@ -297,55 +347,73 @@ export default function RegisterPage() {
                       }}
                     >
                       Next Step
-                    </Button>
-                  </Flex>
+                    </StyledButton>
+                  </StyledFlex>
                 </>
               )}
 
-              {/* STEP 1: ACCOUNT SECURITY */}
               {currentStep === 1 && (
                 <>
-                  <Form.Item {...getValidationProps("user_email", emailError)}>
-                    <Input
+                  <StyledFormItem {...getValidationProps("user_email", emailError)}>
+                    <StyledInput
                       {...formik.getFieldProps("user_email")}
                       onChange={(e) => handleFieldChange("user_email", e.target.value)}
                       onBlur={(e) => { formik.handleBlur(e); handleEmailBlur(e.target.value); }}
-                      size="large" style={commonInputStyle} prefix={<MailOutlined style={iconStyle} />} placeholder="Email"
+                      size="large"
+                      customHeight="50px"
+                      prefix={iconPrefix(MailOutlined)}
+                      placeholder="Email"
                     />
-                  </Form.Item>
+                  </StyledFormItem>
 
-                  <Form.Item {...phoneValidationProps}>
-                    <Space.Compact style={{ width: "100%" }}>
-                      <AutoComplete
-                        style={{ width: "60px" }}
-                        backfill={true}
+                  <StyledFormItem {...phoneValidationProps}>
+                    <StyledSpaceCompact customWidth="100%">
+                      <StyledInput
                         value={formik.values.prefix}
-                        onChange={(val) => formik.setFieldValue("prefix", val)}
+                        onChange={(e) => formik.setFieldValue("prefix", e.target.value)}
                         onBlur={() => formik.setFieldTouched("prefix", true)}
-                        options={[{ value: '+91' }]}
+                        customHeight="50px"
+                        style={{ width: "80px" }}
                       />
-                      <Input
+                      <StyledInput
                         {...formik.getFieldProps("user_phone")}
                         onChange={(e) => handleFieldChange("user_phone", e.target.value)}
                         onBlur={(e) => { formik.handleBlur(e); handlePhoneBlur(e.target.value); }}
-                        size="large" style={commonInputStyle} prefix={<PhoneOutlined style={iconStyle} />}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(PhoneOutlined)}
                       />
-                    </Space.Compact>
-                  </Form.Item>
+                    </StyledSpaceCompact>
+                  </StyledFormItem>
 
-                  <Form.Item {...getValidationProps("user_password")}>
-                    <Input.Password {...formik.getFieldProps("user_password")} size="large" style={commonInputStyle} prefix={<KeyOutlined style={iconStyle} />} placeholder="Password" />
-                  </Form.Item>
+                  <StyledFormItem {...getValidationProps("user_password")}>
+                    <StyledInput.Password
+                      {...formik.getFieldProps("user_password")}
+                      size="large"
+                      customHeight="50px"
+                      prefix={iconPrefix(KeyOutlined)}
+                      placeholder="Password"
+                    />
+                  </StyledFormItem>
 
-                  <Form.Item {...getValidationProps("confirm_password")}>
-                    <Input.Password {...formik.getFieldProps("confirm_password")} size="large" style={commonInputStyle} prefix={<KeyOutlined style={iconStyle} />} placeholder="Confirm Password" />
-                  </Form.Item>
+                  <StyledFormItem {...getValidationProps("confirm_password")}>
+                    <StyledInput.Password
+                      {...formik.getFieldProps("confirm_password")}
+                      size="large"
+                      customHeight="50px"
+                      prefix={iconPrefix(KeyOutlined)}
+                      placeholder="Confirm Password"
+                    />
+                  </StyledFormItem>
 
-                  <Flex gap="small">
-                    <Button {...commonBtnProps} onClick={() => setCurrentStep(0)}>Back</Button>
-                    <Button
+                  <StyledFlex gap="small">
+                    <StyledButton size="large" customHeight="50px" onClick={() => setCurrentStep(0)}>
+                      Back
+                    </StyledButton>
+                    <StyledButton
                       type="primary"
-                      {...commonBtnProps}
+                      size="large"
+                      customHeight="50px"
                       onClick={async () => {
                         await formik.setTouched({ user_email: true, user_phone: true, user_password: true, confirm_password: true });
                         const errors = await formik.validateForm();
@@ -355,91 +423,136 @@ export default function RegisterPage() {
                       }}
                     >
                       Next Step
-                    </Button>
-                  </Flex>
+                    </StyledButton>
+                  </StyledFlex>
                 </>
               )}
 
               {currentStep === 2 && (
                 <>
-                  <Flex gap="middle">
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_country")}>
-                      <Select
-                        size="large" style={commonInputStyle} placeholder="Country"
+                  <StyledFlex gap="middle">
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_country")}>
+                      <StyledSelect
+                        customHeight="50px"
+                        placeholder="Country"
                         value={formik.values.user_country || undefined}
                         onChange={(val) => formik.setFieldValue("user_country", val)}
                         onBlur={() => formik.setFieldTouched("user_country", true)}
                         options={[{ value: 'india', label: 'India' }, { value: 'other', label: 'Other' }]}
                       />
-                    </Form.Item>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_state")}>
-                      <Input {...formik.getFieldProps("user_state")} size="large" style={commonInputStyle} prefix={<EnvironmentOutlined style={iconStyle} />} placeholder="State" />
-                    </Form.Item>
-                  </Flex>
+                    </StyledFormItem>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_state")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_state")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(EnvironmentOutlined)}
+                        placeholder="State"
+                      />
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Flex gap="middle">
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_city")}>
-                      <Input {...formik.getFieldProps("user_city")} size="large" style={commonInputStyle} prefix={<EnvironmentOutlined style={iconStyle} />} placeholder="City" />
-                    </Form.Item>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_pincode")}>
-                      <Input {...formik.getFieldProps("user_pincode")} size="large" style={commonInputStyle} prefix={<PushpinOutlined style={iconStyle} />} placeholder="Pincode" />
-                    </Form.Item>
-                  </Flex>
+                  <StyledFlex gap="middle">
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_city")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_city")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(EnvironmentOutlined)}
+                        placeholder="City"
+                      />
+                    </StyledFormItem>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_pincode")}>
+                      <StyledInput
+                        {...formik.getFieldProps("user_pincode")}
+                        size="large"
+                        customHeight="50px"
+                        prefix={iconPrefix(PushpinOutlined)}
+                        placeholder="Pincode"
+                      />
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Form.Item {...getValidationProps("user_address")}>
-                    <Input {...formik.getFieldProps("user_address")} size="large" style={commonInputStyle} prefix={<HomeOutlined style={iconStyle} />} placeholder="Address" />
-                  </Form.Item>
+                  <StyledFormItem {...getValidationProps("user_address")}>
+                    <StyledInput
+                      {...formik.getFieldProps("user_address")}
+                      size="large"
+                      customHeight="50px"
+                      prefix={iconPrefix(HomeOutlined)}
+                      placeholder="Address"
+                    />
+                  </StyledFormItem>
 
-                  <Flex gap="middle" vertical>
-                    <Form.Item style={{ flex: 1 }} {...getValidationProps("user_bio")}>
-                      <Input.TextArea {...formik.getFieldProps("user_bio")} size="large" style={{ height: "120px", resize: "none" }} placeholder="Bio" />
-                    </Form.Item>
+                  <StyledFlex gap="middle" vertical>
+                    <StyledFormItem customFlex="1" {...getValidationProps("user_bio")}>
+                      <StyledInput.TextArea
+                        {...formik.getFieldProps("user_bio")}
+                        size="large"
+                        customHeight="120px"
+                        customResize="none"
+                        placeholder="Bio"
+                      />
+                    </StyledFormItem>
 
-                    <Form.Item {...getValidationProps("user_img")}>
-                      <Flex align="center" justify="center" gap="middle">
-                        <Avatar
+                    <StyledFormItem {...getValidationProps("user_img")}>
+                      <StyledFlex align="center" justify="center" gap="middle">
+                        <StyledAvatar
                           icon={<UserOutlined />}
                           src={formik.values.user_img === "" ? null : formik.values.user_img}
                           size={64}
-                          style={{ minWidth: "64px" }}
+                          customMinWidth="64px"
                         />
-                        <Button
+                        <StyledButton
                           type="dashed"
                           size="large"
-                          style={{ height: "64px" }}
-                          icon={<PictureOutlined style={iconStyle} />}
+                          customHeight="64px"
+                          icon={
+                            <StyledIconWrapper color="grey" marginright={8}>
+                              <PictureOutlined />
+                            </StyledIconWrapper>
+                          }
                           onClick={() => setIsImgModalOpen(true)}
                         >
                           {formik.values.user_img ? "Change Profile Picture" : "Set Profile Picture"}
-                        </Button>
-                      </Flex>
-                    </Form.Item>
-                  </Flex>
+                        </StyledButton>
+                      </StyledFlex>
+                    </StyledFormItem>
+                  </StyledFlex>
 
-                  <Flex gap="small">
-                    <Button {...commonBtnProps} onClick={() => setCurrentStep(1)}>Back</Button>
-                    <Button
+                  <StyledFlex gap="small">
+                    <StyledButton size="large" customHeight="50px" onClick={() => setCurrentStep(1)}>
+                      Back
+                    </StyledButton>
+                    <StyledButton
                       type="primary"
                       htmlType="submit"
-                      {...commonBtnProps}
+                      size="large"
+                      customHeight="50px"
                       loading={formik.isSubmitting}
                     >
                       Complete
-                    </Button>
-                  </Flex>
+                    </StyledButton>
+                  </StyledFlex>
                 </>
               )}
-            </Flex>
+            </StyledFlex>
           </Form>
         </form>
 
-        <Divider plain style={{ color: "grey", borderColor: "black" }}>or</Divider>
-        <Flex justify="center">
-          <Button type="default" {...commonBtnProps} style={{ ...commonBtnProps.style, width: '50%' }} onClick={() => navigate("/")}>
+        <StyledDivider plain customTextColor="grey" customBorderColor="black">or</StyledDivider>
+
+        <StyledFlex justify="center">
+          <StyledButton
+            type="default"
+            size="large"
+            customHeight="50px"
+            width="50%"
+            onClick={() => navigate("/")}
+          >
             Already a user? Sign in
-          </Button>
-        </Flex>
-      </Card>
+          </StyledButton>
+        </StyledFlex>
+      </StyledCard>
 
       <ProfilePicUploadModal
         isOpen={isImgModalOpen}

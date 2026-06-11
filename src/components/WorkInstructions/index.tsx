@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Card, Steps, Typography, Image, Button, Flex, Modal } from "antd";
 import { CheckCircleOutlined } from "@ant-design/icons";
+import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
+import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -66,13 +69,15 @@ const WorkInstructionsDemo: React.FC = () => {
     setCurrentStep(val => val - 1);
   }
   return (
-    <div style={{ padding: "24px", maxWidth: 800, margin: "0 auto" }}>
-      <Card
+    <StyledContentWrapper
+      customPadding="24px"
+      customMaxWidth={800}
+      customMargin="0 auto"
+    >
+      <StyledCard
         title="Work Instructions - Engine A"
-        style={{
-          borderRadius: 10,
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-        }}
+        customBorderRadius={10}
+        customBoxShadow="0 4px 12px rgba(0, 0, 0, 0.1)"
       >
         <Paragraph type="secondary">
           Follow these steps to repair the selected motor.
@@ -85,7 +90,7 @@ const WorkInstructionsDemo: React.FC = () => {
             title: `Step ${step.step}: ${step.title}`,
             status: index === currentStep ? "process" : index < currentStep ? "finish" : "wait",
             description: (
-              <div style={{ fontWeight: index === currentStep ? 500 : 400 }}>
+              <StyledContentWrapper customFontWeight={index === currentStep ? 500 : 400}>
                 <p>{step.instruction}</p>
 
                 {/* {step.image && (
@@ -103,18 +108,18 @@ const WorkInstructionsDemo: React.FC = () => {
             }}
           />
         )} */}
-              </div>
+              </StyledContentWrapper>
             ),
           }))}
         />
 
-        <div style={{ textAlign: "right", marginTop: 24 }}>
+        <StyledContentWrapper textAlign="right" customMarginTop={24}>
           <Flex gap="small" justify="flex-end" wrap="wrap">
             <Button danger onClick={clickHandlerDecrease} type="primary">Go Back to Previous Step</Button>
             <Button onClick={clickHandlerIncrease} type="primary">Mark as Completed</Button>
           </Flex>
-        </div>
-      </Card>
+        </StyledContentWrapper>
+      </StyledCard>
       <Modal
         centered
         closable={false}
@@ -123,21 +128,21 @@ const WorkInstructionsDemo: React.FC = () => {
         onOk={() => setModalOpen(false)}
         onCancel={() => setModalOpen(false)}
         styles={{
-    content: {
-      maxWidth: "800px",
-      margin: "0 auto",
-    },
-  }}
+          content: {
+            maxWidth: "800px",
+            margin: "0 auto",
+          },
+        }}
 
       >
-        <div style={{ textAlign: "center", padding: "24px" }}>
-          <CheckCircleOutlined
-            style={{
-              fontSize: "56px",
-              color: "#52c41a",
-              marginBottom: "16px"
-            }}
-          />
+        <StyledContentWrapper textAlign="center" customPadding="24px">
+          <StyledIconWrapper
+            fontsize="56px"
+            color="#52c41a"
+            marginbottom={16}
+          >
+            <CheckCircleOutlined />
+          </StyledIconWrapper>
 
           <Title level={3}>
             Congratulations!
@@ -146,9 +151,9 @@ const WorkInstructionsDemo: React.FC = () => {
           <Text type="secondary">
             You have successfully completed the task.
           </Text>
-        </div>
+        </StyledContentWrapper>
       </Modal>
-    </div>
+    </StyledContentWrapper>
   );
 };
 

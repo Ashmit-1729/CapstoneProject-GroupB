@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Modal, Upload, Button, Avatar, Flex, Input, Tabs, Badge } from "antd";
 import { UserOutlined, UploadOutlined, LinkOutlined, CloseCircleOutlined } from "@ant-design/icons";
+import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
+import { StyledTabs } from "src/asserts/UI_components/Tabs/tabs.styled";
+import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 
 interface ProfilePicUploadModalProps {
     isOpen: boolean;
@@ -78,7 +81,7 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
             okButtonProps={{ loading: isSaving, disabled: !hasChanged }}
             destroyOnClose
         >
-            <Flex wrap justify="center" align="center" vertical style={{ width: "100%" }}>
+            <StyledFlex wrap justify="center" align="center" vertical customWidth="100%">
                 <Badge
                     count={
                         avatarPreview ? (
@@ -94,16 +97,16 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                     }
                     offset={[-12, 100]}
                 >
-                    <Avatar
+                    <StyledAvatar
                         size={120}
                         src={avatarPreview}
                         icon={<UserOutlined />}
-                        style={{ marginBottom: "16px" }}
+                        customMarginBottom={16}
                     />
                 </Badge>
 
-                <Tabs
-                    style={{ width: "100%" }}
+                <StyledTabs
+                    customWidth="100%"
                     activeKey={activeTab}
                     onChange={handleTabChange}
                     items={[
@@ -111,23 +114,22 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                             key: "upload",
                             label: "Upload File",
                             children: (
-                                <Flex vertical justify="center" align="center" gap="small" style={{ padding: "16px 0" }}>
-                                    <Upload
-                                        maxCount={1}
-                                        showUploadList={false}
-                                        beforeUpload={handleFileSelect}
-                                        accept="image/*"
-                                    >
-                                        <Button icon={<UploadOutlined />}>Select Local Image</Button>
-                                    </Upload>
-                                </Flex>
+                                <StyledFlex vertical justify="center" align="center" gap="small" customPadding="16px 0">                                    <Upload
+                                    maxCount={1}
+                                    showUploadList={false}
+                                    beforeUpload={handleFileSelect}
+                                    accept="image/*"
+                                >
+                                    <Button icon={<UploadOutlined />}>Select Local Image</Button>
+                                </Upload>
+                                </StyledFlex>
                             ),
                         },
                         {
                             key: "url",
                             label: "Image URL",
                             children: (
-                                <Flex style={{ padding: "16px 0" }}>
+                                <StyledFlex customPadding="16px 0px">
                                     <Input
                                         placeholder="Paste image web address (https://...)"
                                         prefix={<LinkOutlined />}
@@ -139,12 +141,12 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                                         }}
                                         size="large"
                                     />
-                                </Flex>
+                                </StyledFlex>
                             ),
                         },
                     ]}
                 />
-            </Flex>
+            </StyledFlex>
         </Modal>
     );
 };

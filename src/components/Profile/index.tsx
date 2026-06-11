@@ -37,6 +37,7 @@ import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictu
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { deleteAPI } from "src/services/deleteAPI";
 import { ChangePasswordModal } from "../ChangePasswordModal/ChangePasswordModal";
+import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -382,7 +383,7 @@ export const Profile = () => {
 
       <Col xs={24} lg={18}>
         <Form form={form} layout="vertical" onFinish={handleFormSubmit} initialValues={userDetails}>
-          
+
           <Card className="section-card" title="Personal Information">
             <Row gutter={[24, 16]}>
               {renderEditableField("user_first_name", "First Name", "")}
@@ -412,8 +413,8 @@ export const Profile = () => {
 
               {renderEditableField(
                 "user_dob", "Date of Birth", "-",
-                <DatePicker
-                  style={{ width: "100%" }}
+                <StyledDatePicker
+                  customWidth="100%"
                   value={formik.values.user_dob}
                   onChange={(date) => formik.setFieldValue("user_dob", date)}
                   onBlur={() => formik.setFieldTouched("user_dob", true)}
