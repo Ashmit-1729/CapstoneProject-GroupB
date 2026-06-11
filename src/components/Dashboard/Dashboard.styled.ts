@@ -181,5 +181,12 @@ export const AssetEfficiency = styled(Typography.Text)`
 export const StyledAlert = styled(Alert)`
   border-radius: 16px;
 `;
+export const DashboardTitle = styled(Typography.Title)`
+  color: #000000 !important;
+`;
+
+export const DashboardSubtitle = styled(Typography.Text)`
+  color: #000000 !important;
+`;
 
 

@@ -4,14 +4,12 @@ import {
   Typography,
   Progress,
   List,
-  Alert,
 } from "antd";
 
 import {
   DashboardContainer,
   SummaryCardsWrapper,
   BottomSection,
-  SectionCard,
 
   SummaryCardContainer,
   SummaryCardTitle,
@@ -39,7 +37,9 @@ import {
   AssetName,
   AssetEfficiency,
   StyledAlert,
-  ActivityList,
+  DashboardTitle,
+  DashboardSubtitle,
+
 } from "./Dashboard.styled";
 
 const { Title, Text } = Typography;
@@ -56,12 +56,7 @@ type TopAsset = {
   efficiency: string;
 };
 
-type DashboardResponse = {
-  dashboardSummary: DashboardData;
-  topAssets: TopAsset[];
-  recentActivity: string[];
-  systemAlerts: string[];
-};
+
 
 type SummaryCardProps = {
   title: string;
@@ -131,13 +126,13 @@ const Dashboard: React.FC = () => {
   return (
     <DashboardContainer>
 
-      <Title level={2} style={{ color: "#000000" }}>
+      <DashboardTitle level={2}>
         Welcome Back 👋
-      </Title>
+      </DashboardTitle>
 
-      <Text style={{ color: "#000000" }}>
+      <DashboardSubtitle>
         {dashboardTitle}
-      </Text>
+      </DashboardSubtitle>
 
       {/* Summary Cards */}
       <SummaryCardsWrapper>
