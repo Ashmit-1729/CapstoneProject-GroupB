@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { ChangePasswordModal } from "./ChangePasswordModal";
 jest.mock("antd", () => {
   const actual = jest.requireActual("antd");

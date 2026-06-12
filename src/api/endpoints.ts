@@ -1,7 +1,7 @@
 import { devEnv } from "src/utils/constants";
 
 // We define the Endpoints interface
-export interface Endpoints {
+export interface IEndpoints {
     VALIDATE_USERNAME: "/validate-username" | "/validateUsername.json";
     VALIDATE_EMAIL: "/validate-email" | "/validateEmail.json";
     VALIDATE_PHONE: "/validate-phone" | "/validatePhoneNumber.json";
@@ -21,7 +21,7 @@ export interface Endpoints {
 }
 
 // We declare and initialize the Endpoints object based on the environment
-let Endpoints: Endpoints;
+let Endpoints: IEndpoints;
 
 const isDevEnv: boolean =
     process.env.REACT_APP_ENVIRONMENT === devEnv.DEV;

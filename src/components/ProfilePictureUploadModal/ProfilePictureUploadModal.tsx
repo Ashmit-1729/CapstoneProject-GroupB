@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Modal, Upload, Button, Avatar, Flex, Input, Tabs, Badge } from "antd";
+import { Modal, Upload, Button, Input, Badge } from "antd";
 import { UserOutlined, UploadOutlined, LinkOutlined, CloseCircleOutlined } from "@ant-design/icons";
 import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
 import { StyledTabs } from "src/asserts/UI_components/Tabs/tabs.styled";

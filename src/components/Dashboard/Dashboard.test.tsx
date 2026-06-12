@@ -1,6 +1,6 @@
 import { getDashboardAPI } from "src/services/dashboardAPI";
 import Dashboard from "./index";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
 const mockGetDashboardAPI = getDashboardAPI as jest.Mock;
 

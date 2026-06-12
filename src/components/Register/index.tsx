@@ -1,9 +1,8 @@
-import { Flex, Steps, Card, Typography, Form, Button, Select, DatePicker, Input, AutoComplete, Space, Divider, Avatar, Spin } from "antd";
+import { Flex, Steps, Typography, Form, Spin } from "antd";
 import { useEffect, useState } from 'react';
 import { useFormik } from "formik";
 import { StyledRegisterPage } from "./register.styled";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
-import CryptoJS from "crypto-js";
 
 import { registerAPI } from "src/services/registerAPI";
 import {
@@ -31,7 +30,6 @@ import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicke
 import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
 import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
 import { StyledSpaceCompact } from "src/asserts/UI_components/Space/space.styled";
-import { StyledAutoComplete } from "src/asserts/UI_components/AutoComplete/autocomplete.styled";
 import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 import { authService } from "src/services/authService";
 
@@ -111,7 +109,7 @@ export default function RegisterPage() {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const { Title, Text } = Typography;
+  const { Text } = Typography;
   const navigate = useNavigate();
 
 

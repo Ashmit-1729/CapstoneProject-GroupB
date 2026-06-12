@@ -1,5 +1,4 @@
-import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import MyRequests from "./index";
 import * as requestsService from "src/services/getRequestsAPI";
 

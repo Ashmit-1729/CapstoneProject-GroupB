@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import MaintenanceOrders from "./index";
 import * as ordersAPI from "src/services/getOrdersAPI";

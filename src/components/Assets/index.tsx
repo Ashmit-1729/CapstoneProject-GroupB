@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import { Row, Col, Typography, Modal } from "antd";
+import React from "react";
+import { Row, Typography } from "antd";
 
 
 const { Title } = Typography;
