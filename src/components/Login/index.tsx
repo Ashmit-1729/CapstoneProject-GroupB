@@ -68,6 +68,7 @@ export default function LoginPage() {
   useEffect(() => {
     const sessionId = authService.getSessionToken();
     if (sessionId) {
+      ToastMessage.error("Logout to login again");
       navigate('/');
     } else {
       setChecking(false);

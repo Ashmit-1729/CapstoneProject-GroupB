@@ -62,6 +62,7 @@ export const SummaryCardContainer = styled.div<{ backgroundColor: string }>`
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
   cursor: pointer;
+  margin-top: 20px;
 
   &:hover {
     box-shadow: 0 0 20px rgba(0, 185, 107, 0.35);
@@ -146,6 +147,7 @@ export const ChartLabel = styled(Typography.Text)`
 export const MaintenanceProgressCard = styled(Card)`
   margin-top: 32px;
   border-radius: 20px !important;
+  margin-bottom: 32px;
 `;
 
 export const ProgressSection = styled.div`
