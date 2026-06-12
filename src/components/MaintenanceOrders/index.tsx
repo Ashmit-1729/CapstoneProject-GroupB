@@ -137,7 +137,7 @@ const MaintenanceOrders: React.FC = () => {
                   {isAdmin ? (
                     <StyledSelect
                       value={order.status}
-                      customWidth={150}
+                      customMaxWidth={150}
                       onChange={(value: MaintenanceOrder["status"]) =>
                         handleStatusChange(order.id, value)
                       }
