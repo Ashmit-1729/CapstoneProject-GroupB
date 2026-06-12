@@ -3,7 +3,6 @@ import Endpoints from "src/api/endpoints";
 
 
 export const validateUsername = async (username: string) => {
-    console.log("Checking username:", username);
     if (username == "exists") {
       return {
         success: true,
