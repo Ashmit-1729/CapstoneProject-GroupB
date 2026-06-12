@@ -9,6 +9,7 @@ interface CustomButtonProps extends ButtonProps {
   hoverBackground?: string;
   hoverColor?: string;
   width?: string;
+  minWidth?: string;
   customMarginTop?: number | string;
   customHeight?: string | number;
   border?: string;
@@ -17,8 +18,13 @@ interface CustomButtonProps extends ButtonProps {
 const customProps = [
   "customMarginTop",
   "customHeight",
+  "background",
+  "hoverBackground",
+  "hoverColor",
+  "width",
+  "minWidth",
+  "border",
 ];
-
 // Extend Ant Design's Button with styled-components and allow custom props
 const StyledButtonComponent = styled(Button).withConfig({
   shouldForwardProp: (prop) => !customProps.includes(prop),
@@ -42,10 +48,11 @@ const StyledButtonComponent = styled(Button).withConfig({
     ? `${props.customMarginTop}px` : props.customMarginTop)
     : "0"};
 
-    height: ${(props) => props.customHeight ? typeof props.customHeight === "number"
+  height: ${(props) => props.customHeight ? typeof props.customHeight === "number"
     ? `${props.customHeight}px`
     : props.customHeight
     : "auto"} !important;
+  min-width: ${(props) => props.minWidth};
 `;
 
 // Create the common button component

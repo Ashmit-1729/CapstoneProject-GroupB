@@ -1,4 +1,4 @@
-import { Flex, Steps, Typography, Form, Spin } from "antd";
+import { Flex, Steps, Typography, Form, Spin, Checkbox } from "antd";
 import { useEffect, useState } from 'react';
 import { useFormik } from "formik";
 import { StyledRegisterPage } from "./register.styled";
@@ -53,6 +53,7 @@ type FieldType = {
   user_pincode?: string;
   user_address?: string[];
   user_role?: string;
+  user_agreement?: boolean;
   user_verified?: boolean;
   user_active?: boolean;
   user_org_limit?: number;
@@ -98,6 +99,8 @@ const validate = async (values: FieldType) => {
   if (values.user_pincode && !REGEX.PINCODE.test(values.user_pincode)) {
     errors.user_pincode = "Pincode must be between 5 and 10 digits";
   }
+
+  if (!values.user_agreement) errors.user_agreement = "You must accept the terms and conditions";
 
   return errors;
 };
@@ -159,7 +162,7 @@ export default function RegisterPage() {
       user_unique_id: "", user_first_name: "", user_middle_name: "", user_last_name: "",
       user_gender: "", user_dob: null, user_email: "", prefix: "+91", user_phone: "",
       user_password: "", confirm_password: "", user_country: undefined, user_state: "",
-      user_city: "", user_pincode: "", user_address: [""], user_bio: "", user_img: "",
+      user_city: "", user_pincode: "", user_address: [""], user_bio: "", user_img: "", user_agreement: false
     },
     validate,
     onSubmit: async (values, helpers) => {
@@ -234,7 +237,7 @@ export default function RegisterPage() {
       {isChecking ? (
         <Flex><Spin size="large" /></Flex>
       ) : (
-        <Flex vertical align="center" gap="large">
+        <StyledFlex vertical align="center" gap="large" customPadding="40px">
           <StyledLogo
             src={"/icons/deloittelogo.svg"}
             alt="Deloitte Logo"
@@ -533,6 +536,13 @@ export default function RegisterPage() {
                         </StyledFormItem>
                       </StyledFlex>
 
+                      <StyledFormItem {...getValidationProps("user_agreement")}>
+                        <Checkbox checked={formik.values.user_agreement}
+                          onChange={(e) => formik.setFieldValue("user_agreement", e.target.checked)}>
+                          I agree to the Terms and Conditions and Privacy Policy
+                        </Checkbox>
+                      </StyledFormItem>
+
                       <StyledFlex gap="small">
                         <StyledButton size="large" customHeight="50px" onClick={() => setCurrentStep(1)}>
                           Back
@@ -560,7 +570,7 @@ export default function RegisterPage() {
                 type="default"
                 size="large"
                 customHeight="50px"
-                width="50%"
+                minWidth="50%"
                 onClick={() => navigate("/")}
               >
                 Already a user? Sign in
@@ -577,7 +587,7 @@ export default function RegisterPage() {
               setIsImgModalOpen(false);
             }}
           />
-        </Flex>
+        </StyledFlex>
       )}
     </StyledRegisterPage>
   );
