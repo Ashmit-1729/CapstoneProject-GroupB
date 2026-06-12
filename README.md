@@ -165,3 +165,8 @@ The application can then be added to the device's home screen and tested as a Pr
 - Bodanapu Hemavarshini
 - Swetha S
 - Tushar Singhal
+
+## External Assets 
+Only open-source assets were used and assets provided in the sample project.
+- Logo: Material Symbols - Flowsheet (https://fonts.google.com)
+- Company Banner: Included in sample project
