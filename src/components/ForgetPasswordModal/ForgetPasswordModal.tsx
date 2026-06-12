@@ -8,6 +8,7 @@ import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
 import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
+import { forgetPassAPI } from "src/services/forgetPassAPI";
 
 const { Text } = Typography;
 
@@ -19,10 +20,6 @@ interface ForgetPasswordModalProps {
 type FieldType = {
     user_email: string;
 }
-
-const forgotPasswordAPI = async (email: string) => {
-    return new Promise((resolve) => setTimeout(() => resolve({ status: 200 }), 1000));
-};
 
 const validate = (values: FieldType) => {
     const errors: { user_email?: string } = {};
@@ -44,7 +41,7 @@ export const ForgetPasswordModal: React.FC<ForgetPasswordModalProps> = ({ isOpen
         onSubmit: async (values, { resetForm }) => {
             setIsLoading(true);
             try {
-                const response = await forgotPasswordAPI(values.user_email);
+                const response = await forgetPassAPI(values.user_email);
                 if (response) {
                     ToastMessage.success("Reset password link sent successfully!", 3);
                     resetForm();
