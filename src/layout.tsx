@@ -239,21 +239,8 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               {children}
             </div>
           </Content>
-          <Footer className="app-footer">
-            <Flex align="center" justify="center" gap="small">
-              <StyledLogo
-                src="/icons/deloittelogo-small.svg"
-                width="30px"
-                height="30px"
-                backgroundColor="black"
-                borderRadius={5}
-                customPadding="4px"
-              />
-
-              <Text type="secondary">
-                Deloitte. © {new Date().getFullYear()}
-              </Text>
-            </Flex>
+          <Footer style={{ textAlign: "center" }}>
+            Deloitte. ©{new Date().getFullYear()}
           </Footer>
         </Layout>
       </Layout>
