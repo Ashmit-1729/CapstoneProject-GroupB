@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Card, Steps, Typography, Image, Button, Flex, Modal, Spin } from "antd";
+import { Steps, Typography, Button, Flex, Modal, Spin } from "antd";
 import { CheckCircleOutlined } from "@ant-design/icons";
 import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
 import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";

@@ -11,7 +11,6 @@ import Dashboard from "./components/Dashboard";
 
 const RegisterPage = lazy(() => import("./components/Register"));
 const ForgetPage = lazy(() => import("./components/ForgetPass"));
-const Assets = lazy(() => import("./components/Assets"));
 const MaintenanceOrders = lazy(() => import("./components/MaintenanceOrders"));
 const WorkInstructions = lazy(() => import("./components/WorkInstructions"));
 const MyRequests = lazy(() => import("./components/MyRequests"));

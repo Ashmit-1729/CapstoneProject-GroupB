@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal, Form, Input, Button, Flex, Typography } from "antd";
+import { Modal, Form, Typography } from "antd";
 import { MailOutlined } from "@ant-design/icons";
 import { useFormik } from "formik";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";

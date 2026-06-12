@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import WorkInstructionsDemo from "./index";
 import * as instructionsService from "src/services/instructionsAPI";

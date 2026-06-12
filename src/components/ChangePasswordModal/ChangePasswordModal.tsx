@@ -1,9 +1,8 @@
-import { Button, Flex, Form, Input, Modal } from "antd";
+import { Button, Form, Input, Modal } from "antd";
 import { useFormik } from "formik";
 import { useEffect } from "react";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { verifyPassAPI } from "src/services/verifyPassAPI";
-import CryptoJS from "crypto-js";
 import { changePassAPI } from "src/services/changePassAPI";
 import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 

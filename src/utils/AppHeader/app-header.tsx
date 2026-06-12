@@ -1,15 +1,12 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./app-header.css";
 import {
   UserOutlined,
-  BellOutlined,
   MenuOutlined,
-  OpenAIOutlined,
 } from "@ant-design/icons";
 import { Header } from "antd/es/layout/layout";
-import { Button, Flex, Switch } from "antd";
-import { useTheme } from "../../../src/theme/antdTheme";
+import { Button, Flex } from "antd";
+// import { useTheme } from "../../../src/theme/antdTheme";
 import { Avatar } from "antd";
 import { useAppContext } from "src/context/appContext";
 import CustomPopover from "src/asserts/UI_components/PooverComponent/popver.styled";
@@ -42,7 +39,7 @@ export const device = {
 // }));
 
 const AppHeader = (props: any) => {
-  const { toggleTheme } = useTheme();
+  // const { toggleTheme } = useTheme();
   const { setOpenMobileMenu, openMobileMenu } = props;
   const { userDetails, isMobile, setOpenProfile, setUserDetails } = useAppContext();
 

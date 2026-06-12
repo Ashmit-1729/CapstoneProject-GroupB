@@ -1,19 +1,15 @@
 import { StyledLoginPage } from "./login.styled";
-import { Image, Spin } from "antd";
+import { Spin } from "antd";
 import {
   Form,
-  Input,
   Checkbox,
   Button,
   Flex,
-  Card,
   Typography,
-  Divider,
 } from "antd";
 import { UserOutlined, KeyOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
-import CryptoJS from "crypto-js";
 
 import { useAppContext } from "src/context/appContext";
 import { loginAPI } from "src/services/loginAPI";
@@ -33,7 +29,7 @@ import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styl
 import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
 import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 type FieldType = {
   user_unique_id?: string;
