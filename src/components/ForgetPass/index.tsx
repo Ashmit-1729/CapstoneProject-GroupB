@@ -111,6 +111,7 @@ export default function ForgetPage() {
             preview={false}
           /><StyledCard
             customWidth={400}
+            customMaxWidth={400}
             customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
             customBorderRadius={8}
           >
