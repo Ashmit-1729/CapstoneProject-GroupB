@@ -31,8 +31,6 @@ import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
 const { Title, Text } = Typography;
 
-const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
-
 type FieldType = {
   user_newpassword?: string;
   user_confirmpassword?: string;
@@ -76,13 +74,8 @@ export default function ForgetPage() {
     },
     validate,
     onSubmit: async (values) => {
-      const encryptedPassword = CryptoJS.AES.encrypt(
-        values.user_newpassword,
-        SECRET_KEY
-      ).toString();
-
       try {
-        const response = await changePassAPI({ password: encryptedPassword, token: token });
+        const response = await changePassAPI({ password: values.user_newpassword, token: token });
         if (response.success) {
           ToastMessage.success(
             "Password changed successfully!",

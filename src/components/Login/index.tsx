@@ -35,8 +35,6 @@ import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 
 const { Title, Text } = Typography;
 
-const SECRET_KEY = "CagHKozTTJqLffF8KJChNp4926AQ8pRe";
-
 type FieldType = {
   user_unique_id?: string;
   user_password?: string;
@@ -117,14 +115,10 @@ export default function LoginPage() {
       const user_password = values?.user_password || "";
       const rememberMe = values?.remember || false;
 
-      const encryptedPassword = CryptoJS.AES.encrypt(
-        user_password,
-        SECRET_KEY
-      ).toString();
 
       const formData = {
         user_unique_id,
-        user_password: encryptedPassword,
+        user_password: user_password,
       };
 
       try {
