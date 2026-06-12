@@ -1,18 +1,18 @@
-# Project Backlog
-## Refactoring
-- [ ] **Decouple Styles:** - Currently Pending: Login, Register
-## Backend Implementation
-- [ ] **Security:** Implement encryption for password hashing and verification at SERVER SIDE.
-- [ ] **Implement Stub:** Implement stub for forget password
-## Getting Started with Create React App
+# Capstone Project - Group B
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project was given as an Capstone Project at the end of the virtual training by Deloitte India.
+
+## Installation
+
+1. Clone the repository
+2. Run `npm install` to install dependencies
+3. Run `npm start` to launch the development server
 
 ## Available Scripts
 
-In the project directory, you can run:
+In the project directory, run:
 
-### `npm start`
+### `npm run start`
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
@@ -22,32 +22,42 @@ You will also see any lint errors in the console.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in the interactive watch mode.
 
-### `npm run build`
+## Changes from Base Project
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Redesigned auth pages and app header
+- Added functionality to Work Instructions, Maintenance Orders, and My Requests
+- Created Profile page
+- Implemented Forget Password flow
+- Implemented basic authorization
+- Added lazy loading on pages
+- Upgraded React version and made necessary changes to preserve existing functionality
+- Added test cases
+- Created Dashboard
+- Restructured file/folder paths to better suit the project
+- Shifted password hashing from client-side to a server-side
+- Added image upload functionality
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Screenshots
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Dashboard
+![Dashboard](./public/dashboard-page.png)
 
-### `npm run eject`
+### Registeration Page
+![Registeration Page](./public/register-page.png)
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Profile Page
+![Profile Page](./public/profile-page.png)
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Notes
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- To test the Forget Password page, navigate to `/forget-password/{random-string}` (e.g. `/forget-password/abc123`). Accessing `/forget-password` without a token (random-string) will result in a 404 error.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- Running `sessionStorage.clear()` while on `/profile` and reloading the page will result in a 403 error until the user navigates back to the home page.
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
+## Contributors
+- Ashmit Shelke
+- Bodanapu Hemavarshini
+- Swetha S
+- Tushar Singhal
