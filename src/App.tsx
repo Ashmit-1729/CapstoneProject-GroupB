@@ -1,20 +1,31 @@
-// import "./App.css";
-import { UserServices } from "./components/UserServices";
+import { Suspense, lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Flex, Spin } from "antd";
+
 import { AppContextProvider } from "./context/appContext";
-import NotFoundPage from "./utils/404";
-import LoginPage from "./components/Login";
 import ThemeProvider from "./theme/antdTheme";
 import PrivateRoutes from "./protected_routes/ProtectedRoutes";
-import RegisterPage from "./components/Register";
-import { Profile } from "./components/Profile";
-import { Products } from "./components/Products";
-import { Inventory } from "./components/Inventory";
+
+import LoginPage from "./components/Login";
 import Dashboard from "./components/Dashboard";
-import Assets from "./components/Assets";
-import MaintenanceOrders from "./components/MaintenanceOrders";
-import WorkInstructions from "./components/WorkInstructions";
-import MyRequests from "./components/MyRequests";
+
+const RegisterPage = lazy(() => import("./components/Register"));
+const ForgetPage = lazy(() => import("./components/ForgetPass"));
+const MaintenanceOrders = lazy(() => import("./components/MaintenanceOrders"));
+const WorkInstructions = lazy(() => import("./components/WorkInstructions"));
+const MyRequests = lazy(() => import("./components/MyRequests"));
+
+
+const Profile = lazy(() => import("./components/Profile").then(m => ({ default: m.Profile })));
+
+const NotFoundPage = lazy(() => import("./utils/404"));
+const NoAccessPage = lazy(() => import("./utils/403"));
+
+const GlobalLoader = () => (
+  <Flex justify="center" align="center" style={{ height: "100vh" }}>
+    <Spin size="large" tip="Loading page" />
+  </Flex>
+);
 
 function App() {
   return (
@@ -22,24 +33,25 @@ function App() {
       <AppContextProvider>
         <Router>
           <ThemeProvider>
-            <Routes>
-              <Route path="/" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route element={<PrivateRoutes />}>
-                <Route path="assets" element={<Assets />} />
-                <Route
-                  path="maintenance-orders"
-                  element={<MaintenanceOrders />}
-                />
-                <Route
-                  path="work-instructions"
-                  element={<WorkInstructions />}
-                />
-                <Route path="requests" element={<MyRequests />} />
-                <Route path="profile" element={<Profile />} />
-              </Route>
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <Suspense fallback={<GlobalLoader />}>
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/forget-password/:token" element={<ForgetPage />} />
+
+                <Route element={<PrivateRoutes />}>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/maintenance-orders" element={<MaintenanceOrders />} />
+                  <Route path="/work-instructions" element={<WorkInstructions />} />
+                  <Route path="/requests" element={<MyRequests />} />
+                  <Route path="/profile" element={<Profile />} />
+                </Route>
+
+                <Route path="/403" element={<NoAccessPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+                
+              </Routes>
+            </Suspense>
           </ThemeProvider>
         </Router>
       </AppContextProvider>

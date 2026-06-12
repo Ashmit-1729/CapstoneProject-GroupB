@@ -20,7 +20,7 @@ const PrivateRoutes = () => {
   }, []);
 
   if (!sessionId) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   const serviceRouteMap: Record<string, string> = {

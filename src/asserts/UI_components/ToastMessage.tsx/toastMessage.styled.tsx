@@ -1,4 +1,5 @@
-import { message } from "antd";
+// import { message } from "antd";
+import { globalMessage } from "src/theme/antdTheme"; // Adjust path as needed!
 import { CheckCircleOutlined, CloseCircleOutlined, InfoCircleOutlined, WarningOutlined, LoadingOutlined } from "@ant-design/icons";
 
 export const ToastMessage = (() => {
@@ -13,7 +14,7 @@ export const ToastMessage = (() => {
       loading: <LoadingOutlined style={{ color: "#595959" }} />,
     };
 
-    message.open({
+    globalMessage.api?.open({
       content: content,
       duration,
       icon: icons[type],

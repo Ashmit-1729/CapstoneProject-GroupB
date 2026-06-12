@@ -1,6 +1,13 @@
 export const authService = {
-    setSession: (sessionId: string): void => {
-        document.cookie = `sessionId=${sessionId}; path=/; SameSite=Lax`
+    setSession: (sessionId: string, durationInDays?: number): void => {
+        let cookieString = `sessionId=${sessionId}; path=/; SameSite=Lax`;
+
+        if (durationInDays) {
+            const maxAgeSeconds = durationInDays * 24 * 60 * 60;
+            cookieString += `; max-age=${maxAgeSeconds}`;
+        }
+
+        document.cookie = cookieString;
     },
     getSessionToken: (): string | null => {
         const match = document.cookie.match(new RegExp('(^|;| )sessionId=([^;]+)'));

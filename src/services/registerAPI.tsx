@@ -1,4 +1,4 @@
-import { useInternalMessage } from "antd/es/message/useMessage";
+import CryptoJS from "crypto-js";
 import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
@@ -28,14 +28,23 @@ type FormFields = {
 //   user_unique_id: string;
 // }
 
-export const registerAPI= async (formData: FormFields) => {
-    try {
-      const response = await apiClient("post", Endpoints.SIGN_UP, formData);
+const SECRET_KEY = process.env.REACT_APP_PASSWORD_SECRET_KEY;
 
-      return response.data;
-    } catch (error) {
-      console.error(error);
-      throw new Error('Error fetching summary');
-    }
+if (!SECRET_KEY) {
+    throw new Error("REACT_APP_PASSWORD_SECRET_KEY is not defined in environment variables");
+}
+export const registerAPI = async (formData: FormFields) => {
+  try {
+    const encryptedPassword = CryptoJS.AES.encrypt(
+      formData.user_password || "",
+      SECRET_KEY
+    ).toString();
+    formData.user_password = encryptedPassword;
+    const response = await apiClient("post", Endpoints.SIGN_UP, formData);
+
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw new Error('Error fetching summary');
   }
-  
+}

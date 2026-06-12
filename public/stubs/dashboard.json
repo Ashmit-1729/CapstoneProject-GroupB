@@ -1,0 +1,34 @@
+{
+    "success": true,
+    "dashboardSummary": {
+        "totalOrders": 1250,
+        "completed": 850,
+        "pending": 230,
+        "inProgress": 170
+    },
+    "topAssets": [
+        {
+            "name": "Generator A",
+            "efficiency": "95%"
+        },
+        {
+            "name": "Pump B",
+            "efficiency": "95%"
+        },
+        {
+            "name": "Motor C",
+            "efficiency": "91%"
+        }
+    ],
+    "recentActivity": [
+        "Pump A maintenance completed",
+        "Motor B inspection scheduled",
+        "Generator service in progress",
+        "New maintenance request created"
+    ],
+    "systemAlerts": [
+        "Critical vibration detected in Motor C",
+        "Pending inspection for Generator A",
+        "Pump B maintenance completed successfully"
+    ]
+}

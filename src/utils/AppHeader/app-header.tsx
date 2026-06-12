@@ -1,20 +1,18 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./app-header.css";
 import {
   UserOutlined,
-  BellOutlined,
   MenuOutlined,
-  OpenAIOutlined,
 } from "@ant-design/icons";
 import { Header } from "antd/es/layout/layout";
-import { Button, Switch } from "antd";
-import { useTheme } from "../../../src/theme/antdTheme";
+import { Button, Flex } from "antd";
+// import { useTheme } from "../../../src/theme/antdTheme";
 import { Avatar } from "antd";
 import { useAppContext } from "src/context/appContext";
 import CustomPopover from "src/asserts/UI_components/PooverComponent/popver.styled";
 import { Logout } from "src/services/logoutAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
 
 
 // TODO: Required?
@@ -41,14 +39,14 @@ export const device = {
 // }));
 
 const AppHeader = (props: any) => {
-  const { toggleTheme } = useTheme();
+  // const { toggleTheme } = useTheme();
   const { setOpenMobileMenu, openMobileMenu } = props;
   const { userDetails, isMobile, setOpenProfile, setUserDetails } = useAppContext();
 
   const ProfilePopoverContent = () => {
     const navigate = useNavigate();
 
-    const onLogoutClick = async() => {
+    const onLogoutClick = async () => {
       const result: boolean = await Logout();
       if (result === true) {
         navigate("/")
@@ -58,27 +56,28 @@ const AppHeader = (props: any) => {
         ToastMessage.error("Couldn't log out!")
       }
     }
+    const onEditClick = async () => {
+        navigate("/profile")
+    }
 
     return (
       <div style={{ padding: "8px" }}>
-        <p>
-          For more profile details,{" "}
-          <a href="/profile" style={{ textDecoration: "underline" }}>
-            click here
-          </a>
-          .
-        </p>
-        <div
-          style={{
-            borderTop: "1px solid #f0f0f0",
-            marginTop: "8px",
-            paddingTop: "8px",
-          }}
-        >
-          <Button type="primary" onClick={onLogoutClick}>
-            Logout
-          </Button>
-        </div>
+        <Flex vertical align="center" justify="center" gap="large">
+          <StyledAvatar
+            size={80}
+            src={userDetails?.img}
+            icon={<UserOutlined />}
+            customMarginBottom={16}
+          />
+          <Flex align="center" justify="center" gap="small">
+            <Button  type="primary" onClick={onEditClick}>
+              Edit Profile
+            </Button>
+            <Button danger type="primary" onClick={onLogoutClick}>
+              Logout
+            </Button>
+          </Flex>
+        </Flex>
       </div>
     );
   };
@@ -86,11 +85,7 @@ const AppHeader = (props: any) => {
   return (
     <>
       <Header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
+        className="app-header"
       >
         <div className="demo-logo">
           {isMobile && (
