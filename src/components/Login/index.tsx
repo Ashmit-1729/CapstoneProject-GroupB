@@ -168,6 +168,7 @@ export default function LoginPage() {
             preview={false}
           />
         <StyledCard
+          customMaxWidth={700}
           customWidth={400}
           customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
           customBorderRadius={8}
