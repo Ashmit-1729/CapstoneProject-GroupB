@@ -6,7 +6,6 @@ import {
   List,
   Row,
   Col,
-  Flex,
   Spin,
 } from "antd";
 
@@ -45,6 +44,7 @@ import {
 } from "./Dashboard.styled";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import { useNavigate } from "react-router";
 
 const { Title, Text } = Typography;
 
@@ -88,6 +88,7 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
 
 const Dashboard: React.FC = () => {
 
+  const navigate = useNavigate();
   const [dashboardTitle, setDashboardTitle] = useState("");
   const [loading, setLoading] = useState<boolean>(true);
   const [dashboardData, setDashboardData] =
@@ -100,8 +101,8 @@ const Dashboard: React.FC = () => {
     useState<string[]>([]);
 
   const [systemAlerts, setSystemAlerts] =
-    useState<string[]>([]);
-
+  useState<string[]>([]);
+  
   useEffect(() => {
     setDashboardTitle("Maintenance Dashboard");
 
@@ -109,11 +110,11 @@ const Dashboard: React.FC = () => {
       const cacheKey = "dashboard_data";
       const cacheTimeKey = "dashboard_data_timestamp";
       const CACHE_EXPIRATION_MS = 1000 * 60 * 60;
-
+      
       const cachedData = localStorage.getItem(cacheKey);
       const cachedTime = localStorage.getItem(cacheTimeKey);
       const now = Date.now();
-
+      
       if (cachedData && cachedTime && (now - parseInt(cachedTime, 10) < CACHE_EXPIRATION_MS)) {
         const parsedData = JSON.parse(cachedData);
         setDashboardData(parsedData.dashboardSummary);
@@ -122,11 +123,11 @@ const Dashboard: React.FC = () => {
         setSystemAlerts(parsedData.systemAlerts);
         setLoading(false);
       }
-
-
+      
+      
       try {
         const response = await getDashboardAPI();
-
+        
         if (response) {
           const { dashboardSummary, topAssets, recentActivity, systemAlerts } = response;
 
@@ -233,20 +234,16 @@ const Dashboard: React.FC = () => {
                 gap={12}
               >
 
-                <ActionButton type="primary">
-                  Create Order
+                <ActionButton type="primary" onClick={() => navigate("/maintenance-orders")}>
+                  Check Orders
                 </ActionButton>
 
-                <ActionButton type="primary">
-                  View Reports
+                <ActionButton type="primary" onClick={() => navigate("/requests")}>
+                  Check Reports
                 </ActionButton>
 
-                <ActionButton type="primary">
-                  Assign Technician
-                </ActionButton>
-
-                <ActionButton type="primary">
-                  Schedule Maintenance
+                <ActionButton type="primary" onClick={() => navigate("/work-instructions")}>
+                  Get Instructions
                 </ActionButton>
 
               </QuickActionsFlex>

@@ -4,10 +4,11 @@ import { SelectProps } from "antd/es/select";
 
 interface CustomSelectProps extends SelectProps {
     customWidth?: string | number;
+    customMaxWidth?: string | number;
     customHeight?: string | number;
 }
 
-const customProps = ["customWidth", "customHeight"];
+const customProps = ["customWidth", "customHeight", "customMinWidth"];
 
 const StyledSelectComponent = styled(Select).withConfig({
     shouldForwardProp: (prop) => !customProps.includes(prop),
@@ -25,6 +26,7 @@ const StyledSelectComponent = styled(Select).withConfig({
                 ? `${props.customHeight}px`
                 : props.customHeight
             : "auto"};
+   max-width: ${(props) => props.customMaxWidth ? `${props.customMaxWidth}px` : '100%'};
 `;
 
 export const StyledSelect = (props: CustomSelectProps) => (<StyledSelectComponent {...props} />);

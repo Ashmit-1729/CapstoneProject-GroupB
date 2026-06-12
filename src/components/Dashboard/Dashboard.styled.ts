@@ -4,7 +4,6 @@ import {
     Flex,
     Typography,
     Card,
-    List,
     Alert,
     Row,
 } from "antd";
@@ -109,13 +108,17 @@ export const OrdersOverviewCard = styled(SectionCard)`
 export const OrdersChartContainer = styled.div`
   display: flex;
   align-items: flex-end;
-  justify-content: space-around;
+  justify-content: center;
   height: 220px;
   margin-top: 20px;
 `;
 
 export const ChartColumn = styled.div`
   text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `;
 
 export const CompletedBar = styled.div`
@@ -142,6 +145,7 @@ export const ChartLabel = styled(Typography.Text)`
   color: #000000 !important;
   margin-top: 10px;
   display: block;
+  white-space: nowrap;
 `;
 
 export const MaintenanceProgressCard = styled(Card)`
