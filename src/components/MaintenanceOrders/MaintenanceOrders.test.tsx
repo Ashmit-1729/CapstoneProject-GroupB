@@ -1,12 +1,12 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import MaintenanceOrders from "./index";
-import { mockOrders } from "../../stubs/maintenanceOrders";
+import * as ordersAPI from "src/services/getOrdersAPI";
 
-// Mock Row/Col to avoid responsiveObserver issues
+jest.mock("src/services/getOrdersAPI");
+
 jest.mock("antd", () => {
   const actual = jest.requireActual("antd");
-
   return {
     ...actual,
     Row: ({ children }: any) => <div>{children}</div>,
@@ -15,62 +15,43 @@ jest.mock("antd", () => {
 });
 
 describe("MaintenanceOrders Component", () => {
-  test("should render page title", () => {
-    render(<MaintenanceOrders />);
+  const mockOrdersData = [
+    { id: "ORD-001", asset: "Engine A", part: "Fan Blade", issue: "Crack", priority: "High", status: "Open" },
+  ];
 
-    expect(
-      screen.getByText("Maintenance Orders")
-    ).toBeInTheDocument();
+  beforeEach(() => {
+    (ordersAPI.getOrdersAPI as jest.Mock).mockResolvedValue(mockOrdersData);
+    sessionStorage.clear();
   });
 
-  test("should render all maintenance orders initially", () => {
+  test("should render page title", async () => {
+    render(<MaintenanceOrders />);
+    const title = await screen.findByText("Maintenance Orders");
+    expect(title).toBeInTheDocument();
+  });
+
+  test("should render orders after loading", async () => {
     render(<MaintenanceOrders />);
 
-    mockOrders.forEach((order) => {
-      expect(screen.getByText(order.asset)).toBeInTheDocument();
-      expect(
-        screen.getByText(new RegExp(order.id))
-      ).toBeInTheDocument();
+    const asset = await screen.findByText("Engine A");
+    expect(asset).toBeInTheDocument();
+    expect(screen.getByText(/ORD-001/i)).toBeInTheDocument();
+  });
+
+  test("should display order details after loading", async () => {
+    render(<MaintenanceOrders />);
+
+    expect(await screen.findByText(/Fan Blade/i)).toBeInTheDocument();
+    expect(screen.getByText(/Crack/i)).toBeInTheDocument();
+    expect(screen.getByText(/High/i)).toBeInTheDocument();
+  });
+
+  test("should render correct number of cards after loading", async () => {
+    render(<MaintenanceOrders />);
+
+    await waitFor(() => {
+      const cards = screen.getAllByLabelText(/Maintenance order .* for/i);
+      expect(cards.length).toBe(mockOrdersData.length);
     });
-  });
-
-//   test("should render filter dropdown", () => {
-//     render(<MaintenanceOrders />);
-
-//     expect(
-//       screen.getByLabelText("Filter maintenance orders by status")
-//     ).toBeInTheDocument();
-//   });
-
-  test("should display order details", () => {
-    render(<MaintenanceOrders />);
-
-    const firstOrder = mockOrders[0];
-
-    expect(
-      screen.getByText(new RegExp(firstOrder.part))
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByText(new RegExp(firstOrder.issue))
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByText(firstOrder.priority)
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByText(firstOrder.status)
-    ).toBeInTheDocument();
-  });
-
-  test("should render maintenance order cards", () => {
-    render(<MaintenanceOrders />);
-
-    const cards = screen.getAllByLabelText(
-      /Maintenance order .* for/i
-    );
-
-    expect(cards.length).toBe(mockOrders.length);
   });
 });

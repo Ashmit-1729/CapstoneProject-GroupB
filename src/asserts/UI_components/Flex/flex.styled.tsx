@@ -6,6 +6,7 @@ interface CustomFlexProps extends React.ComponentProps<typeof Flex> {
   customMarginTop?: number | string;
   customPadding?: string;
   customWidth?: string | number;
+  customHeight?: string | number;
 }
 
 const customProps = [
@@ -13,11 +14,12 @@ const customProps = [
   "customMarginTop",
   "customPadding",
   "customWidth",
+  "customHeight",
 ];
 
 const StyledFlexComponent = styled(Flex).withConfig({
   shouldForwardProp: (prop) => !customProps.includes(prop),
-})<CustomFlexProps>`
+}) <CustomFlexProps>`
   margin-bottom: ${(props) =>
     props.customMarginBottom
       ? typeof props.customMarginBottom === "number"
@@ -39,6 +41,12 @@ const StyledFlexComponent = styled(Flex).withConfig({
       ? typeof props.customWidth === "number"
         ? `${props.customWidth}px`
         : props.customWidth
+      : "auto"};
+  height: ${(props) =>
+    props.customHeight
+      ? typeof props.customHeight === "number"
+        ? `${props.customHeight}px`
+        : props.customHeight
       : "auto"};
 `;
 

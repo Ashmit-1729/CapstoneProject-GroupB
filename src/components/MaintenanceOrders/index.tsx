@@ -1,7 +1,5 @@
-import React, { useState } from "react";
-import { Card, Tag, Typography, Select, Row, Col } from "antd";
-import { MaintenanceOrder } from "../../interfaces/maintenanceOrderInterface";
-import { mockOrders } from "../../stubs/maintenanceOrders";
+import React, { useEffect, useState } from "react";
+import { Card, Tag, Typography, Select, Row, Col, Flex, Spin } from "antd";
 import { useAppContext } from "../../context/appContext";
 import {
   OrdersContainer,
@@ -9,9 +7,20 @@ import {
   StyledCard,
 } from "./MaintenanceOrders.styled";
 import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
+import { getOrdersAPI } from "src/services/getOrdersAPI";
+import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 
 const { Title } = Typography;
 const { Option } = Select;
+
+export interface MaintenanceOrder {
+  id: string;
+  asset: string;
+  part: string;
+  issue: string;
+  priority: "Low" | "Medium" | "High";
+  status: "Open" | "In Progress" | "Completed";
+}
 
 const getPriorityTag = (
   priority: MaintenanceOrder["priority"]
@@ -40,9 +49,8 @@ const MaintenanceOrders: React.FC = () => {
   const isAdmin: boolean = true;
 
   const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
-
-  const [orders, setOrders] = useState<MaintenanceOrder[]>(mockOrders);
-
+  const [loading, setLoading] = useState<boolean>(true);
+  const [orders, setOrders] = useState<MaintenanceOrder[]>([]);
   const filteredOrders: MaintenanceOrder[] = statusFilter
     ? orders.filter((order) => order.status === statusFilter)
     : orders;
@@ -58,7 +66,39 @@ const MaintenanceOrders: React.FC = () => {
     );
   };
 
-  return (
+  useEffect(() => {
+    const loadOrders = async () => {
+      const cacheKey = "maintenance_orders";
+      const cacheTimeKey = "maintenance_orders_timestamp";
+      const CACHE_EXPIRATION_MS = 1000 * 60 * 60;
+
+      const cachedData = sessionStorage.getItem(cacheKey);
+      const cachedTime = sessionStorage.getItem(cacheTimeKey);
+      const now = Date.now();
+
+      if (cachedData && cachedTime && (now - parseInt(cachedTime, 10) < CACHE_EXPIRATION_MS)) {
+        setOrders(JSON.parse(cachedData));
+        setLoading(false);
+      } else {
+        try {
+          const data = await getOrdersAPI();
+          setOrders(data);
+          sessionStorage.setItem(cacheKey, JSON.stringify(data));
+          sessionStorage.setItem(cacheTimeKey, now.toString());
+        } catch (error) {
+          ToastMessage.error("Failed to fetch orders");
+        } finally {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadOrders();
+  }, []);
+
+  return loading ? <Flex justify="center" align="center">
+            <Spin size="large" />
+          </Flex>: (
     <OrdersContainer>
       <Title level={3}>Maintenance Orders</Title>
       <FilterWrapper>
@@ -77,7 +117,7 @@ const MaintenanceOrders: React.FC = () => {
           <Option value="Completed">Completed</Option>
         </StyledSelect>
       </FilterWrapper>
-
+      {orders && orders.length > 0 ?
       <Row gutter={[24, 24]}>
         {filteredOrders.map((order) => (
           <Col xs={24} sm={12} md={8} lg={6} key={order.id}>
@@ -115,7 +155,7 @@ const MaintenanceOrders: React.FC = () => {
             </StyledCard>
           </Col>
         ))}
-      </Row>
+      </Row> : <>No Content Found</>}
     </OrdersContainer>
   );
 };

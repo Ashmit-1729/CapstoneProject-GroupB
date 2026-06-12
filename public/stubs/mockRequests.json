@@ -1,0 +1,23 @@
+[
+  {
+    "key": "1",
+    "partName": "Compressor",
+    "quantity": 2,
+    "status": "Pending",
+    "requestedOn": "2025-04-28"
+  },
+  {
+    "key": "2",
+    "partName": "Fan Blade",
+    "quantity": 1,
+    "status": "Approved",
+    "requestedOn": "2025-04-25"
+  },
+  {
+    "key": "3",
+    "partName": "Exhaust Nozzle",
+    "quantity": 3,
+    "status": "Delivered",
+    "requestedOn": "2025-04-20"
+  }
+]
