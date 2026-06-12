@@ -167,7 +167,7 @@ export const Profile = () => {
         errors.user_dob = "You must be at least 13 years old.";
       }
     }
-    console.log("Validation Dayjs?", dayjs.isDayjs(values.user_dob));
+  
 
     // Bio Validation
     if (values.user_bio) {
@@ -207,15 +207,12 @@ export const Profile = () => {
     },
   });
 
-  console.log("Errors:", formik.errors);
+
 
   useEffect(() => {
     // Pre-fill form with user data when the component mounts
     if (userDetails) {
-      console.log(userDetails);
-      console.log("DOB Value:", formik.values.user_dob);
-      console.log("DOB Type:", typeof formik.values.user_dob);
-      console.log("Is Dayjs:", dayjs.isDayjs(formik.values.user_dob));
+
       form.setFieldsValue({
         ...userDetails,
       });

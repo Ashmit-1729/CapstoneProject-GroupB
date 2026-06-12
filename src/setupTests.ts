@@ -4,7 +4,6 @@
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
 
-console.log("SETUP TESTS LOADED");
 
 window.matchMedia = jest.fn().mockImplementation((query) => ({
   matches: false,

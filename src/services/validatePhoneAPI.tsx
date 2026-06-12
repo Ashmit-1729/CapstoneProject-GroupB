@@ -2,7 +2,6 @@ import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
 export const validatePhone = async (phone: string) => {
-    console.log("Checking phone:", phone);
 
     if (phone == "0000000") {
       return {

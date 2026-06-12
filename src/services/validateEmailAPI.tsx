@@ -2,7 +2,6 @@ import { apiClient } from "src/api/apiClient";
 import Endpoints from "src/api/endpoints";
 
 export const validateEmailAPI = async (email: string) => {
-    console.log("Checking email:", email);
     if (email == "exists@exists.com") {
       return {
         success: true,

@@ -83,7 +83,6 @@ export default function LoginPage() {
           JSON.stringify(summaryResponse.userSummary)
         );
 
-        console.log("User Summary:", summaryResponse.userSummary);
 
         navigate("/");
       } else {
