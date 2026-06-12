@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Card, Tag, Typography, Select, Row, Col, Flex, Spin } from "antd";
-import { useAppContext } from "../../context/appContext";
 import {
   OrdersContainer,
   FilterWrapper,
@@ -45,7 +44,6 @@ const getStatusTag = (
 };
 
 const MaintenanceOrders: React.FC = () => {
-  const { userDetails } = useAppContext();
   const isAdmin: boolean = true;
 
   const [statusFilter, setStatusFilter] = useState<MaintenanceOrder["status"] | undefined>(undefined);
