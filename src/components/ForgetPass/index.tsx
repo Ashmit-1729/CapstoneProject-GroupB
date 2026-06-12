@@ -116,11 +116,7 @@ export default function ForgetPage() {
             customPadding="20px"
             borderRadius="20px"
             preview={false}
-          /><StyledCard
-            customWidth={400}
-            customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
-            customBorderRadius={8}
-          >
+          /><StyledCard customWidth="100%" customMaxWidth={400} customBoxShadow="0 4px 12px rgba(0,0,0,0.05)" customBorderRadius={8}>
             <StyledFlex vertical align="center" customMarginBottom={24}>
               <StyledTypography.Title level={3} customMargin={0}>Let's Change Your Password</StyledTypography.Title>
 

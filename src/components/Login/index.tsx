@@ -167,87 +167,83 @@ export default function LoginPage() {
             src={"/icons/deloittelogo.svg"}
             alt="Deloitte Logo"
             width={"250px"}
-            backgroundColor = '#001529'
+            backgroundColor='#001529'
             customPadding="20px"
-            borderRadius= "20px"
+            borderRadius="20px"
             preview={false}
           />
-        <StyledCard
-          customWidth={400}
-          customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
-          customBorderRadius={8}
-        >
-          <StyledFlex vertical align="center" customMarginBottom={24}>
-            <StyledTypography.Title level={3} customMargin={0}>
-              Welcome Back
-            </StyledTypography.Title>
-            <Text type="secondary">
-              Please enter your details to sign in.
-            </Text>
-          </StyledFlex>
+          <StyledCard customWidth="100%" customMaxWidth={400} customBoxShadow="0 4px 12px rgba(0,0,0,0.05)" customBorderRadius={8}>
+            <StyledFlex vertical align="center" customMarginBottom={24}>
+              <StyledTypography.Title level={3} customMargin={0}>
+                Welcome Back
+              </StyledTypography.Title>
+              <Text type="secondary">
+                Please enter your details to sign in.
+              </Text>
+            </StyledFlex>
 
-          <form onSubmit={formik.handleSubmit}>
-            <Form component={false} layout="vertical" autoComplete="off">
-              <Form.Item {...getValidationProps("user_unique_id")}>
-                <StyledInput
-                  {...formik.getFieldProps("user_unique_id")}
-                  customHeight="50px"
-                  prefix={
-                    <StyledIconWrapper color="grey" marginright={8}>
-                      <UserOutlined />
-                    </StyledIconWrapper>
-                  }
-                  placeholder="Username"
-                />
-              </Form.Item>
-              <Form.Item {...getValidationProps("user_password")}>
-                <StyledInput.Password
-                  {...formik.getFieldProps("user_password")}
-                  customHeight="50px"
-                  prefix={
-                    <StyledIconWrapper color="grey" marginright={8}>
-                      <KeyOutlined />
-                    </StyledIconWrapper>
-                  }
-                  placeholder="Password"
-                />
-              </Form.Item>
-
-              <StyledFlex justify="space-between" align="center" customMarginBottom={24}>
-                <Form.Item name="remember" valuePropName="checked" noStyle>
-                  <Checkbox>Remember me</Checkbox>
+            <form onSubmit={formik.handleSubmit}>
+              <Form component={false} layout="vertical" autoComplete="off">
+                <Form.Item {...getValidationProps("user_unique_id")}>
+                  <StyledInput
+                    {...formik.getFieldProps("user_unique_id")}
+                    customHeight="50px"
+                    prefix={
+                      <StyledIconWrapper color="grey" marginright={8}>
+                        <UserOutlined />
+                      </StyledIconWrapper>
+                    }
+                    placeholder="Username"
+                  />
+                </Form.Item>
+                <Form.Item {...getValidationProps("user_password")}>
+                  <StyledInput.Password
+                    {...formik.getFieldProps("user_password")}
+                    customHeight="50px"
+                    prefix={
+                      <StyledIconWrapper color="grey" marginright={8}>
+                        <KeyOutlined />
+                      </StyledIconWrapper>
+                    }
+                    placeholder="Password"
+                  />
                 </Form.Item>
 
-                <StyledButton
-                  type="link"
-                  onClick={() => setIsForgotModalOpen(true)}
-                  width="auto"
-                >
-                  Forgot password?
-                </StyledButton>
-              </StyledFlex>
+                <StyledFlex justify="space-between" align="center" customMarginBottom={24}>
+                  <Form.Item name="remember" valuePropName="checked" noStyle>
+                    <Checkbox>Remember me</Checkbox>
+                  </Form.Item>
 
-              <StyledFormItem customMarginBottom={0}>
-                <StyledButton type="primary" htmlType="submit" size="large">
-                  Sign In
-                </StyledButton>
-              </StyledFormItem>
-            </Form>
-          </form>
+                  <StyledButton
+                    type="link"
+                    onClick={() => setIsForgotModalOpen(true)}
+                    width="auto"
+                  >
+                    Forgot password?
+                  </StyledButton>
+                </StyledFlex>
 
-          <StyledDivider plain customTextColor="grey" customBorderColor="black">
-            or
-          </StyledDivider>
+                <StyledFormItem customMarginBottom={0}>
+                  <StyledButton type="primary" htmlType="submit" size="large">
+                    Sign In
+                  </StyledButton>
+                </StyledFormItem>
+              </Form>
+            </form>
 
-          <Button
-            type="default"
-            block
-            size="large"
-            onClick={() => navigate("/register")}
-          >
-            Not a user? Sign up
-          </Button>
-        </StyledCard>
+            <StyledDivider plain customTextColor="grey" customBorderColor="black">
+              or
+            </StyledDivider>
+
+            <Button
+              type="default"
+              block
+              size="large"
+              onClick={() => navigate("/register")}
+            >
+              Not a user? Sign up
+            </Button>
+          </StyledCard>
         </Flex>
       )}
 
