@@ -54,19 +54,19 @@ test("should render password fields", () => {
 
   expect(
     screen.getByPlaceholderText(
-      "Enter current password"
+      "Enter Current Password"
     )
   ).toBeInTheDocument();
 
   expect(
     screen.getByPlaceholderText(
-      "Enter new password"
+      "Enter New Password"
     )
   ).toBeInTheDocument();
 
   expect(
     screen.getByPlaceholderText(
-      "Confirm new password"
+      "Confirm New Password"
     )
   ).toBeInTheDocument();
 });
