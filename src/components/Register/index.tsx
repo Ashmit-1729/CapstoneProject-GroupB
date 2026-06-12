@@ -570,7 +570,7 @@ export default function RegisterPage() {
                 type="default"
                 size="large"
                 customHeight="50px"
-                width="50%"
+                minWidth="50%"
                 onClick={() => navigate("/")}
               >
                 Already a user? Sign in
