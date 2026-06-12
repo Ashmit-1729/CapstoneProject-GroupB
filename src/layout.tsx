@@ -13,7 +13,7 @@ import {
   SolutionOutlined,
   ExceptionOutlined,
 } from "@ant-design/icons";
-import { Breadcrumb, Drawer, Flex, Image, Layout, Menu, Spin, theme, Typography } from "antd";
+import { Drawer, Flex, Layout, Menu, Spin, theme } from "antd";
 import AppHeader from "./utils/AppHeader/app-header";
 import { useAppContext } from "./context/appContext";
 import { UserSummary } from "./interfaces/summaryInterface";
@@ -22,10 +22,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ToastMessage } from "./asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { getSummaryAPI } from "./api";
 import { authService } from "./services/authService";
-import { StyledLogo } from "./asserts/UI_components/Logo/logo.styled";
 
 const { Content, Footer, Sider } = Layout;
-const { Text } = Typography
 
 interface AppLayoutProps {
   children: React.ReactNode;
