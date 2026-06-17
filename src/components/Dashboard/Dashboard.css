@@ -42,11 +42,13 @@
 }
 
 .summary-card-title {
-    color: #ffffff;
+    color: #ffffff !important;
+    margin-bottom: 0 !important;
 }
 
 .summary-card-value {
-    color: #ffffff;
+    color: #ffffff !important;
+    margin-bottom: 0 !important;
 }
 
 .quick-actions-card {

@@ -46,13 +46,13 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
 }) => {
   return (
     <div className="summary-card">
-      <h3 className="summary-card-title">
+      <Title level={5} className="summary-card-title">
         {title}
-      </h3>
+      </Title>
 
-      <h1 className="summary-card-value">
+      <Title level={2} className="summary-card-value">
         {value}
-      </h1>
+      </Title>
     </div>
   );
 };
