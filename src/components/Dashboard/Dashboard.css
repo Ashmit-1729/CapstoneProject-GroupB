@@ -1,0 +1,170 @@
+.dashboard-container {
+    padding: 32px;
+    background: #f6ffed;
+    min-height: 100vh;
+}
+
+
+
+
+
+
+
+.section-card {
+    background: #f6ffed;
+    color: #000000;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card {
+    background: #00b96b;
+    color: #ffffff;
+    padding: 16px;
+    border-radius: 20px;
+    flex: 1 1 180px;
+    min-width: 180px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.summary-card:hover {
+    box-shadow: 0 0 20px rgba(0, 185, 107, 0.35);
+}
+
+.summary-card-title {
+    color: #ffffff;
+}
+
+.summary-card-value {
+    color: #ffffff;
+}
+
+.quick-actions-card {
+    width: 100%;
+    height: auto;
+}
+
+.action-button {
+    height: 48px;
+    border-radius: 12px;
+    background: #00b96b;
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+}
+
+.quick-actions-flex {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recent-activity-card {
+
+    width: 100%;
+}
+
+
+
+.orders-overview-card {
+    width: 100%;
+}
+
+.orders-chart-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 220px;
+    margin-top: 20px;
+}
+
+.chart-column {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.completed-bar {
+    width: 60px;
+    height: 150px;
+    background: #00b96b;
+    border-radius: 10px 10px 0 0;
+}
+
+.pending-bar {
+    width: 60px;
+    height: 100px;
+    background: #33c98a;
+    border-radius: 10px 10px 0 0;
+}
+
+.progress-bar {
+    width: 60px;
+    height: 130px;
+    background: #66d9a9;
+    border-radius: 10px 10px 0 0;
+}
+
+.chart-label {
+    color: #000000;
+    margin-top: 10px;
+    display: block;
+    white-space: nowrap;
+}
+
+.maintenance-progress-card {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.progress-section {
+    margin-top: 20px;
+}
+
+
+
+.assets-card {
+    width: 100%;
+}
+
+.alerts-card {
+    flex: 1;
+}
+
+.asset-name {
+    color: #000000;
+}
+
+.asset-efficiency {
+    color: #00b96b;
+    font-weight: 600;
+}
+
+.styled-alert {
+    border-radius: 16px;
+}
+
+.dashboard-title {
+    color: #000000;
+}
+
+.dashboard-subtitle {
+    color: #000000;
+}
+
+.dashboard-row {
+    margin-top: 32px;
+}
