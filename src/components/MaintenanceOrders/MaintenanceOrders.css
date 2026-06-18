@@ -6,3 +6,29 @@
   max-width: 150px;
   width: 100%;
 }
+
+.orders-container {
+  padding: 24px;
+}
+
+.filter-wrapper {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-card {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-height: 180px;
+  transition: transform 0.2s ease;
+}
+
+.order-card:hover {
+  transform: scale(1.02);
+}
+
+.order-card p {
+  margin-bottom: 8px;
+}
