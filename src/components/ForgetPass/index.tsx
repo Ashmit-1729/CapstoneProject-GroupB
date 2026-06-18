@@ -1,4 +1,3 @@
-import { StyledForgetPage } from "./forgetPass.styled";
 import {
   Form,
   Input,
@@ -11,25 +10,14 @@ import {
 import { KeyOutlined, LockOutlined } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { useFormik } from "formik";
-import CryptoJS from "crypto-js";
-
-import { useAppContext } from "src/context/appContext";
-import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { useEffect, useState } from "react";
 import { authService } from "src/services/authService";
 import { changePassAPI } from "src/services/changePassAPI";
 import { validateConfirmPasswordField, validatePasswordField } from "src/utils/validators";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
-import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
-import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
-import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
-import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
-import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
+import "./ForgetPass.css";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 type FieldType = {
   user_newpassword?: string;
@@ -61,7 +49,7 @@ export default function ForgetPage() {
     }
     const sessionId = authService.getSessionToken();
     if (sessionId) {
-      navigate('/assets');
+      navigate('/');
     } else {
       setChecking(false);
     }
@@ -98,32 +86,23 @@ export default function ForgetPage() {
   })
 
   return (
-    <StyledForgetPage>
-      {(isChecking ? <Spin></Spin> :
+    <div className="forget-page">
+      {(isChecking ? <Spin aria-label="Checking session, please wait"></Spin> :
         <Flex vertical align="center" gap="large">
-          <StyledLogo
+          <img
             src={"/icons/deloittelogo.svg"}
             alt="Deloitte Logo"
-            width={"250px"}
-            backgroundColor='#001529'
-            customPadding="20px"
-            borderRadius="20px"
-            preview={false}
-          /><StyledCard
-            customWidth={400}
-            customMaxWidth={400}
-            customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
-            customBorderRadius={8}
-          >
-            <StyledFlex vertical align="center" customMarginBottom={24}>
-              <StyledTypography.Title level={3} customMargin={0}>Let's Change Your Password</StyledTypography.Title>
+            className="forget-page-logo"
+          /><Card className = "forget-page-card">
+            <Flex className="forget-page-header" vertical align="center">
+              <Typography.Title level={3} aria-label="Let's Change Your Password">Let's Change Your Password</Typography.Title>
 
               <Text type="secondary">
                 Please enter a new password to change to.
               </Text>
-            </StyledFlex>
+            </Flex>
 
-            <form onSubmit={formik.handleSubmit}>
+            <form onSubmit={formik.handleSubmit} aria-label="Reset password form">
               <Form
                 component={false}
                 layout="vertical"
@@ -133,12 +112,10 @@ export default function ForgetPage() {
                   validateStatus={formik.touched.user_newpassword && formik.errors.user_newpassword ? "error" : ""}
                   help={formik.touched.user_newpassword && formik.errors.user_newpassword}
                 >
-                  <StyledInput.Password
+                  <Input.Password
+                    className="forget-page-input"
                     {...formik.getFieldProps("user_newpassword")}
-                    customHeight="50px"
-                    prefix={<StyledIconWrapper color="grey" marginright={8}>
-                      <KeyOutlined />
-                    </StyledIconWrapper>}
+                    prefix={<KeyOutlined className="forget-page-icon" aria-hidden="true" />}
                     placeholder="New Password"
                   />
                 </Form.Item>
@@ -147,25 +124,23 @@ export default function ForgetPage() {
                   validateStatus={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword ? "error" : ""}
                   help={formik.touched.user_confirmpassword && formik.errors.user_confirmpassword}
                 >
-                  <StyledInput.Password
+                  <Input.Password
+                    className="forget-page-input"
                     {...formik.getFieldProps("user_confirmpassword")}
-                    customHeight="50px"
                     prefix={
-                      <StyledIconWrapper color="grey" marginright={8}>
-                        <LockOutlined />
-                      </StyledIconWrapper>
+                      <LockOutlined className="forget-page-icon" aria-hidden="true" />
                     }
                     placeholder="Confirm New Password"
                   />
                 </Form.Item>
-                <StyledFormItem customMarginBottom={0}>
-                  <StyledButton type="primary" htmlType="submit" size="large">
+                <Form.Item className="forget-page-submit">
+                  <Button className="full-width" type="primary" htmlType="submit" size="large">
                     Reset Password
-                  </StyledButton>
-                </StyledFormItem>
+                  </Button>
+                </Form.Item>
               </Form>
             </form>
-          </StyledCard> </Flex>)}
-    </StyledForgetPage>
+          </Card> </Flex>)}
+    </div>
   );
 }

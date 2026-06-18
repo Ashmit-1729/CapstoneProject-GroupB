@@ -17,7 +17,6 @@ jest.mock(
   })
 );
 
-
 jest.mock("antd", () => {
   const actual = jest.requireActual("antd");
 

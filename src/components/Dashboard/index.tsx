@@ -7,43 +7,15 @@ import {
   Row,
   Col,
   Spin,
+  Button,
+  Card,
+  Alert,
+  Flex,
 } from "antd";
 
-import {
-  DashboardContainer,
-  DashboardRow,
-
-  SummaryCardContainer,
-  SummaryCardTitle,
-  SummaryCardValue,
-
-  RecentActivityCard,
-
-
-  QuickActionsCard,
-  ActionButton,
-  QuickActionsFlex,
-
-  OrdersOverviewCard,
-  OrdersChartContainer,
-  ChartColumn,
-  CompletedBar,
-  PendingBar,
-  ProgressBar,
-  ChartLabel,
-  MaintenanceProgressCard,
-  ProgressSection,
-  AssetsCard,
-  AlertsCard,
-  AssetName,
-  AssetEfficiency,
-  StyledAlert,
-  DashboardTitle,
-  DashboardSubtitle,
-
-} from "./Dashboard.styled";
+import "./Dashboard.css";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 import { useNavigate } from "react-router";
 
 const { Title, Text } = Typography;
@@ -65,24 +37,24 @@ type TopAsset = {
 type SummaryCardProps = {
   title: string;
   value: number | undefined;
-  backgroundColor: string;
+
 };
 
 const SummaryCard: React.FC<SummaryCardProps> = ({
   title,
   value,
-  backgroundColor,
+
 }) => {
   return (
-    <SummaryCardContainer backgroundColor={backgroundColor}>
-      <SummaryCardTitle>
+    <div className="summary-card">
+      <Title level={5} className="summary-card-title">
         {title}
-      </SummaryCardTitle>
+      </Title>
 
-      <SummaryCardValue>
+      <Title level={2} className="summary-card-value">
         {value}
-      </SummaryCardValue>
-    </SummaryCardContainer>
+      </Title>
+    </div>
   );
 };
 
@@ -101,8 +73,8 @@ const Dashboard: React.FC = () => {
     useState<string[]>([]);
 
   const [systemAlerts, setSystemAlerts] =
-  useState<string[]>([]);
-  
+    useState<string[]>([]);
+
   useEffect(() => {
     setDashboardTitle("Maintenance Dashboard");
 
@@ -110,11 +82,11 @@ const Dashboard: React.FC = () => {
       const cacheKey = "dashboard_data";
       const cacheTimeKey = "dashboard_data_timestamp";
       const CACHE_EXPIRATION_MS = 1000 * 60 * 60;
-      
+
       const cachedData = localStorage.getItem(cacheKey);
       const cachedTime = localStorage.getItem(cacheTimeKey);
       const now = Date.now();
-      
+
       if (cachedData && cachedTime && (now - parseInt(cachedTime, 10) < CACHE_EXPIRATION_MS)) {
         const parsedData = JSON.parse(cachedData);
         setDashboardData(parsedData.dashboardSummary);
@@ -123,11 +95,11 @@ const Dashboard: React.FC = () => {
         setSystemAlerts(parsedData.systemAlerts);
         setLoading(false);
       }
-      
-      
+
+
       try {
         const response = await getDashboardAPI();
-        
+
         if (response) {
           const { dashboardSummary, topAssets, recentActivity, systemAlerts } = response;
 
@@ -148,251 +120,273 @@ const Dashboard: React.FC = () => {
 
     loadDashboard();
   }, []);
+  const completedPercentage = dashboardData?.totalOrders
+    ? Math.round((dashboardData.completed / dashboardData.totalOrders) * 100)
+    : 0;
+
+  const pendingPercentage = dashboardData?.totalOrders
+    ? Math.round((dashboardData.pending / dashboardData.totalOrders) * 100)
+    : 0;
+
   return (
-    <DashboardContainer>
-      {loading ? <StyledFlex justify="center" align="center" customHeight="100%">
-        <Spin size="large" />
-      </StyledFlex> : (<>
-        <DashboardTitle level={2}>
-          Welcome Back 👋
-        </DashboardTitle>
-
-        <DashboardSubtitle>
-          {dashboardTitle}
-        </DashboardSubtitle>
-
-        {/* Summary Cards */}
-        <Row gutter={[24, 24]}>
-
-          <Col xs={24} sm={12} lg={6}>
-            <SummaryCard
-              title="Total Orders"
-              value={dashboardData?.totalOrders}
-              backgroundColor="#00b96b"
-            />
-          </Col>
-
-          <Col xs={24} sm={12} lg={6}>
-            <SummaryCard
-              title="Completed"
-              value={dashboardData?.completed}
-              backgroundColor="#00b96b"
-            />
-          </Col>
-
-          <Col xs={24} sm={12} lg={6}>
-            <SummaryCard
-              title="Pending"
-              value={dashboardData?.pending}
-              backgroundColor="#00b96b"
-            />
-          </Col>
-
-          <Col xs={24} sm={12} lg={6}>
-            <SummaryCard
-              title="In Progress"
-              value={dashboardData?.inProgress}
-              backgroundColor="#00b96b"
-            />
-          </Col>
-
-        </Row>
-
-        {/* Bottom Section */}
-        <DashboardRow gutter={[24, 24]}>
-
-          {/* Recent Activity */}
-          <Col xs={24} md={24} lg={12}>
-            <RecentActivityCard>
-
-              <Title level={4}>
-                Recent Activity
-              </Title>
-
-              <List
-                dataSource={recentActivity}
-                renderItem={(activity) => (
-                  <List.Item>
-                    {activity}
-                  </List.Item>
-                )}
-              />
-
-            </RecentActivityCard>
-          </Col>
-
-          {/* Quick Actions */}
-          <Col xs={24} sm={12} lg={6}>
-            <QuickActionsCard>
-
-              <Title level={4}>
-                Quick Actions
-              </Title>
-
-              <QuickActionsFlex
-                vertical
-                gap={12}
-              >
-
-                <ActionButton type="primary" onClick={() => navigate("/maintenance-orders")}>
-                  Check Orders
-                </ActionButton>
-
-                <ActionButton type="primary" onClick={() => navigate("/requests")}>
-                  Check Reports
-                </ActionButton>
-
-                <ActionButton type="primary" onClick={() => navigate("/work-instructions")}>
-                  Get Instructions
-                </ActionButton>
-
-              </QuickActionsFlex>
-
-            </QuickActionsCard>
-          </Col>
-
-          <Col xs={24} sm={12} lg={6}>
-            <OrdersOverviewCard>
-
-              <Title level={4}>
-                Orders Overview
-              </Title>
-
-              <OrdersChartContainer>
-
-                <ChartColumn>
-
-                  <CompletedBar />
-
-                  <ChartLabel>
-                    Completed
-                  </ChartLabel>
-
-                </ChartColumn>
-
-                <ChartColumn>
-
-                  <PendingBar />
-
-                  <ChartLabel>
-                    Pending
-                  </ChartLabel>
-
-                </ChartColumn>
-
-                <ChartColumn>
-
-                  <ProgressBar />
-
-                  <ChartLabel>
-                    In Progress
-                  </ChartLabel>
-
-                </ChartColumn>
-
-              </OrdersChartContainer>
-
-            </OrdersOverviewCard>
-          </Col>
-        </DashboardRow>
-
-
-        {/* Maintenance Progress */}
-        <MaintenanceProgressCard>
-
-          <Title level={4}>
-            Maintenance Progress
+    <div className="dashboard-container">
+      {loading ? (
+        <Flex justify="center" align="center" className="full-height-flex">
+          <Spin size="large" />
+        </Flex>
+      ) : (
+        <>
+          <Title level={2} className="dashboard-title">
+            Welcome Back 👋
           </Title>
 
-          <ProgressSection>
+          <Text className="dashboard-subtitle">
+            {dashboardTitle}
+          </Text>
 
-            <Text>
-              Completed Orders
-            </Text>
+          {/* Summary Cards */}
+          <Row gutter={[24, 24]}>
 
-            <Progress
-              percent={70}
-              strokeColor="#00b96b"
-              showInfo={false}
-            />
+            <Col xs={24} sm={12} lg={6}>
+              <SummaryCard
+                title="Total Orders"
+                value={dashboardData?.totalOrders}
 
-          </ProgressSection>
+              />
+            </Col>
 
-          <ProgressSection>
+            <Col xs={24} sm={12} lg={6}>
+              <SummaryCard
+                title="Completed"
+                value={dashboardData?.completed}
 
-            <Text>
-              Pending Orders
-            </Text>
+              />
+            </Col>
 
-            <Progress
-              percent={40}
-              strokeColor="#00b96b"
-              showInfo={false}
-            />
+            <Col xs={24} sm={12} lg={6}>
+              <SummaryCard
+                title="Pending"
+                value={dashboardData?.pending}
 
-          </ProgressSection>
+              />
+            </Col>
 
-        </MaintenanceProgressCard>
+            <Col xs={24} sm={12} lg={6}>
+              <SummaryCard
+                title="In Progress"
+                value={dashboardData?.inProgress}
 
-        {/* Top Performing Assets + System Alerts */}
-        <Row gutter={[24, 24]}>
+              />
+            </Col>
 
-          <Col xs={24} lg={12}>
-            <AssetsCard>
+          </Row>
 
-              <Title level={4}>
-                Top Performing Assets
-              </Title>
+          {/* Bottom Section */}
+          <Row gutter={[24, 24]} className="dashboard-row">
 
-              <List
-                dataSource={topAssets}
-                renderItem={(asset) => (
-                  <List.Item>
+            {/* Recent Activity */}
+            <Col xs={24} md={24} lg={12}>
+              <div className="section-card recent-activity-card">
 
-                    <AssetName>
-                      {asset.name}
-                    </AssetName>
+                <Title level={4}>
+                  Recent Activity
+                </Title>
 
-                    <AssetEfficiency>
-                      {asset.efficiency} Efficiency
-                    </AssetEfficiency>
+                <List
+                  dataSource={recentActivity}
+                  renderItem={(activity) => (
+                    <List.Item>
+                      {activity}
+                    </List.Item>
+                  )}
+                />
 
-                  </List.Item>
-                )}
+              </div>
+            </Col>
+
+            {/* Quick Actions */}
+            <Col xs={24} sm={12} lg={6}>
+              <div className="section-card quick-actions-card">
+
+                <Title level={4}>
+                  Quick Actions
+                </Title>
+
+                <div className="quick-actions-flex">
+
+                  <Button
+                    className="action-button"
+                    type="primary"
+                    onClick={() => navigate("/maintenance-orders")}
+                  >
+                    Check Orders
+                  </Button>
+
+                  <Button
+                    className="action-button"
+                    type="primary"
+                    onClick={() => navigate("/requests")}
+                  >
+                    Check Reports
+                  </Button>
+
+                  <Button
+                    className="action-button"
+                    type="primary"
+                    onClick={() => navigate("/work-instructions")}
+                  >
+                    Get Instructions
+                  </Button>
+
+                </div>
+
+              </div>
+            </Col>
+
+            <Col xs={24} sm={12} lg={6}>
+              <div className="section-card orders-overview-card">
+
+                <Title level={4}>
+                  Orders Overview
+                </Title>
+
+                <div className="orders-chart-container">
+
+                  <div className="chart-column">
+
+                    <div className="completed-bar"></div>
+
+                    <Text className="chart-label">
+                      Completed
+                    </Text>
+
+                  </div>
+
+                  <div className="chart-column">
+
+                    <div className="pending-bar"></div>
+
+                    <Text className="chart-label">
+                      Pending
+                    </Text>
+
+                  </div>
+
+                  <div className="chart-column">
+
+                    <div className="progress-bar"></div>
+
+                    <Text className="chart-label">
+                      In Progress
+                    </Text>
+
+                  </div>
+
+                </div>
+
+              </div>
+            </Col>
+
+          </Row>
+
+          {/* Maintenance Progress */}
+          <Card className="maintenance-progress-card">
+
+            <Title level={4}>
+              Maintenance Progress
+            </Title>
+
+            <div className="progress-section">
+
+              <Text>
+                Completed Orders
+              </Text>
+
+              <Progress
+                percent={completedPercentage}
+                strokeColor="#00b96b"
+                showInfo={false}
               />
 
-            </AssetsCard>
-          </Col>
+            </div>
 
-          <Col xs={24} lg={12}>
-            <AlertsCard>
+            <div className="progress-section">
 
-              <Title level={4}>
-                System Alerts
-              </Title>
+              <Text>
+                Pending Orders
+              </Text>
 
-              <List
-                dataSource={systemAlerts}
-                renderItem={(alert) => (
-                  <List.Item>
-
-                    <StyledAlert
-                      message={alert}
-                      type="success"
-                      showIcon
-                    />
-
-                  </List.Item>
-                )}
+              <Progress
+                percent={pendingPercentage}
+                strokeColor="#00b96b"
+                showInfo={false}
               />
 
-            </AlertsCard>
-          </Col>
+            </div>
 
-        </Row>
+          </Card>
 
-      </>)}
-    </DashboardContainer>
+          {/* Top Performing Assets + System Alerts */}
+          <Row gutter={[24, 24]}>
+
+            <Col xs={24} lg={12}>
+              <Card className="assets-card">
+
+                <Title level={4}>
+                  Top Performing Assets
+                </Title>
+
+                <List
+                  dataSource={topAssets}
+                  renderItem={(asset) => (
+                    <List.Item>
+
+                      <Text className="asset-name">
+                        {asset.name}
+                      </Text>
+
+                      <Text className="asset-efficiency">
+                        {asset.efficiency} Efficiency
+                      </Text>
+
+                    </List.Item>
+                  )}
+                />
+
+              </Card>
+            </Col>
+
+            <Col xs={24} lg={12}>
+              <Card className="alerts-card">
+
+                <Title level={4}>
+                  System Alerts
+                </Title>
+
+                <List
+                  dataSource={systemAlerts}
+                  renderItem={(alert) => (
+                    <List.Item>
+
+                      <Alert
+                        className="styled-alert"
+                        message={alert}
+                        type="success"
+                        showIcon
+                      />
+
+                    </List.Item>
+                  )}
+                />
+
+              </Card>
+            </Col>
+
+          </Row>
+
+        </>)
+      }
+    </div >
   );
 };
 

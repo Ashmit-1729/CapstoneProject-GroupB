@@ -1,0 +1,240 @@
+/* MyRequests Page */
+.my-requests-page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.my-requests-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.my-requests-page .page-title {
+  margin: 0 !important;
+}
+
+.my-requests-page .filters-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.my-requests-page .filter-select {
+  width: 100%;
+  max-width: 280px;
+}
+
+.my-requests-page .request-card {
+  height: 100%;
+  transition: all 0.2s ease;
+}
+
+.my-requests-page .request-card:hover {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.my-requests-page .request-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.my-requests-page .view-details-btn {
+  padding-inline: 0;
+  align-self: flex-start;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .my-requests-page {
+    padding: 20px;
+  }
+
+  .my-requests-page .filter-select {
+    width: 240px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .my-requests-page {
+    padding: 16px;
+  }
+
+  .my-requests-page .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-requests-page .page-header .ant-btn {
+    width: 100%;
+  }
+
+  .my-requests-page .filters-container {
+    justify-content: stretch;
+  }
+
+  .my-requests-page .filter-select {
+    width: 100%;
+  }
+
+  .my-requests-page .request-details {
+    gap: 8px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .my-requests-page {
+    padding: 12px;
+  }
+
+  .my-requests-page .page-title {
+    text-align: center;
+  }
+
+  .my-requests-page .request-details {
+    font-size: 14px;
+  }
+
+  .my-requests-page .view-details-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+
+.my-requests-page .ant-input-number,
+.my-requests-page .ant-select,
+.my-requests-page .ant-picker {
+  width: 100%;
+}
+
+.my-requests-page .ant-modal-content {
+  max-width: 100%;
+}
+
+/* Request Card */
+.request-card-styled {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #c7c7c7;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.request-card-styled:hover {
+  border-color: #9ca3af;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+  transform: translateY(-2px);
+}
+
+.request-card-styled .ant-card-head {
+  padding: 0 20px;
+  min-height: 64px;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.request-card-styled .ant-card-head-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.request-card-styled .ant-card-body {
+  padding: 20px;
+  height: 100%;
+}
+
+.request-card-styled .ant-tag {
+  margin-right: 0;
+  font-weight: 500;
+}
+
+
+/* Visually hidden utility — hides from sight but keeps in
+   the accessibility tree for screen readers (WCAG 1.3.1) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Definition list — used for Quantity / Requested On pairs
+   inside cards and the details modal (WCAG 1.3.1) */
+.request-dl,
+.details-dl {
+  margin: 0;
+  padding: 0;
+}
+
+.request-dl-row,
+.details-dl-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.request-dl dt,
+.details-dl dt {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.request-dl dt::after,
+.details-dl dt::after {
+  content: ":";
+}
+
+.request-dl dd,
+.details-dl dd {
+  margin: 0;
+}
+
+/* Details modal dl spacing */
+.details-dl {
+  margin-bottom: 16px;
+}
+
+/* High-contrast focus ring — meets WCAG AAA 2.4.12 (Focus Appearance) */
+*:focus-visible {
+  outline: 3px solid #0057b8;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Ant Design overrides: ensure focus rings aren't stripped on buttons / inputs */
+.ant-btn:focus-visible,
+.ant-select-selector:focus-visible,
+.ant-input:focus-visible {
+  outline: 3px solid #0057b8 !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+.empty-state-wrapper {
+  text-align: center;
+  padding: 40px;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+.description-paragraph {
+  white-space: pre-line;
+  margin: 8px;
+}

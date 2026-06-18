@@ -1,0 +1,19 @@
+.upload-modal-wrapper {
+  width: 100%;
+}
+
+.upload-modal-avatar {
+  margin-bottom: 16px;
+}
+
+.upload-modal-tabs {
+  width: 100%;
+}
+
+.upload-tab-content {
+  padding: 16px 0;
+}
+
+.url-tab-content {
+  padding: 16px 0;
+}

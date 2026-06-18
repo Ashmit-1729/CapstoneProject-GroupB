@@ -14,3 +14,7 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.profile-avatar {
+  margin-bottom: 16px;
+}

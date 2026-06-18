@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Card, Tag, Typography, Select, Row, Col, Flex, Spin } from "antd";
-import {
-  OrdersContainer,
-  FilterWrapper,
-  StyledCard,
-} from "./MaintenanceOrders.styled";
-import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
 import { getOrdersAPI } from "src/services/getOrdersAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import "./MaintenanceOrders.css"
 
 const { Title } = Typography;
 const { Option } = Select;
@@ -95,66 +90,66 @@ const MaintenanceOrders: React.FC = () => {
   }, []);
 
   return loading ? <Flex justify="center" align="center">
-            <Spin size="large" />
-          </Flex>: (
-    <OrdersContainer>
+    <Spin size="large" />
+  </Flex> : (
+    <div className="orders-container" aria-labelledby="maintenance-title">
       <Title level={3}>Maintenance Orders</Title>
-      <FilterWrapper>
+      <div className="filter-wrapper">
         <span>Filter by Status:</span>
-        <StyledSelect
+        <Select
           placeholder="All"
-          allowClear
-          customWidth={200}
-          onChange={(value: MaintenanceOrder["status"] | undefined) =>
-            setStatusFilter(value)
-          }
-          aria-label="Filter maintenance orders by status"
+      allowClear
+      className="filter-select"
+      onChange={(value: MaintenanceOrder["status"] | undefined) =>
+        setStatusFilter(value)
+      }
+      aria-label="Filter maintenance orders by status"
         >
-          <Option value="Open">Open</Option>
-          <Option value="In Progress">In Progress</Option>
-          <Option value="Completed">Completed</Option>
-        </StyledSelect>
-      </FilterWrapper>
-      {orders && orders.length > 0 ?
-      <Row gutter={[24, 24]}>
-        {filteredOrders.map((order) => (
-          <Col xs={24} sm={12} md={8} lg={6} key={order.id}>
-            <StyledCard>
-              <Card
-                title={order.asset}
-                bordered={false}
-                hoverable
-                aria-label={`Maintenance order ${order.id} for ${order.asset}`}
-              >
-                <p><strong>Order ID:</strong> {order.id}</p>
-                <p><strong>Part:</strong> {order.part}</p>
-                <p><strong>Issue:</strong> {order.issue}</p>
-                <p><strong>Priority:</strong> {getPriorityTag(order.priority)}</p>
-                <p>
-                  <strong>Status: </strong>
-                  {isAdmin ? (
-                    <StyledSelect
-                      value={order.status}
-                      customMaxWidth={150}
-                      onChange={(value: MaintenanceOrder["status"]) =>
-                        handleStatusChange(order.id, value)
-                      }
-                      aria-label={`Change status for order ${order.id}`}
-                    >
-                      <Option value="Open">Open</Option>
-                      <Option value="In Progress">In Progress</Option>
-                      <Option value="Completed">Completed</Option>
-                    </StyledSelect>
-                  ) : (
-                    getStatusTag(order.status)
-                  )}
-                </p>
-              </Card>
-            </StyledCard>
-          </Col>
-        ))}
-      </Row> : <>No Content Found</>}
-    </OrdersContainer>
+      <Option value="Open">Open</Option>
+      <Option value="In Progress">In Progress</Option>
+      <Option value="Completed">Completed</Option>
+    </Select>
+      </div >
+  { orders && orders.length > 0 ?
+  <Row gutter={[24, 24]}>
+    {filteredOrders.map((order) => (
+      <Col xs={24} sm={12} md={8} lg={6} key={order.id}>
+        <div className="order-card">
+          <Card
+            title={order.asset}
+            bordered={false}
+            hoverable
+            aria-label={`Maintenance order ${order.id} for ${order.asset}`}
+          >
+            <p><strong>Order ID:</strong> {order.id}</p>
+            <p><strong>Part:</strong> {order.part}</p>
+            <p><strong>Issue:</strong> {order.issue}</p>
+            <p><strong>Priority:</strong> {getPriorityTag(order.priority)}</p>
+            <p>
+              <strong>Status: </strong>
+              {isAdmin ? (
+                <Select
+                  value={order.status}
+                  className="status-select"
+                  onChange={(value: MaintenanceOrder["status"]) =>
+                    handleStatusChange(order.id, value)
+                  }
+                  aria-label={`Change status for order ${order.id}`}
+                >
+                  <Option value="Open">Open</Option>
+                  <Option value="In Progress">In Progress</Option>
+                  <Option value="Completed">Completed</Option>
+                </Select>
+              ) : (
+                getStatusTag(order.status)
+              )}
+            </p>
+          </Card>
+        </div>
+      </Col>
+    ))}
+  </Row> : <>No Content Found</>}
+    </div >
   );
 };
 
