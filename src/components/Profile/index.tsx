@@ -11,7 +11,6 @@ import {
   Row,
   Col,
   Typography,
-  message,
   Select,
   Card,
   Avatar,
@@ -246,14 +245,14 @@ export const Profile = () => {
         sessionStorage.setItem("userDetails", JSON.stringify(updatedUser));
         formik.resetForm({ values: updatedUser });
 
-        message.success("Profile updated successfully!");
+        ToastMessage.success("Profile updated successfully!");
         announce("Profile saved successfully.");
         setIsEditable(false);
         
         setTimeout(() => editProfileBtnRef.current?.focus(), 0);
       }
     } catch (error) {
-      message.error("Failed to update profile");
+      ToastMessage.error("Failed to update profile");
       announce("Error: Failed to save profile. Please try again.");
     }
   };

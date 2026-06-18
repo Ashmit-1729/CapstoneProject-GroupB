@@ -15,7 +15,6 @@ import {
 
 import "./Dashboard.css";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
-// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 import { useNavigate } from "react-router";
 
 const { Title, Text } = Typography;

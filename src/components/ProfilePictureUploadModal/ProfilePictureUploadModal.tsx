@@ -114,7 +114,8 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                             key: "upload",
                             label: "Upload File",
                             children: (
-                                <Flex vertical justify="center" align="center" gap="small" className="upload-tab-content">                                    <Upload
+                                <Flex vertical justify="center" align="center" gap="small" className="upload-tab-content">
+                                    <Upload
                                     maxCount={1}
                                     showUploadList={false}
                                     beforeUpload={handleFileSelect}

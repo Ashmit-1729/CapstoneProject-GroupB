@@ -7,7 +7,7 @@ const NoAccessPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <AccessDeniedWrapper>
+    <div className="notfound-container">
       <Result
         status="403"
         title="403"
@@ -22,7 +22,7 @@ const NoAccessPage: React.FC = () => {
           </Button>
         }
       />
-    </AccessDeniedWrapper>
+    </div>
   );
 };
 

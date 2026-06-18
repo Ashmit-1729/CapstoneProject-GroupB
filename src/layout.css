@@ -66,3 +66,8 @@
   color: white;
   font-size: 18px;
 }
+
+.flex-full-len {
+  height: 100vh;
+  width: 100vw
+}

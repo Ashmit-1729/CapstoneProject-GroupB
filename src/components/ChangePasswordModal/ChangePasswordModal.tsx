@@ -5,6 +5,7 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { verifyPassAPI } from "src/services/verifyPassAPI";
 import { changePassAPI } from "src/services/changePassAPI";
 import "./ChangePasswordModal.css";
+import { validatePasswordField } from "src/utils/validators";
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -25,10 +26,9 @@ const validateFn = (values: FieldType) => {
     }
     if (!values.user_newpassword) {
         errors.user_newpassword = "Please enter your new password!";
-    } else if (values.user_newpassword.length < 8) {
-        errors.user_newpassword = "Password must be at least 8 characters long!";
-    } else if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/.test(values.user_newpassword)) {
-        errors.user_newpassword = "Must contain an uppercase letter, a number, and a special character!";
+    } 
+    else if (validatePasswordField(values.user_newpassword, true)) {
+        errors.user_newpassword = validatePasswordField(values.user_newpassword, true) || "Invalid password!";
     }
     if (!values.user_confirmpassword) {
         errors.user_confirmpassword = "Please confirm your new password!";

@@ -8,6 +8,7 @@ import PrivateRoutes from "./protected_routes/ProtectedRoutes";
 
 import LoginPage from "./components/Login";
 import Dashboard from "./components/Dashboard";
+import "./App.css"
 
 const RegisterPage = lazy(() => import("./components/Register"));
 const ForgetPage = lazy(() => import("./components/ForgetPass"));
@@ -22,7 +23,7 @@ const NotFoundPage = lazy(() => import("./utils/404"));
 const NoAccessPage = lazy(() => import("./utils/403"));
 
 const GlobalLoader = () => (
-  <Flex justify="center" align="center" style={{ height: "100vh" }}>
+  <Flex justify="center" align="center" className="full-height">
     <Spin size="large" tip="Loading page" />
   </Flex>
 );
