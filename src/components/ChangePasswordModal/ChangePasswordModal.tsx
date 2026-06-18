@@ -1,10 +1,11 @@
-import { Button, Form, Input, Modal } from "antd";
+import { Button, Flex, Form, Input, Modal } from "antd";
 import { useFormik } from "formik";
 import { useEffect } from "react";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { verifyPassAPI } from "src/services/verifyPassAPI";
 import { changePassAPI } from "src/services/changePassAPI";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import "./ChangePasswordModal.css";
+// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -125,7 +126,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                         />
                     </Form.Item>
 
-                    <StyledFlex justify="end" gap="middle" customMarginTop={24}>
+                    <Flex justify="end" gap="middle" className="modal-actions">
                         <Button onClick={onCancel} disabled={formik.isSubmitting}>
                         Cancel
                     </Button>
@@ -137,7 +138,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                         >
                             Update Password
                         </Button>
-                    </StyledFlex>
+                    </Flex>
                 </Form>
             </form>
         </Modal >)

@@ -12,6 +12,7 @@ import {
   Row,
   Flex,
   Spin,
+  InputNumber,
 } from "antd";
 import { useFormik } from "formik";
 import {
@@ -22,9 +23,9 @@ import {
 } from "@ant-design/icons";
 
 import "./MyRequests.css";
-import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
-import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+// import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
+// import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
 import { getRequestsAPI } from "src/services/getRequestsAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { useAppContext } from "src/context/appContext";
@@ -369,12 +370,12 @@ Function: Delivers fuel into the combustion chamber with precision.
               ))
             ) : (
               <Col span={24}>
-                <StyledContentWrapper textAlign="center" customPadding="40px">
+                <div className="empty-state-wrapper">
                   {/* role="status" so empty-state is announced without being intrusive */}
                   <p role="status">
                     No {statusFilter !== "All" ? statusFilter.toLowerCase() + " " : ""}requests found.
                   </p>
-                </StyledContentWrapper>
+                </div>
               </Col>
             )}
           </Row>
@@ -424,11 +425,11 @@ Function: Delivers fuel into the combustion chamber with precision.
               htmlFor="quantity-input"
               required
             >
-              <StyledInput.Number
+              <InputNumber
                 id="quantity-input"
                 min={1}
                 value={formik.values.quantity}
-                customWidth="100%"
+                className="full-width-input"
                 aria-required="true"
                 aria-label="Quantity"
                 aria-describedby="quantity-hint"
@@ -466,12 +467,11 @@ Function: Delivers fuel into the combustion chamber with precision.
 
               <section aria-label="Part description">
                 <Typography.Text strong>Description</Typography.Text>
-                <StyledTypography.Paragraph
-                  customWhiteSpace="pre-line"
-                  customMargin={8}
+                <Typography.Paragraph
+                 className="description-paragraph"
                 >
                   {partDescriptions[selectedRequest.partName]}
-                </StyledTypography.Paragraph>
+                </Typography.Paragraph>
               </section>
 
               {/* <dl> for label/value pairs in details modal */}

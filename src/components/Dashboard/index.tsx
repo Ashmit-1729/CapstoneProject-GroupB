@@ -10,11 +10,12 @@ import {
   Button,
   Card,
   Alert,
+  Flex,
 } from "antd";
 
 import "./Dashboard.css";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 import { useNavigate } from "react-router";
 
 const { Title, Text } = Typography;
@@ -130,9 +131,9 @@ const Dashboard: React.FC = () => {
   return (
     <div className="dashboard-container">
       {loading ? (
-        <StyledFlex justify="center" align="center" customHeight="100%">
+        <Flex justify="center" align="center" className="full-height-flex">
           <Spin size="large" />
-        </StyledFlex>
+        </Flex>
       ) : (
         <>
           <Title level={2} className="dashboard-title">

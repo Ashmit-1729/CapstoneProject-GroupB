@@ -1,5 +1,5 @@
-import { StyledLoginPage } from "./login.styled";
-import { Spin } from "antd";
+// import { StyledLoginPage } from "./login.styled";
+import { Card, Divider, Image, Input, Spin } from "antd";
 import {
   Form,
   Checkbox,
@@ -19,15 +19,16 @@ import { authService } from "src/services/authService";
 import { useEffect, useState } from "react";
 import { ForgetPasswordModal } from "../ForgetPasswordModal/ForgetPasswordModal";
 import { validatePasswordField } from "src/utils/validators";
-import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
-import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
-import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
-import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
-import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
-import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
-import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
+// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
+// import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
+// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+// import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
+// import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
+// import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
+// import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
+import "./Login.css";
 
 const { Text } = Typography;
 
@@ -148,97 +149,91 @@ export default function LoginPage() {
   });
 
   return (
-    <StyledLoginPage>
+    <div className="login-page">
       {isChecking ? (
         <Flex><Spin size="large" /></Flex>
       ) : (
         <Flex vertical align="center" gap="large">
-          <StyledLogo
+          <img
             src={"/icons/deloittelogo.svg"}
             alt="Deloitte Logo"
-            width={"250px"}
-            backgroundColor = '#001529'
-            customPadding="20px"
-            borderRadius= "20px"
-            preview={false}
+            className="login-logo"
           />
-        <StyledCard
-          customMaxWidth={700}
-          customWidth={400}
-          customBoxShadow="0 4px 12px rgba(0,0,0,0.05)"
-          customBorderRadius={8}
-        >
-          <StyledFlex vertical align="center" customMarginBottom={24}>
-            <StyledTypography.Title level={3} customMargin={0}>
-              Welcome Back
-            </StyledTypography.Title>
-            <Text type="secondary">
-              Please enter your details to sign in.
-            </Text>
-          </StyledFlex>
+          <Card className="login-card">
+            <Flex vertical align="center" className="login-header">
+              <Typography.Title level={3}>
+                Welcome Back
+              </Typography.Title>
+              <Text type="secondary">
+                Please enter your details to sign in.
+              </Text>
+            </Flex>
 
-          <form onSubmit={formik.handleSubmit}>
-            <Form component={false} layout="vertical" autoComplete="off">
-              <Form.Item {...getValidationProps("user_unique_id")}>
-                <StyledInput
-                  {...formik.getFieldProps("user_unique_id")}
-                  customHeight="50px"
-                  prefix={
-                    <StyledIconWrapper color="grey" marginright={8}>
-                      <UserOutlined />
-                    </StyledIconWrapper>
-                  }
-                  placeholder="Username"
-                />
-              </Form.Item>
-              <Form.Item {...getValidationProps("user_password")}>
-                <StyledInput.Password
-                  {...formik.getFieldProps("user_password")}
-                  customHeight="50px"
-                  prefix={
-                    <StyledIconWrapper color="grey" marginright={8}>
-                      <KeyOutlined />
-                    </StyledIconWrapper>
-                  }
-                  placeholder="Password"
-                />
-              </Form.Item>
-
-              <StyledFlex justify="space-between" align="center" customMarginBottom={24}>
-                <Form.Item name="remember" valuePropName="checked" noStyle>
-                  <Checkbox>Remember me</Checkbox>
+            <form onSubmit={formik.handleSubmit}>
+              <Form component={false} layout="vertical" autoComplete="off">
+                <Form.Item {...getValidationProps("user_unique_id")}>
+                  <Input
+                    {...formik.getFieldProps("user_unique_id")}
+                    className="login-input"
+                    prefix={
+                      <UserOutlined className="login-icon" aria-hidden="true" />
+                    }
+                    placeholder="Username"
+                    aria-label="Username"
+                    aria-required
+                  />
+                </Form.Item>
+                <Form.Item {...getValidationProps("user_password")}>
+                  <Input.Password
+                    {...formik.getFieldProps("user_password")}
+                    className="login-input"
+                    prefix={
+                      <KeyOutlined className="login-icon" aria-hidden="true" />
+                    }
+                    placeholder="Password"
+                    aria-label="Password"
+                    aria-required
+                  />
                 </Form.Item>
 
-                <StyledButton
-                  type="link"
-                  onClick={() => setIsForgotModalOpen(true)}
-                  width="auto"
-                >
-                  Forgot password?
-                </StyledButton>
-              </StyledFlex>
+                <Flex justify="space-between" align="center" className="login-remember-row">
+                  <Form.Item name="remember" valuePropName="checked" noStyle>
+                    <Checkbox aria-label="Remember me">Remember me</Checkbox>
+                  </Form.Item>
 
-              <StyledFormItem customMarginBottom={0}>
-                <StyledButton type="primary" htmlType="submit" size="large">
-                  Sign In
-                </StyledButton>
-              </StyledFormItem>
-            </Form>
-          </form>
+                  <Button
+                    type="link"
+                    onClick={() => setIsForgotModalOpen(true)}
+                    className="forgot-password-btn"
+                    aria-label="Forgot password, open reset password dialog"
+                    aria-haspopup="dialog"
+                  >
+                    Forgot password?
+                  </Button> 
+                </Flex>
 
-          <StyledDivider plain customTextColor="grey" customBorderColor="black">
-            or
-          </StyledDivider>
+                <Form.Item className="login-submit">
+                  <Button className="full-width" type="primary" htmlType="submit" size="large" aria-label="Sign in to your account">
+                    Sign In
+                  </Button>
+                </Form.Item>
+              </Form>
+            </form>
 
-          <Button
-            type="default"
-            block
-            size="large"
-            onClick={() => navigate("/register")}
-          >
-            Not a user? Sign up
-          </Button>
-        </StyledCard>
+            <Divider plain className="login-divider">
+              or
+            </Divider>
+
+            <Button
+              type="default"
+              block
+              aria-label="Go to sign up page"
+              size="large"
+              onClick={() => navigate("/register")}
+            >
+              Not a user? Sign up
+            </Button>
+          </Card>
         </Flex>
       )}
 
@@ -246,6 +241,6 @@ export default function LoginPage() {
         isOpen={isForgotModalOpen}
         onCancel={() => setIsForgotModalOpen(false)}
       />
-    </StyledLoginPage>
+    </div>
   );
 }

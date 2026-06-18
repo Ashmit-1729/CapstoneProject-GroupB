@@ -164,6 +164,11 @@
   .profile-page .profile-meta {
     display: none;
   }
+
+  .datePicker {
+    width: 100%;
+    height: auto;
+  }
 }
 
 /* ==========================

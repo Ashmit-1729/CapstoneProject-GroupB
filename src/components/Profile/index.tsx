@@ -18,6 +18,7 @@ import {
   Tabs,
   Popconfirm,
   Badge,
+  DatePicker,
 } from "antd";
 import {
   EditOutlined,
@@ -33,7 +34,7 @@ import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictu
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { deleteAPI } from "src/services/deleteAPI";
 import { ChangePasswordModal } from "../ChangePasswordModal/ChangePasswordModal";
-import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
+// import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
 // import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
@@ -575,8 +576,8 @@ export const Profile = () => {
 
                 {renderEditableField(
                   "user_dob", "Date of Birth", "-",
-                  <StyledDatePicker
-                    customWidth="100%"
+                  <DatePicker
+                    className="datePicker"
                     value={formik.values.user_dob}
                     onChange={(date) => formik.setFieldValue("user_dob", date)}
                     onBlur={() => formik.setFieldTouched("user_dob", true)}

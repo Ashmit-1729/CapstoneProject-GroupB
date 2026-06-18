@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Steps, Typography, Button, Flex, Modal, Spin } from "antd";
+import { Steps, Typography, Button, Flex, Modal, Spin, Card } from "antd";
 import { CheckCircleOutlined } from "@ant-design/icons";
-import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
-import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
+// import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
+// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
+// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 import { getInstructionsAPI } from "src/services/instructionsAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
+import "./WorkInstructions.css";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -68,20 +69,14 @@ const WorkInstructionsDemo: React.FC = () => {
   }, []);
 
   return (
-    <StyledContentWrapper
-      customPadding="24px"
-      customMaxWidth={800}
-      customMargin="0 auto"
+    <div
+      className="wi-page-wrapper"
     >{loading ? (
       <Flex justify="center" align="center">
         <Spin size="large" />
       </Flex>
     ) : (
-      <StyledCard
-        title="Work Instructions - Engine A"
-        customBorderRadius={10}
-        customBoxShadow="0 4px 12px rgba(0, 0, 0, 0.1)"
-      >
+      <Card title="Work Instructions - Engine A" className="wi-card" aria-labelledby="wi-heading">
 
         {!instructions ? <Paragraph type="secondary">
           No content found
@@ -98,8 +93,7 @@ const WorkInstructionsDemo: React.FC = () => {
                 title: `Step ${step.step}: ${step.title}`,
                 status: index === currentStep ? "process" : index < currentStep ? "finish" : "wait",
                 description: (
-                  <StyledContentWrapper customFontWeight={index === currentStep ? 500 : 400}>
-                    <p>{step.instruction}</p>
+                  <div className={index === currentStep ? "wi-step-description-active" : "wi-step-description"}>                    <p>{step.instruction}</p>
 
                     {/* {step.image && (
           <Image
@@ -116,17 +110,17 @@ const WorkInstructionsDemo: React.FC = () => {
             }}
           />
         )} */}
-                  </StyledContentWrapper>
+                  </div>
                 ),
               }))}
             />
-            <StyledContentWrapper textAlign="right" customMarginTop={24}>
+            <div className="wi-actions">
               <Flex gap="small" justify="flex-end" wrap="wrap">
                 <Button danger onClick={clickHandlerDecrease} type="primary">Go Back to Previous Step</Button>
                 <Button onClick={clickHandlerIncrease} type="primary">Mark as Completed</Button>
               </Flex>
-            </StyledContentWrapper></>}
-      </StyledCard>)}
+            </div></>}
+      </Card>)}
       <Modal
         centered
         closable={false}
@@ -142,25 +136,13 @@ const WorkInstructionsDemo: React.FC = () => {
         }}
 
       >
-        <StyledContentWrapper textAlign="center" customPadding="24px">
-          <StyledIconWrapper
-            fontsize="56px"
-            color="#52c41a"
-            marginbottom={16}
-          >
-            <CheckCircleOutlined />
-          </StyledIconWrapper>
-
-          <Title level={3}>
-            Congratulations!
-          </Title>
-
-          <Text type="secondary">
-            You have successfully completed the task.
-          </Text>
-        </StyledContentWrapper>
+        <div className="wi-modal-content">
+          <CheckCircleOutlined className="wi-modal-icon" aria-hidden="true" />
+          <Title level={3}>Congratulations!</Title>
+          <Text type="secondary">You have successfully completed the task.</Text>
+        </div>
       </Modal>
-    </StyledContentWrapper>
+    </div>
   );
 };
 

@@ -224,3 +224,17 @@
   outline-offset: 2px !important;
   box-shadow: none !important;
 }
+
+.empty-state-wrapper {
+  text-align: center;
+  padding: 40px;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+.description-paragraph {
+  white-space: pre-line;
+  margin: 8px;
+}

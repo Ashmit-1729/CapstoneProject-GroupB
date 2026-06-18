@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Modal, Upload, Button, Input, Badge } from "antd";
+import { Modal, Upload, Button, Input, Badge, Flex, Tabs, Avatar } from "antd";
 import { UserOutlined, UploadOutlined, LinkOutlined, CloseCircleOutlined } from "@ant-design/icons";
-import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
-import { StyledTabs } from "src/asserts/UI_components/Tabs/tabs.styled";
-import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+// import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
+// import { StyledTabs } from "src/asserts/UI_components/Tabs/tabs.styled";
+// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
+import "./ProfilePictureUploadModal.css"
 
 interface ProfilePicUploadModalProps {
     isOpen: boolean;
@@ -81,15 +82,16 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
             okButtonProps={{ loading: isSaving, disabled: !hasChanged }}
             destroyOnClose
         >
-            <StyledFlex wrap justify="center" align="center" vertical customWidth="100%">
+            <Flex wrap justify="center" align="center" vertical className="upload-modal-wrapper">
                 <Badge
                     count={
                         avatarPreview ? (
                             <Button
                                 type="primary"
                                 danger
+                                aria-label="Remove profile picture"
                                 shape="circle"
-                                icon={<CloseCircleOutlined />}
+                                icon={<CloseCircleOutlined aria-hidden="true"/>}
                                 size="small"
                                 onClick={handleRemovePicture}
                             />
@@ -97,16 +99,17 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                     }
                     offset={[-12, 100]}
                 >
-                    <StyledAvatar
+                    <Avatar
                         size={120}
                         src={avatarPreview}
-                        icon={<UserOutlined />}
-                        customMarginBottom={16}
+                        icon={<UserOutlined aria-hidden="true" />}
+                        className="upload-modal-avatar"
+                        aria-label={avatarPreview ? "Current profile picture preview" : "No profile picture selected"}
                     />
                 </Badge>
 
-                <StyledTabs
-                    customWidth="100%"
+                <Tabs
+                    className="upload-modal-tabs"
                     activeKey={activeTab}
                     onChange={handleTabChange}
                     items={[
@@ -114,22 +117,22 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                             key: "upload",
                             label: "Upload File",
                             children: (
-                                <StyledFlex vertical justify="center" align="center" gap="small" customPadding="16px 0">                                    <Upload
+                                <Flex vertical justify="center" align="center" gap="small" className="upload-tab-content">                                    <Upload
                                     maxCount={1}
                                     showUploadList={false}
                                     beforeUpload={handleFileSelect}
                                     accept="image/*"
                                 >
-                                    <Button icon={<UploadOutlined />}>Select Local Image</Button>
+                                    <Button aria-label="Select local image to upload" icon={<UploadOutlined />}>Select Local Image</Button>
                                 </Upload>
-                                </StyledFlex>
+                                </Flex>
                             ),
                         },
                         {
                             key: "url",
                             label: "Image URL",
                             children: (
-                                <StyledFlex customPadding="16px 0px">
+                                <Flex className="url-tab-content">
                                     <Input
                                         placeholder="Paste image web address (https://...)"
                                         prefix={<LinkOutlined />}
@@ -140,13 +143,14 @@ export const ProfilePicUploadModal: React.FC<ProfilePicUploadModalProps> = ({
                                             setAvatarPreview(val);
                                         }}
                                         size="large"
+                                        aria-label="Image URL input"
                                     />
-                                </StyledFlex>
+                                </Flex>
                             ),
                         },
                     ]}
                 />
-            </StyledFlex>
+            </Flex>
         </Modal>
     );
 };
