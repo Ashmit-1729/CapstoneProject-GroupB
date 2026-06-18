@@ -119,7 +119,7 @@ const MyRequests: React.FC = () => {
     };
 
     fetchRequests();
-  }, [userDetails?.user_unique_id]);
+  }, []);
 
   useEffect(() => {
     if (requests.length > 0) {
@@ -148,7 +148,7 @@ const MyRequests: React.FC = () => {
         `Showing ${count} ${statusFilter === "All" ? "" : statusFilter + " "}request${count !== 1 ? "s" : ""}.`
       );
     }
-  }, [statusFilter, loading, filteredRequests.length]);
+  }, [statusFilter, loading]);
 
   const handleCloseDetailsModal = () => {
     setIsDetailsModalOpen(false);

@@ -77,7 +77,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         if (!isOpen) {
             formik.resetForm();
         }
-    }, [isOpen, formik]);
+    }, [isOpen]);
 
     return (
         < Modal

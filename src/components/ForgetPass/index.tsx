@@ -53,7 +53,7 @@ export default function ForgetPage() {
     } else {
       setChecking(false);
     }
-  }, [navigate, token]);
+  }, [navigate]);
 
   const formik = useFormik({
     initialValues: {
