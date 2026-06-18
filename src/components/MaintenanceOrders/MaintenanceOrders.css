@@ -1,0 +1,42 @@
+.orders-container {
+  padding: 24px;
+  width: 100%;
+}
+
+.filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  width: 200px;
+}
+
+.status-select {
+  width: 150px;
+}
+
+.order-card-wrapper .ant-card {
+  border-radius: 8px;
+  min-height: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.order-card-wrapper .ant-card:hover {
+  transform: scale(1.02);
+}
+
+.order-card-wrapper p {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .filter-select,
+  .status-select {
+    width: 100%;
+  }
+}
