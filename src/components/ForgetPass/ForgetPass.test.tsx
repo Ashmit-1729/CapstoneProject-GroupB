@@ -18,59 +18,12 @@ jest.mock("src/services/authService", () => ({
 }));
 
 jest.mock(
-  "src/asserts/UI_components/Flex/flex.styled",
-  () => ({
-    StyledFlex: ({ children }: any) => (
-      <div>{children}</div>
-    ),
-  })
-);
-
-jest.mock(
-  "src/asserts/UI_components/Input/input.styled",
-  () => ({
-    StyledInput: {
-      Password: (props: any) => (
-        <input {...props} />
-      ),
-    },
-  })
-);
-
-jest.mock(
   "src/asserts/UI_components/ButtonComponent/button.styled",
   () => {
     return ({ children }: any) => (
       <button>{children}</button>
     );
   }
-);
-
-jest.mock(
-  "src/asserts/UI_components/FormItem/formItem.styled",
-  () => ({
-    StyledFormItem: ({ children }: any) => (
-      <div>{children}</div>
-    ),
-  })
-);
-
-jest.mock(
-  "src/asserts/UI_components/Card/logincard.styled",
-  () => ({
-    StyledCard: ({ children }: any) => (
-      <div>{children}</div>
-    ),
-  })
-);
-
-jest.mock(
-  "src/asserts/UI_components/Logo/logo.styled",
-  () => ({
-    StyledLogo: () => (
-      <img alt="deloitte-logo" />
-    ),
-  })
 );
 
 jest.mock("antd", () => {

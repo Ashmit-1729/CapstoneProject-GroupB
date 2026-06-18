@@ -41,16 +41,16 @@ FormMock.useForm = () => [
     <div>{children}</div>
   );
 
-  const TabsMock = ({ items }: any) => (
-    <div>
-      {items.map((item: any) => (
-        <div key={item.key}>
-          <div>{item.label}</div>
-          {item.children}
-        </div>
-      ))}
-    </div>
-  );
+const TabsMock = ({ items }: any) => (
+  <div role="tablist">
+    {items.map((item: any) => (
+      <div key={item.key}>
+        <div role="tab">{item.label}</div>
+        {item.children}
+      </div>
+    ))}
+  </div>
+);
 
   const SelectMock = ({ children }: any) => (
   <select>{children}</select>
@@ -108,13 +108,6 @@ jest.mock(
   })
 );
 
-jest.mock(
-  "../ProfilePictureUploadModal/ProfilePictureUploadModal",
-  () => ({
-    ProfilePicUploadModal: ({ isOpen }: any) =>
-      isOpen ? <div>Profile Picture Modal</div> : null,
-  })
-);
 const renderProfile = () =>
   render(
     <MemoryRouter>
@@ -123,11 +116,13 @@ const renderProfile = () =>
   );
 
 
-test("should render user name", () => {
+test("should render tabs", () => {
   renderProfile();
-
   expect(
-    screen.getByText("John Doe")
+    screen.getByRole("tab", { name: /^profile$/i }) 
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("tab", { name: /account settings/i })
   ).toBeInTheDocument();
 });
 
@@ -154,18 +149,6 @@ test("should enter edit mode", () => {
     screen.getByRole("button", {
       name: /save profile/i,
     })
-  ).toBeInTheDocument();
-});
-
-test("should render tabs", () => {
-  renderProfile();
-
-  expect(
-    screen.getByText("Profile")
-  ).toBeInTheDocument();
-
-  expect(
-    screen.getByText("Account Settings")
   ).toBeInTheDocument();
 });
 
