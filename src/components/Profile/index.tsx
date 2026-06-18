@@ -34,8 +34,6 @@ import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictu
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { deleteAPI } from "src/services/deleteAPI";
 import { ChangePasswordModal } from "../ChangePasswordModal/ChangePasswordModal";
-// import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
-// import { OrganizationForm } from "./orgProfile";
 
 const { Text } = Typography;
 

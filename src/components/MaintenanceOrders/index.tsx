@@ -5,7 +5,6 @@ import {
   FilterWrapper,
   StyledCard,
 } from "./MaintenanceOrders.styled";
-// import { StyledSelect } from "src/asserts/UI_components/Select/select.styled";
 import { getOrdersAPI } from "src/services/getOrdersAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import "./MaintenanceOrders.css"

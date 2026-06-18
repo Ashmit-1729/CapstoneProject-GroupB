@@ -5,7 +5,6 @@ import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMe
 import { verifyPassAPI } from "src/services/verifyPassAPI";
 import { changePassAPI } from "src/services/changePassAPI";
 import "./ChangePasswordModal.css";
-// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -78,7 +77,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         if (!isOpen) {
             formik.resetForm();
         }
-    }, [isOpen]);
+    }, [isOpen, formik]);
 
     return (
         < Modal

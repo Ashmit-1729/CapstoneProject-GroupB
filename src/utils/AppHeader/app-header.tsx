@@ -6,14 +6,11 @@ import {
 } from "@ant-design/icons";
 import { Header } from "antd/es/layout/layout";
 import { Button, Flex } from "antd";
-// import { useTheme } from "../../../src/theme/antdTheme";
 import { Avatar } from "antd";
 import { useAppContext } from "src/context/appContext";
 import CustomPopover from "src/asserts/UI_components/PooverComponent/popver.styled";
 import { Logout } from "src/services/logoutAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
-// import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
-
 
 // TODO: Required?
 const size = {

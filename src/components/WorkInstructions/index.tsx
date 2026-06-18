@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Steps, Typography, Button, Flex, Modal, Spin, Card } from "antd";
 import { CheckCircleOutlined } from "@ant-design/icons";
-// import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
-// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
 import { getInstructionsAPI } from "src/services/instructionsAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import "./WorkInstructions.css";

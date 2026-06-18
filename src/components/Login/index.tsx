@@ -1,5 +1,4 @@
-// import { StyledLoginPage } from "./login.styled";
-import { Card, Divider, Image, Input, Spin } from "antd";
+import { Card, Divider, Input, Spin } from "antd";
 import {
   Form,
   Checkbox,
@@ -19,15 +18,6 @@ import { authService } from "src/services/authService";
 import { useEffect, useState } from "react";
 import { ForgetPasswordModal } from "../ForgetPasswordModal/ForgetPasswordModal";
 import { validatePasswordField } from "src/utils/validators";
-// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
-// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
-// import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
-// import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
-// import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
-// import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
-// import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 import "./Login.css";
 
 const { Text } = Typography;

@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Modal, Upload, Button, Input, Badge, Flex, Tabs, Avatar } from "antd";
 import { UserOutlined, UploadOutlined, LinkOutlined, CloseCircleOutlined } from "@ant-design/icons";
-// import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
-// import { StyledTabs } from "src/asserts/UI_components/Tabs/tabs.styled";
-// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
 import "./ProfilePictureUploadModal.css"
 
 interface ProfilePicUploadModalProps {

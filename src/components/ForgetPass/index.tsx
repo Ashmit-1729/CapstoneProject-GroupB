@@ -6,31 +6,18 @@ import {
   Card,
   Typography,
   Spin,
-  Image,
 } from "antd";
 import { KeyOutlined, LockOutlined } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { useFormik } from "formik";
-import CryptoJS from "crypto-js";
-
-import { useAppContext } from "src/context/appContext";
-import { getSummaryAPI } from "src/services/summaryAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { useEffect, useState } from "react";
 import { authService } from "src/services/authService";
 import { changePassAPI } from "src/services/changePassAPI";
 import { validateConfirmPasswordField, validatePasswordField } from "src/utils/validators";
-// import { StyledFlex } from "src/asserts/UI_components/Flex/flex.styled";
-// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
-// import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
-// import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
-// import { StyledFormItem } from "src/asserts/UI_components/FormItem/formItem.styled";
-// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-// import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 import "./ForgetPass.css";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 type FieldType = {
   user_newpassword?: string;
@@ -66,7 +53,7 @@ export default function ForgetPage() {
     } else {
       setChecking(false);
     }
-  }, [navigate]);
+  }, [navigate, token]);
 
   const formik = useFormik({
     initialValues: {

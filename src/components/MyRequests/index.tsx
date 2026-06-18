@@ -23,9 +23,6 @@ import {
 } from "@ant-design/icons";
 
 import "./MyRequests.css";
-// import { StyledContentWrapper } from "src/asserts/UI_components/Div/div.styled";
-// import { StyledInput } from "src/asserts/UI_components/Input/input.styled";
-// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
 import { getRequestsAPI } from "src/services/getRequestsAPI";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
 import { useAppContext } from "src/context/appContext";
@@ -122,7 +119,7 @@ const MyRequests: React.FC = () => {
     };
 
     fetchRequests();
-  }, []);
+  }, [userDetails?.user_unique_id]);
 
   useEffect(() => {
     if (requests.length > 0) {
@@ -132,6 +129,18 @@ const MyRequests: React.FC = () => {
   }, [requests]);
 
 
+  
+  const filteredRequests =
+  statusFilter === "All"
+  ? requests
+      : requests.filter((request) => request.status === statusFilter);
+      
+  const handleCloseAddModal = () => {
+    formik.resetForm();
+    setIsModalOpen(false);
+    
+    setTimeout(() => addRequestBtnRef.current?.focus(), 0);
+  };  
   useEffect(() => {
     if (!loading) {
       const count = filteredRequests.length;
@@ -139,19 +148,7 @@ const MyRequests: React.FC = () => {
         `Showing ${count} ${statusFilter === "All" ? "" : statusFilter + " "}request${count !== 1 ? "s" : ""}.`
       );
     }
-  }, [statusFilter, loading]);
-
-  const filteredRequests =
-    statusFilter === "All"
-      ? requests
-      : requests.filter((request) => request.status === statusFilter);
-
-  const handleCloseAddModal = () => {
-    formik.resetForm();
-    setIsModalOpen(false);
-  
-    setTimeout(() => addRequestBtnRef.current?.focus(), 0);
-  };
+  }, [statusFilter, loading, filteredRequests.length]);
 
   const handleCloseDetailsModal = () => {
     setIsDetailsModalOpen(false);

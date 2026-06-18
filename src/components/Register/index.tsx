@@ -1,4 +1,4 @@
-import { Flex, Steps, Typography, Form, Spin, Checkbox, Image, Card, Input, Space, Select, DatePicker, Avatar, Divider, Button } from "antd";
+import { Flex, Steps, Typography, Form, Spin, Checkbox, Card, Input, Space, Select, DatePicker, Avatar, Divider, Button } from "antd";
 import { useEffect, useState } from 'react';
 import { useFormik } from "formik";
 import { ToastMessage } from "src/asserts/UI_components/ToastMessage.tsx/toastMessage.styled";
@@ -17,19 +17,6 @@ import { useNavigate } from "react-router-dom";
 import { ProfilePicUploadModal } from "../ProfilePictureUploadModal/ProfilePictureUploadModal";
 import { uploadPictureAPI } from "src/services/uploadPictureAPI";
 import { REGEX, validateAge13, validateConfirmPasswordField, validateEmailField, validateName, validatePasswordField, validatePhoneField, validateUsernameField } from "src/utils/validators";
-// import { StyledIconWrapper } from "src/asserts/UI_components/Icon/icon.styled";
-// import { Flex } from "src/asserts/UI_components/Flex/flex.styled";
-// import { StyledTypography } from "src/asserts/UI_components/Title/title.styled";
-// import { Form.Item } from "src/asserts/UI_components/FormItem/formItem.styled";
-// import { Input } from "src/asserts/UI_components/Input/input.styled";
-// import StyledButton from "src/asserts/UI_components/ButtonComponent/button.styled";
-// import { StyledAvatar } from "src/asserts/UI_components/Avatar/avatar.styled";
-// import { StyledDivider } from "src/asserts/UI_components/Divider/divider.styled";
-// import { StyledDatePicker } from "src/asserts/UI_components/DatePicker/datepicker.styled";
-// import { StyledCard } from "src/asserts/UI_components/Card/logincard.styled";
-// import { Select } from "src/asserts/UI_components/Select/select.styled";
-// import { Space.Compact } from "src/asserts/UI_components/Space/space.styled";
-// import { StyledLogo } from "src/asserts/UI_components/Logo/logo.styled";
 import { authService } from "src/services/authService";
 
 type FieldType = {
